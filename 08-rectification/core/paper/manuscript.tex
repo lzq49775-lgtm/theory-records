@@ -1,0 +1,114 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=15pt,headsep=10pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,booktabs,graphicx,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{193550}
+\definecolor{sea}{HTML}{00766E}
+\definecolor{muted}{HTML}{495E6E}
+\hypersetup{colorlinks=true,citecolor=sea,urlcolor=sea,linkcolor=sea,
+pdftitle={How much can network topology improve thermal rectification?},
+pdfsubject={Sharp factors for even numbers of conductivity bands},
+pdfauthor={Research draft for independent review}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Thermal rectification in passive networks}
+\fancyhead[R]{\sffamily\footnotesize\color{sea}RESEARCH DRAFT\quad / \quad DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Fourier conduction\quad / \quad Mathematical analysis and reproducible certificates}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\linespread{1.075}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\jot}{3pt}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\renewcommand{\arraystretch}{1.13}
+\newtheoremstyle{result}{6pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{sea}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\sect}[1]{\clearpage\refstepcounter{section}\phantomsection\addcontentsline{toc}{section}{\thesection\quad #1}%
+{\sffamily\color{ink}\Large\bfseries \thesection\quad #1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\color{ink}\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\textsf{\textbf{\color{sea}#1}}\enspace}
+\newcommand{\art}[3]{\par\medskip\noindent\includegraphics[width=\linewidth]{#1.pdf}\par\nobreak%
+{\small\color{muted}\textsf{\textbf{\color{ink}Figure #2.}}\enspace #3\par}\smallskip}
+\newcommand{\proofend}{\hfill\(\square\)}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\spm}{S}
+\newcommand{\gm}{G_{\!*}}
+\newcommand{\p}{\partial}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\lk}[1]{\texttt{\small #1}}
+\newcommand{\dlink}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\small\bfseries\color{sea}HEAT TRANSFER\qquad THEORETICAL STUDY\hfill DECEMBER 2026\par}
+\vspace{7pt}
+{\color{sea}\hrule height 1.25pt}
+\vspace{14pt}
+{\sffamily\fontsize{24}{27}\selectfont\bfseries\color{ink}How much can network topology\\ improve thermal rectification?\par}
+\vspace{6pt}
+{\sffamily\large\color{muted}Sharp bounds and optimal designs with a limited number of rods\par}
+\vspace{10pt}
+\lead{Abstract}
+Consider two-terminal networks made of rods obeying the steady Fourier law.
+Fix a finite material library and allow every rod a positive area-to-length
+ratio, common to both thermal biases. If the conductivities are constant on
+\(m\ge2\) common temperature bands, a chain of at most \(2m-2\) rods
+attains the largest rectification ratio among all series-parallel networks.
+This count is sharp even for two materials with arbitrarily small contrast.
+In one family, halving the rod budget costs at least \(20\%\) for any
+wiring. For a second family we find the exact optimum for every rod
+budget, including a smooth example with conductivities in \([1,16]\).
+For even \(m\), the sharp topology factor is
+\[
+  \boxed{\displaystyle\sup_{\calK}\frac{\gm(\calK)}{\spm(\calK)}=m-1
+         \qquad(m=2,4,6,\ldots).}
+\]
+Here \(\spm\) is the series-parallel optimum and \(\gm\) is the supremum over
+finite networks. Two materials on equal bands suffice to approach the
+multiplier. Thus no finite multiplier holds independently of \(m\), even
+with two materials. A comparison argument gives the bound \(m\) for odd
+\(m\). We also certify much smaller gaps for two fixed three-band examples.
+
+\sub{Two fixed material libraries}
+The following enclosures concern the larger terminal current divided by the
+smaller one. The first numerical column is the previous certified upper
+bound in Appendix C of Lv \cite{lv}, rounded here. The new endpoints
+displayed in the last column are exact decimals.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Band widths & Earlier upper bound & Exact \(\spm\) & Certified network range \\
+\midrule
+\(16,1,4\) & \(6.494861\) & \(4\) & \(4.5061974<\gm\le4.512316\)\\
+\(1,1,1\)  & \(2.290317\) & \(43/22\) & \(1.9608977<\gm\le1.9612224\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\lead{Verification}
+The accompanying Lean 4 development covers the finite-network factor,
+the sharp rod count, exact budget curves and both enclosures. Section 25
+distinguishes these results from the continuum arguments and the physical
+interpretation of the sensitivity estimates.
+
+\vfill
+{\small\color{muted}AI-assisted working manuscript for independent review. No authorship,
+peer review or experimental validation is implied. Theory, code and exact
+rational data accompany this draft.\par}
+\input{theory}
+\input{design}
+\input{rods}
+\input{fixed}
+\input{analysis}
+\input{references}
+\end{document}

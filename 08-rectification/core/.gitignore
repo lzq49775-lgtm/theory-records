@@ -1,0 +1,16 @@
+/.lake/
+/work/
+/tmp/
+/.ruff_cache/
+/*.zip
+/*.zip.sha256
+/paper/preview.tex
+__pycache__/
+*.pyc
+*.log
+*.olean
+*.ilean
+*.aux
+*.out
+*.synctex.gz
+

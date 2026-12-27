@@ -1,0 +1,24 @@
+Worst R = 4497403723426560/2300239254973573 ~ 1.9551895367850463
+Minimum R/S = 4241051711191246080/4239340946916295039 ~ 1.0004035448661415
+Attained at scaled weights (380, 57, 63, 42, 1900, 42) with q=101/100
+Nominal geometry (20, 3, 3, 2, 100, 2) with q=1: 1.956366926385534
+k= 1, q=[99,100]/100, R  : 1458 controls, 0 zero, rest positive
+k= 1, q=[99,100]/100, R/S: 2187 controls, 0 zero, rest positive
+k= 1, q=[100,101]/100, R  : 1458 controls, 1 zero, rest positive
+k= 1, q=[100,101]/100, R/S: 2187 controls, 1 zero, rest positive
+k=64, q=[99,100]/100, R  : 1458 controls, 0 zero, rest positive
+k=64, q=[99,100]/100, R/S: 2187 controls, 0 zero, rest positive
+k=64, q=[100,101]/100, R  : 1458 controls, 0 zero, rest positive
+k=64, q=[100,101]/100, R/S: 2187 controls, 0 zero, rest positive
+PASS: sharp simultaneous lower bounds with independent geometry and material errors.
+q=99/100 old=1.958666879455 new=1.956660113518 specified corner=1.955771348925 S=1.954841642673
+q=100/100 old=1.958381900196 new=1.956366926386 specified corner=1.955480399579 S=1.954545454545
+q=101/100 old=1.951195205404 new=1.956073827103 specified corner=1.955189536785 S=1.954400848356
+PASS: original three-band laws, rational elimination, no preassigned cells.
+428 nodes, 852 rods. Canonical original SHA-256: bfaa8eb59da9db7971d6f5b988f2f25280a2800fcfdf2a33e29c6fcd2b7654fa
+Nonpositive interior B divergence: 425 strict, 1 equality. F=1.96089772943117, alpha=0.47937356106145
+original two rods    0.7027907898% : ladder wins , signed margin 3.5013e-13, current enclosure width 5.73e-35
+original two rods    0.7027907899% : ladder loses, signed margin 1.1059e-13, current enclosure width 5.748e-35
+all series-parallel  0.6911244145% : ladder wins , signed margin 4.2055e-13, current enclosure width 5.54e-35
+all series-parallel  0.6911244146% : ladder loses, signed margin 4.7998e-14, current enclosure width 5.794e-35
+PASS: two bracketing intervals. See proof for the global monotonicity argument.

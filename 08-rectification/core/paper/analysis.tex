@@ -1,0 +1,399 @@
+\sect{Certified enclosures for two fixed tables}
+For both benchmarks take the same conductivity rows
+\[
+    k_A=(1,1,1),\qquad k_B=(1,64,1),\qquad k_C=(1,64,64).
+\]
+The first uses widths \(16,1,4\) and the second uses \(1,1,1\).
+Lv \cite[Appendix C, Eqs.~(43)--(45)]{lv} gives a lower value of 4 in
+the first case, and two upper certificates with respective values
+\[
+     \frac{8093408603}{1246125000},\qquad
+     \frac{22903144597}{9999990000}.
+\]
+The stated earlier bounds refer to the perfect-contact continuum problem.
+Section 22 explains the scope of the updated comparison.
+
+\begin{thm}[Fixed libraries]\label{thm:fixed}
+The suprema over finite networks obey
+\begin{align}
+  4.5061974&<\gm(16,1,4)\le4.512316,\\
+  1.9608977&<\gm(1,1,1)\le1.9612224.
+\end{align}
+Their respective SP optima are \(4\) and \(43/22\).
+\end{thm}
+
+\lead{Series optimum.}
+The first value follows from Section~\ref{sec:family}. For equal bands
+put \(R=43/22,\ \alpha=1429/1408,\ \beta=4181/1408\). With
+\((z)_+=\max(z,0)\) use
+\[
+  v_\star(x)=3-\frac{x+63[(x-1)_+-(x-\alpha)_++(x-\beta)_+]}{R}.
+\]
+It takes the values \(2,1,0\) at \(\alpha,\beta,3\). Checking the slopes
+gives \eqref{eq:bar}. Rods \(B,C\) with multipliers \(1,1/65\), meeting
+at \((\alpha,2)\), attain \((f,r)=(43/22,1)\).
+
+\sub{Interpreting the intervals}
+Let \(\ell,u\) denote the displayed lower and upper endpoints.
+Relative to Lv's two specific certificates, the upper endpoints decrease
+by \(30.5248\%\) and \(14.3689\%\), respectively. The relative widths
+\((u-\ell)/\ell\) are \(0.1357819\%\) and \(0.0165588\%\) to upward
+rounding. The lower bounds exceed \(S\) by more than \(12.6549\%\) and
+\(0.3249\%\).
+
+Neither interval asserts that the supremum is attained. Its lower endpoint
+comes from a particular balanced network. Its upper endpoint is a
+universal inequality proved from auxiliary polynomials on the entire state
+square, independently of the network topology. Sections 19 and 20 give
+the two certificates.
+
+\sect{Lower certificates from a network of 852 rods}
+For either table write \(a,d=a+1,L=d+\ell\) for the two breaks and the
+terminal temperature. Use \(X=K_B(u),\ s=L-v\) in the region
+\(u\le d,\ v\ge d\). The design files specify 425 pairs \((X,s)\) on a
+\(17\times25\) array. Temperature recovery uses \(u=X\) for \(X\le a\)
+and \(u=a+(X-a)/64\) otherwise.
+\art{ladder}{7}{Interior nodes in transformed temperature coordinates.
+Lines represent \(B\) links between rows and \(C\) links within each row.
+Filled endpoints on \(s=\ell\) are exits. The hollow point starts a
+two-rod path to \(H\). Terminal links are omitted.}
+
+Rows are indexed from 0 to 16 and columns from 0 to 24. At a nonexit
+node take a vertical \(B\) input from the preceding row, or \(O\) for
+row zero. Its rate is \(b=\Delta X/\Delta s\). The horizontal \(C\)
+output to the next column has rate \(c=\Delta X/(64\Delta s)\).
+At the hollow point \((X_0,s_0)\) insert an \(A,C\) bypass with unit
+reverse current, rate
+\[
+  d_0=\frac{L-X_0}{1+\ell-s_0+a/64}
+\]
+and junction \((u,v)=(X_0+d_0(1+\ell-s_0),a)\).
+Process rows from top to bottom and columns from left to right. If
+\((f_i,r_i)\) is the known horizontal input and \((f_o,r_o)\) the known
+vertical or bypass output, the unknown vertical input and horizontal
+output have reverse currents
+\[
+  y=\frac{f_o-f_i+c(r_i-r_o)}{b-c},\qquad x=r_i+y-r_o.
+\]
+Absent flows are zero. At each exit add an input from \(O\) of rate
+\(\beta=X/\ell\) and a \(C\) output to \(H\) of rate
+\(e=(1+\ell-(X-a)/64)/(1+a/64)\). The input uses \(B\) and reverse
+current \(x(e-c)/(\beta-e)\). Every computed current is positive.
+Exact reconstruction gives ratios \(4.506197437966\ldots\) and
+\(1.960897729431\ldots\). The files contain all 428 node states and all
+852 current pairs, with common denominators cleared.
+
+\sect{Upper certificates from cubic auxiliary fields}
+On a triangle contained in a pair of bands, write \(p=k_a(x)\),
+\(q=k_a(y)\). For \(Z=(F,G)\), impose the matrix condition of
+\cite[Eq.~(41)]{lv}
+\begin{equation}\label{eq:psd}
+   \begin{pmatrix}
+     p F_x &(p F_y+qG_x)/2\\
+     (p F_y+qG_x)/2 &qG_y
+   \end{pmatrix}\preceq 0 .
+\end{equation}
+Indeed, the map \(Z\) in coordinates \((K_a(x),K_a(y))\) then has
+negative semidefinite symmetric derivative, by congruence. Integrating
+along the transformed segment proves \eqref{eq:sec}. The triangles have
+matching traces. Segments on a shared side use the common tangential
+derivative, and finitely many subsegments suffice.
+
+For vertices \(A,B,C\), let \(M=[B-A,C-A]\).
+Use a total-degree three triangular Bernstein patch \cite{farin} with
+controls \(Z_{ij}\) having barycentric indices \((3-i-j,i,j)\).
+The Jacobian is a convex combination, with the degree-two Bernstein
+weights, of six matrices
+\[
+  3\,[Z_{i+1,j}-Z_{ij},\,Z_{i,j+1}-Z_{ij}]\,M^{-1},
+    \qquad i+j\le2 .
+\]
+Consequently six matrix tests per material suffice. Each uses integers
+after clearing positive denominators. For the negative of the matrix
+in \eqref{eq:psd}, test both diagonal entries and the determinant.
+Control values on an edge are indexed by the same barycentric weights
+on its two global vertices in both adjoining faces.
+\art{patches}{8}{The ten controls of a cubic patch give six derivative
+matrices. At right, a detail of the actual \(16,1,4\) certificate. The
+orange lines at \(x=16,\ y=17\) are conductivity changes.}
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Widths & Triangles & Control pairs & Matrix tests & \(\Delta G/\Delta F\)\\
+\midrule
+\(16,1,4\) & 9,283 &42,013 &167,094 & \(1128079/250000\)\\
+\(1,1,1\) & 8,055 &36,493 &144,990 & \(306441/156250\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Together with Section 19 this proves Theorem~\ref{thm:fixed}.\proofend
+
+\sect{Smooth transitions and one-percent uncertainty}
+Use \(h=4\) and smooth the two jumps with the \(C^1\) function
+\[
+ T(z)=\begin{cases}0&z\le-1,\\
+        1/2+3z/4-z^3/4&-1<z<1,\\
+        1&z\ge1.\end{cases}
+\]
+Put \(P(x)=T(4(x-16))\), \(Q(x)=T(16(x-17))\). Take
+\(k_A=1,\ k_B=1+63(P-Q),\ k_C=1+63P\). The masses remain \(21,84,336\).
+The pairwise bounds remain four by ordering. For the SP bound use
+\(v_\star=21-x/4\) to \(x=19\), followed by \(K_C(v_\star)=16(21-x)\).
+On the first portion \(k_i(x)\le k_i(v_\star)\), using
+\(T(-z)=1-T(z)\) across the matched transitions. On the second,
+\(k_i(x)\le64k_i(v_\star)/k_C(v_\star)\) for each row. This gives
+\eqref{eq:bar} at \(R=4\). An \(A,C\) bilayer meets at \((19,16.25)\)
+and attains four.
+
+\sub{A bound uniform over perturbations}
+Permit pointwise multiplicative error of at most \(1\%\) in every
+conductivity and multiplicative error of at most \(1\%\) in each rod
+multiplier, fixed across the two biases. The comparison curve and
+integral envelopes bound every SP network and every two-label network by
+\(4(1.01)/(0.99)=404/99\). The geometry multipliers may already be
+arbitrary in both upper bounds.
+
+Use the six nominal weights of Section 17 divided by \(643129\).
+In order \(O,P,M,J,H\), use the following trial temperatures, each
+decimal representing an exact rational value.
+\begin{align*}
+ U&=(0,11.6675,16.23436,19.5012,21),\\
+ V&=(21,17.3634,17.01624,15.89684,0).
+\end{align*}
+For each experiment take a binary cut with \(H\) included and \(O\)
+excluded, including internal nodes whose actual temperature exceeds
+their trial value. On every crossing, monotonicity bounds the forward
+flow below by its trial cut flux and the reverse flow above by its trial
+cut flux. The two cuts can differ. For each signed trial contribution
+\(z\) use the smaller or larger of \(0.99^2z,1.01^2z\) as appropriate.
+Enumerate all eight cuts independently. Exact integration gives
+\[
+  \mathcal R\ge
+  \frac{249965939757883060737647548344}
+       {60146261750236275794378530003}
+  =4.1559680\ldots > 4.1559 >404/99 .
+\]
+Lean verifies this comparison for positive reverse current. Its input
+is the primitive increment bound obtained by integrating the pointwise
+tolerance. Use the nominal laws to extend increments outside \([0,21]\).
+The identity for the smooth primitive follows by integrating \(T\). For
+\(|z|\le1\) the integral from \(-1\) to \(z\) is
+\(3/16+z/2+3z^2/8-z^4/16\). The two trial integrals on each rod, the
+cut enumeration and the competing upper bounds are machine checked.
+
+\sect{Transfer to continuum upper bounds}
+Consider a bounded connected Lipschitz conductor with disjoint terminal
+patches of positive area, separated so that an \(H^1\) lift exists. Impose
+perfect thermal contact and insulation on the rest of the boundary.
+For a measurable material assignment \(a(z)\) and a temperature
+\(\theta\in H^1(\Omega)\) with the required terminal traces, assume
+\begin{equation}\label{eq:weak}
+  \int_\Omega k_{a(z)}(\theta)\nabla\theta\cdot\nabla\psi\,\dif z=0
+\end{equation}
+for all tests vanishing on both terminals. Take a lift \(\eta\) equal
+to zero on \(O\) and one on \(H\). Define \(f\) by the integral in
+\eqref{eq:weak} with \(u,\eta\), and \(r\) by its negative with \(v,\eta\).
+These definitions are lift-independent. Testing against the states after
+subtracting their lifts yields
+\(Lf=\int k_{a(z)}(u)|\nabla u|^2>0\) and similarly for \(r\).
+Truncation gives \(0\le u,v\le L\) almost everywhere.
+
+\sub{From the square to the physical domain}
+For a Lipschitz pair \(F,G\) that is polynomial on a finite partition
+aligned with material thresholds, test the two equations with the
+compositions after subtracting terminal lifts. As in \cite[Appendix C]{lv},
+this gives
+\[
+ f\Delta F-r\Delta G=
+ \int_\Omega\!\left[
+ pF_x|\nabla u|^2+(pF_y+qG_x)\nabla u\cdot\nabla v
+       +qG_y|\nabla v|^2\right]\dif z .
+\]
+Here \(p=k_{a(z)}(u)\), \(q=k_{a(z)}(v)\). Each coordinate direction gives
+the quadratic form in \eqref{eq:psd}. On a preimage of a straight side,
+the gradient of its normal linear functional of \((u,v)\) vanishes almost
+everywhere on that level set. The two one-sided derivatives agree on the
+tangent. On the preimage of a conductivity jump, the corresponding
+temperature has zero gradient almost everywhere. Both gradients
+vanish on vertex preimages. These facts justify the inequality without
+assigning significance to a threshold value of the conductivity.
+
+The clipped fields of Sections 5 and 15 are piecewise affine on a finite
+polygonal partition. Their secant inequalities imply \eqref{eq:psd}
+by taking interior directional limits. The cubic fields satisfy the same
+condition by construction. All three upper bounds therefore apply to
+every such pair of continuum solutions. This argument uses the scalar
+steady Fourier model and excludes internal heat generation, radiation,
+convection and history-dependent switching.
+
+\sub{Linear thermal contacts}
+The fixed-table estimates also allow imperfect contacts with the same
+nonnegative, bounded linear coefficient \(h\) in both experiments.
+On a finite partition into Lipschitz pieces, use piecewise \(H^1\)
+states and tests, with continuity at perfect contacts. As in the contact
+model of \cite[Section 6]{lv}, add \(\int h[\theta][\psi]\,\dif S\)
+at each resistive interface and require positive terminal heat currents.
+The new test contribution is
+\(\int h([u][F]+[v][G])\,\dif S\). It is nonpositive by the secant
+condition for the constant law \(k=1\), already present in both tables.
+More generally the comparison works after adjoining this law to the
+library used to compute \(S\). In the even-band examples this addition
+preserves \(S=t\), by the same comparison curve.
+
+\sect{Approximating a network by thin rods}
+For the continuum comparison in Section 18 we also need a lower
+construction. We allow three-dimensional conductors of arbitrary shape.
+The following argument concerns a limit of geometries.
+
+\begin{prop}\label{prop:tubes}
+For fixed positive step laws, the rectification ratio of any connected
+finite rod network is a limit of rectification ratios of three-dimensional
+perfect-contact conductors made from the same library.
+\end{prop}
+\lead{Construction.}
+Insert degree-two points to remove parallel edges if needed, keeping the
+same law and the same sum of reciprocal multipliers. Embed a simple graph
+with straight segments in generic position in \(\R^3\). Nonincident
+segments are disjoint. For edge \(e\) of length \(\ell_e\), use a cylinder
+of area \(\epsilon^2\ell_e w_e\) and length
+\(l_e=\ell_e+O(\epsilon)\). At vertices join the ends by connected
+Lipschitz junctions scaled by \(\epsilon\) from fixed templates. Make
+each junction from any one allowed material. Give the two terminal
+junctions Dirichlet patches of fixed positive relative area.
+
+\lead{Solvability.}
+For each fixed geometry approximate the laws by continuous uniformly
+elliptic laws whose primitives converge uniformly on \([0,L]\).
+For continuous laws, freeze the conductivity at an \(L^2\) trial field
+in \([0,L]\) and solve the linear variational problem. Truncation preserves
+the range. The fixed lift and ellipticity bound the images in \(H^1\).
+The map is compact into \(L^2\) and continuous by subtracting two linear
+equations and using dominated convergence along almost-everywhere
+convergent subsequences. Schauder's theorem supplies a solution.
+For the step limit, pass weakly in \(H^1\) and strongly in \(L^2\).
+On each fixed piece the primitives converge strongly in \(L^2\) and
+their gradients converge weakly. This identifies the flux and yields
+\eqref{eq:weak}.
+
+\lead{Junction limits.}
+A comparison lift constant on junctions and affine along cylinders gives
+\(\int|\nabla\theta|^2=O(\epsilon^2)\) by uniform ellipticity and the
+energy-minimising property for the frozen coefficient. On a cap \(D\)
+in junction \(J\), scaled trace and Poincar\'e inequalities give
+\[
+ \frac{1}{|D|}\int_D|\theta-\bar\theta_J|^2\,\dif S
+ \le C\epsilon^{-1}\int_J|\nabla\theta|^2\,\dif z=O(\epsilon).
+\]
+Here the bar denotes the junction average. The same estimate on terminal
+patches forces the correct limiting temperatures. A cap average of any
+primitive differs from its value at the junction mean by \(O(\sqrt\epsilon)\).
+
+
+
+\sect{Limit equations and interpretation}
+\lead{Completion of Proposition~\ref{prop:tubes}.}
+Extract a subsequence along which every junction mean converges.
+Test with a function constant at the prescribed nodal values on junctions
+and interpolated axially on each cylinder. The contribution of rod \(e\)
+to the weak form, divided by \(\epsilon^2\), equals
+\[
+ \frac{\ell_e w_e}{l_e}\,
+ \left(\overline{K_{a_e}(\theta)}_{D_j}-
+       \overline{K_{a_e}(\theta)}_{D_i}\right)
+  (\phi_j-\phi_i).
+\]
+This follows by integrating the axial derivative of the primitive.
+The limit gives the graph equations. Taking a lift with terminal values
+zero and one identifies the limits of the two terminal fluxes divided
+by \(\epsilon^2\). Graph uniqueness from Section 1 identifies every
+subsequence. The limiting reverse flux in these units is positive, so
+the ratios converge.\proofend
+
+This argument differs in setting from linear spectral results on thin
+manifolds \cite{exner}. It uses the exact integrated primitive and
+the energy estimate directly. It proves no finite-thickness equality
+and gives no prescribed fabrication tolerance.
+
+\sub{Consequences for design}
+Proposition~\ref{prop:tubes} and Section 22 enclose the continuum supremum
+in the same two numerical intervals as the graph supremum. They also give
+the same sharp uniform multiplier when comparing three-dimensional
+perfect-contact conductors to the one-dimensional series optimum for
+even \(m\). These implications use no assertion that all continuum
+geometries have exact network equivalents.
+
+With fixed \(m\), there is a finite topology multiplier, independent of
+the number of materials. If the laws and the band count vary, two
+materials suffice for unbounded relative gain. For a fixed table, the
+chain in Section 3 already attains the best performance possible by
+layering. Improving on this performance requires connections beyond
+series and parallel composition.
+
+\sub{Remaining questions}
+The odd-band constant in full generality, the exact suprema in
+Section 18, and the gain under prescribed contrast or bounded rod
+multipliers remain open in this analysis. A large theoretical multiplier
+does not imply a large absolute heat current. Every rod may be scaled
+down by the same factor without changing rectification. A device study
+would therefore also need a throughput constraint.
+
+\sect{Verification and reproducibility}
+\lead{Proof boundary.}
+Lean 4.19.0 with mathlib v4.19.0 verifies the graph statements over the
+reals. In the general theorem, \lk{Table.Network} requires a finite rod
+list, shared positive multipliers, admissible node values and the two
+weak identities. \lk{Table.Optimal} requires an actual series witness
+and an upper bound for every SP composition in both biases.
+\lk{Cascade.same} identifies the explicit primitives with the finite
+table, and \lk{Cascade.actual} constructs a network in that same model.
+The chain witnesses generate graph states via
+\lk{Sized.built} or \lk{Sized.integrated}. For Theorem~\ref{thm:allbudget}
+the hypotheses are on primitives. The explicit quintic example also
+checks their derivatives. General graph solvability is proved in writing.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Statement & Lean declaration under \lk{Diode}\\
+\midrule
+Series optimum on step tables & \lk{Bands.Table.sharp}\\
+Rod count and weak contrast & \lk{Bands.sharp\_rods}, \lk{Bands.weak\_contrast}\\
+Integral bound at equality & \lk{Bands.Envelope.compress}\\
+Rod shortage & \lk{Bands.Pattern.missing}, \lk{Bands.five\_rods}\\
+Fixed contrast & \lk{Bands.budget\_curve}, \lk{Bands.near\_full}\\
+Half budget and SP plateaus & \lk{Bands.half\_budget}, \lk{Bands.plateau}\\
+General rod budget curve & \lk{Bands.Alternating.all\_budgets}\\
+Step and smooth examples & \lk{Bands.Wide.exact\_curve}, \lk{Bands.Quintic.exact\_curve}\\
+Smooth law and derivative & \lk{Bands.Quintic.certified}\\
+General upper bound & \lk{Bands.Table.limit}\\
+Sharp even-band multiplier & \lk{Bands.sharp\_even}\\
+Unbounded relative gain & \lk{Cascade.unbounded}\\
+A sharp three-band factor & \lk{Ceiling.sharp\_factor}\\
+Two-material strict example & \lk{TwoLaws.separation}\\
+Fixed enclosures & \lk{benchmark\_critical}, \lk{benchmark\_equal}\\
+Smooth laws and tolerance & \lk{Smooth.bilayer}, \lk{Smooth.robust}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\lead{Cubic certificates.}
+The Python verifier checks oriented edge cancellation, the exterior
+boundary, positive areas, shared controls and each matrix with integers.
+The Lean proof sweeps from the bottom and right sides of the square to
+the left and top using a sheared coordinate \(10^{16}x+y\). Each move
+adds a triangle along one or two full edges with matching cubic traces.
+A finite closed cover lifts the local inequalities to each whole secant.
+The cubic proof telescopes a symmetric multiaffine representation.
+This avoids numerical differentiation and mesh sampling. The numerical
+conic search, using Clarabel \cite{clarabel}, is outside the proof.
+
+\lead{Independent checks.}
+Run \lk{python check.py} with Python 3.10 or later for exact checks,
+regeneration and tests. Use \lk{python curve.py} to export a chain.
+Run \lk{python replay.py --core} for structural proofs or
+\lk{python replay.py} for the full Lean audit with pinned dependencies.
+The continuum arguments, the integral interpretation of the transition
+model in Section 21, bibliographic priority and numerical searches are
+outside these Lean statements. No laboratory measurements are used.
+

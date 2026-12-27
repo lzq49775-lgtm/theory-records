@@ -1,0 +1,6 @@
+9283 triangles, 42013 controls, 104178 cones
+Search 1: Solved, 4.512314734204, max local eigenvalue 2.168e-05
+Search 2: Solved, 4.512315558264, max local eigenvalue 1.123e-07
+Search 3: Solved, 4.512315688885, max local eigenvalue 1.4e-08
+Search 4: Solved, 4.512315991972, max local eigenvalue -8.422e-10
+Exact check passed: 225617/50000 = 4.512340000, 167094 matrix tests, integer slack 12010784924817750444116152405564940

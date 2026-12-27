@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt,headsep=10pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{17334C}
+\definecolor{sea}{HTML}{00756C}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={Temperature reversal under monotone cooling}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}THERMAL MEMORY\quad / \quad Monotone cooling}
+\fancyhead[R]{\small\sffamily\color{sea}Research note\quad 27 Dec 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Working manuscript\quad$\cdot$\quad Analytical model}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\emergencystretch}{1.7em}
+\newcommand{\sect}[1]{\vspace{4pt}{\large\sffamily\bfseries\color{ink}#1\par}}
+\newcommand{\claim}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\E}{\mathrm{e}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv #1}}
+\raggedbottom
+\linespread{1.065}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}How far can two identical samples reverse\\[3pt] their temperature order under cooling alone?\par}
+\vspace{6pt}
+\claim{Abstract}Two samples are cooled separately between common bath endpoints and then relax in the same environment. We maximize the smaller of the initial lead and the subsequent deficit. For a positive mixture of first-order responses, any pair of monotone bath histories gives a margin strictly below $3-2\sqrt2$ times the bath span. This supremum is sharp. We obtain the exact ceiling for a rate band and identify when its fast endpoint ceases to be optimal. With a finite cooling speed, we reconstruct both optimal baths for any given sample and observation time. When the spectrum and delay can be designed, every optimum uses two distinct rates. At prescribed rates we give two scalar root equations and a closed formula for the separation of the cooling intervals.
+
+\sect{1\quad A measurable reversal}
+Normalize the hot and cold bath endpoints to 1 and 0 and the preparation duration to 1. Let $s$ measure time backwards from the end of preparation. Each bath temperature increases with $s$. Its derivative is a nonnegative cooling speed in forward time. Denote these derivatives by $U,V$. For an individual speed limit $P$,
+\begin{equation}
+ 0\le U,V\le P,\qquad \int_0^1U(s)\dd s=\int_0^1V(s)\dd s=1.
+ \label{controls}
+\end{equation}
+Thus $P$ is the maximum cooling speed divided by the required mean speed. The only feasible controls at $P=1$ coincide. Below, $P>1$. In physical units $\lambda_i$ is a relaxation rate multiplied by the preparation duration, and $t$ is a delay in units of that duration.
+
+The samples start with identical corresponding modal states. For each mode the temperature follows a first-order linear relaxation toward its bath. Integrating the equation and then integrating by parts gives the temperature difference of the two samples after the baths meet,
+\begin{align}
+ F(s)&=\sum_i p_i\E^{-\lambda_i s},\quad
+ Z_\lambda=\int_0^1 \E^{-\lambda s}(U-V)(s)\dd s,\nonumber\\
+ \Delta(t)&=\sum_i p_i Z_{\lambda_i}\E^{-\lambda_i t},\qquad
+ m(t)=\min\{\Delta(0),-\Delta(t)\}.\label{margin}
+\end{align}
+There are finitely many modes with $\lambda_i,p_i>0$ and $\sum p_i=1$. We merge repeated rates. A positive margin certifies both signs in the specified order. One physical realization uses independent thermal masses with common bath exposure and heat-capacity weights. Distinct preparation baths are essential here. No phase transition or change in material properties is modeled.
+
+\claim{Scope}We distinguish a fixed sample from a design problem in which the rates and weights may be selected. Steps are represented by point masses of cooling. In the ideal long-history problem, the support of each cooling law can extend arbitrarily far into the past. The finite-speed problem always uses \eqref{controls}.
+\newpage
+\sect{2\quad A sharp ceiling for any rate band}
+Allow two probability laws of cooling ages on $[0,\infty)$ in place of $U\dd s,V\dd s$. Fix $0<a<b$ with all rates in $[a,b]$. Put
+\[
+ x=\E^{-at},\quad y=\E^{-bt},\quad X=\sqrt{1+x},\quad Y=\sqrt{1+y},\qquad
+ w_0=\frac{\log(b/a)}{b-a},\quad D=\E^{-aw_0}-\E^{-bw_0}.
+\]
+\claim{Theorem 1}At any $t>0$, the supremum over both laws and the entire spectral band is
+\begin{equation}
+ D\,\frac{X-Y}{X+Y}.\label{band}
+\end{equation}
+The best delay $T$ is the unique positive solution of
+\begin{equation}
+ b\E^{-(b-a)T}+(b-a)\E^{-bT}=a.\label{time}
+\end{equation}
+The supremum over unrestricted positive rates and times is $3-2\sqrt2$. No finite sample attains this last value.
+
+\claim{Proof}For any two rates in the band, their exponential kernels are ordered, and their pointwise distance is bounded by $\max_{s\ge0}(\E^{-as}-\E^{-bs})=D$. Integrating against each probability law gives two differences of the same sign, each of magnitude at most $D$. Subtracting yields $\max_i Z_i-\min_i Z_i\le D$, where $Z_i=Z_{\lambda_i}$. Positive reversal requires both signs. Set $-A=\min Z_i$ and $B=\max Z_i$.
+
+Write $r_i=\E^{-\lambda_i t}$ and $c=(Ax+By)/(A+B)$. The inequality $Z_i(c-r_i)\le AB(x-y)/(A+B)$ follows by considering the two signs of $c-r_i$. Average and divide by $1+c$. Since the smaller signed margin cannot exceed their weighted mean,
+\begin{equation}
+ m(t)\le H=\frac{AB(x-y)}{A(1+x)+B(1+y)}
+ \le (A+B)\frac{X-Y}{X+Y}.\label{pair}
+\end{equation}
+The last step uses $(A+B)(AX^2+BY^2)-AB(X+Y)^2=(AX-BY)^2$. A pair with slow response $-A$ and fast response $B$ realizes $H$ at slow weight
+\begin{equation}
+ p=\frac{B(1+y)}{A(1+x)+B(1+y)}.\label{weight}
+\end{equation}
+For sharpness, cool bath B at age $w_0$. Cool a fraction $q$ of bath A at age zero and the rest arbitrarily early. In the limit $A=\E^{-aw_0}-q$, $B=q-\E^{-bw_0}$. Choose the unique intervening $q$ giving $AX=BY$ and use \eqref{weight}. Maximizing \eqref{band} minimizes $(1+y)/(1+x)$. Differentiation yields \eqref{time}, with the left side decreasing from $2b-a$ to zero.
+
+Finally $D\le1$, $X\le\sqrt2$, and $Y>1$, giving the strict bound. At $a=1/n$, $b=n$ and $t=1$, both $D$ and $x$ approach 1 and $y$ approaches zero. The construction then approaches $(\sqrt2-1)^2$. Finite steps can be smoothed by short ramps. \hfill$\square$
+\newpage
+\sect{3\quad Recovering the best baths for a fixed sample}
+We return to \eqref{controls}. Fix $t>0$ and a sample with at least two distinct rates. Set $d=1/P$. For a number $c>0$ define
+\begin{align}
+ W_c(s)&=F(s+t)-cF(s),\nonumber\\
+ R_h(z)&=\frac{F(z+t)-F(z+h+t)}{F(z)-F(z+h)},\qquad 0\le z\le 1-h.
+ \label{window}
+\end{align}
+For $0<h<1$, let $z_h$ solve $R_h(z_h)=c$, with the answer clipped to the nearest endpoint if $c$ lies outside the range. Use
+\begin{equation}
+ u=z_{1-d},\quad w=z_d,\qquad
+ U=P(1-\mathbf1_{[u,u+1-d]}),\qquad V=P\mathbf1_{[w,w+d]}.
+ \label{baths}
+\end{equation}
+
+\claim{Theorem 2}There is a unique $c$ for which \eqref{baths} gives $\Delta(0)+\Delta(t)=0$. At that value both windows are interior and the two baths maximize $m(t)$ uniquely up to null sets. For $P\ge2$ the cooling interval of B is contained in the pause of A. For $1<P<2$ the containment reverses.
+
+\claim{Proof}The ratio $R_h(z)$ is the weighted mean of $\E^{-\lambda_i t}$ with weights proportional to $p_i(1-\E^{-\lambda_i h})\E^{-\lambda_i z}$. Its derivative is minus the covariance of $\lambda_i$ and $\E^{-\lambda_i t}$ under these weights, hence strictly positive. The same argument with $p_i\lambda_i\E^{-\lambda_i z}$ gives a strictly increasing ratio $F'(z+t)/F'(z)$. Consequently $W_c$ increases and then decreases, possibly with one part absent. Its top set of length $h$ is an interval. The integrated value on $[z,z+h]$ has derivative
+\[
+ W_c(z+h)-W_c(z)=[F(z)-F(z+h)]\,[c-R_h(z)].
+\]
+The top set therefore starts at $z_h$. Its boundary level has zero measure. Among controls in $[0,P]$ of integral one, filling a top set of length $d$ maximizes the integral against $W_c$ uniquely. Subtract the boundary value from $W_c$ to see this pointwise. The minimum fills the complementary bottom set. This proves \eqref{baths} maximizes $c\Delta(0)-\Delta(t)$ and also proves the nesting.
+
+As $c$ increases, each window moves continuously to the right. The balance residual is the integral of $U-V$ against the strictly decreasing $F(s)+F(s+t)$. It increases strictly whenever either window moves. It starts negative and ends positive. If $u=0$, bath A fills the oldest ages and has the smallest possible integral against the decreasing kernel. If $w=0$, bath B fills the youngest ages and has the largest integral. In either case the residual is strictly negative since the two controls cannot coincide for nested top sets. The opposite endpoints give a strictly positive residual. Thus the root is unique and interior. At the root, the weighted mean with weights $c/(1+c)$ and $1/(1+c)$ equals the smaller margin. It is positive because identical constant speeds yield zero and do not maximize the nonconstant linear objective. \hfill$\square$
+\newpage
+\sect{4\quad When the spectrum can be designed}
+\claim{Theorem 3}For $P>1$ the maximum $\calM(P)$ over all positive rates, weights, histories and observation times exists. Every optimizer uses exactly two distinct rates. This also holds on a nondegenerate compact positive rate band.
+
+\claim{Proof}For any history and delay, let $C$ be the maximum of zero and \eqref{pair}'s $H$ over pairs of responses $-A<0<B$ with respective decay factors $x,y$. A common $\theta\in[0,1]$ satisfies $Z_i[\theta(1+r_i)-r_i]\le C$ for all modes. Indeed, each negative mode requires $\theta\ge(Ax-C)/(A(1+x))$ and each positive one requires $\theta\le(C+By)/(B(1+y))$. Pairwise compatibility is exactly $H\le C$. Averaging gives $m\le C$, so optimizing pairs suffices.
+
+There is a positive feasible value $m_0$ by Theorem 2. For a competitive pair $x>y$, hence $a<b$. The cumulative difference $h(s)=\int_0^s(U-V)$ satisfies $|h(s)|\le\min(1,Ps)$. Using $Z_\lambda=\lambda\int_0^1h(s)\E^{-\lambda s}\dd s$ gives $|Z_\lambda|<\min(\lambda,P/\lambda)$. Since $H\le\min(A,B)$, competitive rates lie in $[m_0,P/m_0]$ and $t\le\log(1/m_0)/m_0$. Theorem 2 reduces the controls to two closed intervals of possible starts. Maximize the original continuous margin over these compact sets and $0\le p\le1$. Degeneracies have nonpositive margin.
+
+At a global maximum all active modal inequalities must be equalities. Thus no response vanishes and every opposite-sign pair is optimal after reweighting. Its optimal time minimizes $(1+y)/(1+x)$ since $H$ decreases strictly in this ratio. Equation \eqref{time} is equivalent to $at/(1+\E^{at})=bt/(1+\E^{bt})$. All active rates share this score by pairing across signs. For $k>0$ the equation $v=k(1+\E^v)$ has at most two roots by strict convexity. \hfill$\square$
+
+\claim{Corollary}Finite speed excludes both edges of any sufficiently wide band. If the band contains $[m_0,P/m_0]$, every optimizing rate lies strictly inside. For example $P=4$ and the design on page 6 permit $m_0=0.045$. A band $[0.001,2000]$ then has the unrestricted optimum, while using just the endpoints yields at most $0.001$.
+
+\claim{Budget symmetry}For $P'=P/(P-1)$, use $U'=(P-V)/(P-1)$ and $V'=(P-U)/(P-1)$. This bijection rescales every signed difference and gives
+\begin{equation}
+ \calM(P)=(P-1)\calM(P').
+ \label{dual}
+\end{equation}
+The identity holds even for a fixed spectrum and delay. The optimum strictly increases with $P$ because the old optimal controls cannot be the unique saturated controls at a larger speed. Thus $\calM(P)/(P-1)$ strictly decreases.
+\newpage
+\sect{5\quad An explicit solution for two prescribed rates}
+Fix $a<b$ and optimize the mixture weight, both baths and $t$. Set $t=T$ from \eqref{time}. For $J_\lambda(h)=1-\E^{-\lambda h}$, define
+\begin{equation}
+ \delta=\frac{1}{b-a}\log
+ \frac{J_b(d)J_a(1-d)}{J_a(d)J_b(1-d)},\qquad w=u+\delta .
+ \label{offset}
+\end{equation}
+Indeed, equality of the two ratios in \eqref{window} means the relative weights of the two exponentials are the same for the two intervals. Canceling the common modal weights gives \eqref{offset}. The offset depends only on the two rates and $P$. Its sign changes at $P=2$ because $J_b(h)/J_a(h)$ strictly decreases with $h$.
+
+\claim{Theorem 4}The optimum at prescribed rates is unique. Put
+\[
+ S_\lambda=\frac{P J_\lambda(1)}{\lambda},\quad
+ C_\lambda=\frac P\lambda\big[J_\lambda(1-d)+\E^{-\lambda\delta}J_\lambda(d)\big],
+ \qquad u_\lambda=\frac{\log(C_\lambda/S_\lambda)}{\lambda}.
+\]
+The start $u$ is the unique root on $(u_b,u_a)$ of
+\begin{equation}
+ (1+y)a C_a\E^{-au}B^2=(1+x)b C_b\E^{-bu}A^2,\qquad
+ A=C_a\E^{-au}-S_a,\quad B=S_b-C_b\E^{-bu}.
+ \label{balance}
+\end{equation}
+Use \eqref{weight} and \eqref{baths} to recover the sample and baths.
+
+\claim{Proof}At an optimum the signs follow from positive $H$ and the slow decay being larger. The windows are interior by Theorem 2 and the slow weight lies strictly between zero and one. Direct integration gives $Z_\lambda=S_\lambda-C_\lambda\E^{-\lambda u}$. Thus $u_b<u<u_a$. At fixed delay minimizing $(1+x)/B+(1+y)/A$ gives \eqref{balance}. The reciprocal of $A$ is strictly convex since $2(A')^2-AA''=a^2 C_a\E^{-au}(C_a\E^{-au}+S_a)>0$. The reciprocal of $B$ is strictly convex by positivity and strict concavity of $B$. The sum diverges at both ends. Existence of an interior feasible optimizer was already established, so its stationary point must be the unique root on the entire interval. \hfill$\square$
+
+\claim{Fixed slow weight}The same delay $T$ is optimal for every prescribed $0<p<1$ when the two baths can still be optimized. Existence follows from compactness of the two window starts and decay at infinity. At a positive optimum Theorem 2 gives balance. If the same baths gave a larger deficit at a nearby delay, the smaller margin there would still attain the global maximum without balance, contradicting Theorem 2. Hence $\Delta'(t)=0$. Dividing the two equalities
+\[
+ pA(1+x)=(1-p)B(1+y),\qquad paAx=(1-p)bBy
+\]
+yields \eqref{time}. For a fixed weight, use the first equality in place of \eqref{balance}. Its left side decreases and the right side increases with $u$, so it determines a unique program. This argument does not fix the peak time of an arbitrary preassigned preparation.
+
+\claim{A common benchmark}At $P=2$, every absolutely continuous difference with $h(0)=h(1)=0$ and $|h'|\le2$ almost everywhere is feasible by $U=1+h'/2$, $V=1-h'/2$. The implied bound $|h|\le1$ is automatic. Thus the model coincides in its difference variable with the separate preparation problem that permits reheating and caps the speed of the difference at 2. The accompanying integer interval certificate gives
+\[
+ 0.02796185206254369228<\calM(2)<0.02796185206254369229 .
+\]
+At other budgets the two constraints must be distinguished.
+\newpage
+\linespread{1.01}\selectfont
+\sect{6\quad A cooling program and two independent checks}
+Take $a=1$, $b=16$ and $P=4$. The optimal slow fraction is $0.35127036$. In forward time, bath A cools at speed 4 until time $0.16291761$, holds at $0.34832958$, then resumes cooling at $0.91291761$. Bath B cools only from $0.60619369$ to $0.85619369$. Both reach zero by the end of preparation. The sample that has just experienced the last temperature drop is warmer at that instant. Its fast component relaxes rapidly, revealing the deficit accumulated by its slow component.
+
+
+The best delay is $T=0.22217466$ for all rows below. Fixing the slow weight to $1/2$ at $P=4$ gives a smaller margin of $4.089548\%$ at exactly the same delay, after both baths are reoptimized.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Speed cap $P$ & Slow fraction & Pause start $u$ & Cooling start $w$ & Margin (\%)\\
+\midrule
+1.25 & 0.369762 & 0.144840 & 0.073537 & 1.260814\\
+1.50 & 0.329137 & 0.141331 & 0.105632 & 1.919653\\
+2 & 0.312487 & 0.129962 & 0.129962 & 2.764117\\
+3 & 0.329137 & 0.105632 & 0.141331 & 3.839305\\
+4 & 0.351270 & 0.087082 & 0.143806 & 4.544206\\
+5 & 0.369762 & 0.073537 & 0.144840 & 5.043257\\
+10 & 0.419878 & 0.040557 & 0.147545 & 6.251390\\
+100 & 0.479915 & 0.004352 & 0.153293 & 7.601626\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 1.} Starts $u,w$ use the backward age coordinate of \eqref{baths}. The paired rows $1.25,5$ and $1.5,3$ illustrate \eqref{dual}.}
+
+\claim{Checks}For 112 fixed-sample and fixed-delay cases, we independently assigned free cooling speeds to both baths on each mesh cell. The mesh contained the predicted knots and 64 uniform cells before refinement. A linear program used ten-point Gaussian quadrature to integrate each kernel. The maximum absolute difference from Theorem 2 was $6.18\times10^{-15}$ or less. On 28 designed pairs a separate fixed-sample calculation recovered the two starts and the margin to within $6.18\times10^{-15}$. These are floating-point tests.
+\newpage
+\sect{7\quad What changes when steps are allowed?}
+\claim{Finite duration}Allow probability laws on $[0,1]$ with no speed cap. For prescribed $a<b$ and adjustable weight set
+\[
+ k=\frac{1-\E^{-b}}{1-\E^{-a}},\quad
+ v=\frac{\log(b/(ka))}{b-a},\qquad
+ G=k\E^{-av}-\E^{-bv}-(k-1).
+\]
+The exact optimum, with $x,y,X,Y$ evaluated at $T$, is
+\begin{equation}
+ \frac{G(x-y)}{(X+\sqrt k\,Y)^2}.\label{step}
+\end{equation}
+Indeed $\phi(s)=k\E^{-as}-\E^{-bs}$ has equal endpoint minima and a unique interior maximum at $v$. Thus $kA+B=\int\phi\,\dd(\nu-\mu)\le G$ for cooling laws $\mu,\nu$ of A and B. The two responses satisfy
+\[
+ (kA+B)\left(\frac{X^2}{B}+\frac{Y^2}{A}\right)\ge (X+\sqrt k\,Y)^2.
+\]
+Cool B at $v$ and split A between ages zero and one. As the fraction at zero increases, $A$ decreases through zero and $B$ increases through zero, with $kA+B=G>0$. The split $A\sqrt k X=BY$ gives equality. Time optimization again uses \eqref{time}.
+
+In a compact rate band the faster rate must now equal the upper endpoint. To see this, keep the split $q$ at age zero, $v$ and $a,t$ fixed and increase $b$. For $B=q+(1-q)\E^{-b}-\E^{-bv}>0$ we have
+\[
+ 1-q<\frac{1-\E^{-bv}}{1-\E^{-b}}<v\E^{b(1-v)} .
+\]
+The second inequality follows from strict convexity of the exponential. Thus $B'>0$, while $y$ decreases, improving $H$. The pair reduction on page 4 still applies. The slow endpoint need not be used because $A\le 1-\E^{-a}$ tends to zero as $a\downarrow0$. For $a=1,b=16$, \eqref{step} gives $7.76650\%$ compared with $10.83987\%$ for the long-history band supremum in \eqref{band}.
+
+\claim{Fixed sample with unlimited history}For fixed $F$ the supremum at delay $t$ is
+\[
+ \max_{w\ge0}\frac{F(t+w)-F(t)F(w)}{1+F(t)} .
+\]
+Use $c=F(t)$ in the linear objective of Theorem 2. The function $W_c$ is nonnegative by positive covariance and vanishes at both age endpoints $0,\infty$. Put B at its maximum and A at the endpoints with fraction $[F(w)+F(t+w)]/[1+F(t)]$ at zero to balance the margins. Approximate the infinite age by finite ages. For a nontrivial mixture every maximizing pair of this supremum formula has $t>w$. The numerator is symmetric and positive inside, so swapping excludes $t<w$. At equality the two partial derivatives of the numerator coincide while the denominator decreases only with $t$, excluding stationarity. A positive maximum is interior since the covariance vanishes at all four boundaries.
+\newpage
+\sect{8\quad Interpretation and evidence}
+\claim{Cost of a finite speed}For a finite preparation window, the sharp ceiling of Theorem 1 is approached when both the rates and speed budget can vary. For example, let $P=n^4$, $a=n$, $b=n^3$, $w=t=n^{-2}$. In \eqref{baths} take $u=q/P$ with $q=2-\sqrt2$. Then $Z_a\to q-1$, $Z_b\to q$, $x\to1$ and $y\to0$. Formula \eqref{weight} gives the claimed limit. The symmetry \eqref{dual} immediately gives the opposite limit,
+\[
+ \lim_{P\downarrow1}\frac{\calM(P)}{P-1}=
+ \lim_{P\to\infty}\calM(P)=3-2\sqrt2 .
+\]
+The technical supplement estimates the deficit at large $P$ and treats uniqueness in the limiting regimes. Theorems 1--4 do not require that expansion. They leave open whether the pair of optimal rates is unique for every intermediate speed cap.
+
+\claim{Relation to prior work}Linear-response Kovacs theory already relates a memory hump to the relaxation function \cite{pb}. A recent analysis of positive memory spectra identifies equal waiting time and peak delay for a matched protocol \cite{deg}. Our objective requires a positive temperature lead at the start of relaxation. The denominator on page 7 breaks the exchange symmetry of the covariance and gives a strictly longer optimal delay for the ideal fixed-sample problem.
+
+Finite quench duration and the role of preparatory histories have been studied for time-delayed Newton cooling \cite{finite,santos}. Control of reachable states also arises in granular fluids \cite{rios}. We use independent first-order modes with positive weights. Our contribution is the joint solution under two separate monotonicity and speed constraints. The linear supporting functional, pair reduction and observation equation are tools shared with earlier work, including our unrestricted-history calculations. Priority beyond these comparisons is unsettled.
+
+\claim{Verification boundary}Lean 4.19 checks the strict ceiling for arbitrary probability laws of cooling ages and finite positive mixtures, the band inequality given a uniform kernel bound, the algebraic equality conditions and the elementary control transformation. The derivation from the heat equations, constructions of sharpness, optimization of intervals and limiting arguments are analytical proofs. The numerical programs supply reproducibility checks. No experimental validation or editorial review is implied. AI tools assisted with derivations, software and drafting.
+
+\begingroup\small
+\renewcommand{\refname}{\normalsize\sffamily\color{ink}References}
+\begin{thebibliography}{5}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\bibitem{pb} A. Prados and J. J. Brey. The Kovacs effect: a master equation analysis. \emph{J. Stat. Mech.} (2010) \href{https://doi.org/10.1088/1742-5468/2010/02/P02009}{P02009}.
+\bibitem{deg} A. Degro, J. L\'opez-Molina, A. Moncho-Jord\'a and J. Dzubiella. Memory storage and dissipation select maximal Kovacs response. \arx{2612.26056} (2026).
+\bibitem{finite} A. Santos. Time-delayed Newton's law of cooling with a finite-rate thermal quench: Impact on the Mpemba and Kovacs effects. \emph{Phys. Rev. E} \textbf{111}, \href{https://doi.org/10.1103/PhysRevE.111.055402}{055402} (2025).
+\bibitem{santos} A. Santos. The role of preparation protocols in the Mpemba effect under time-delayed Newton cooling. \arx{2611.12328} (2026).
+\bibitem{rios} C. R\'ios-Monje et al. Optimal preparation and reachable-state constraints in the Mpemba effect. \arx{2607.12955} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

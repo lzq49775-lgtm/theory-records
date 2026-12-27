@@ -1,0 +1,12 @@
+name = "diode_bounds"
+version = "1.0.0"
+defaultTargets = ["DiodeBounds"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "DiodeBounds"
+roots = ["Series", "Network", "Barrier", "Family", "Pairs", "Symmetry", "DoubleGain", "Trial", "Witness", "TwoLaws", "TwoBand", "Secants", "Patch", "Ceiling", "Ports", "CascadeLaw", "CascadeBand", "CascadeRates", "CascadeMain", "CascadeLinks", "Cascade", "Partition", "Shooting", "Optimiser", "Layers", "CountBands", "NetworkLimit", "RodCount", "ShortChain", "Markers", "RodPattern", "RodField", "RodSharp", "Equality", "Saturation", "RodNetwork", "Realise", "Milestones", "Loss", "Shortfall", "Fewer", "Debits", "Summed", "Deficit", "HalfBudget", "Tally", "Branch", "ChainCap", "Cuts", "ShortRods", "Staircase", "Alternation", "PairCount", "Plateau", "SizeAudit", "Medium", "Response", "UnitFlow", "Thomson", "Reach", "Spacing", "Labels", "Alternating", "WideField", "WideLoad", "WideCap", "WideLinks", "WideSmall", "WideLong", "AllBudgets", "Wide", "GraphCurve", "Quintic", "SmoothCurve", "JoinRamp", "Conductivity", "CurveAudit", "Smooth", "SmoothLimit", "SmoothPairs", "TrialTable", "Robust", "CascadeTable", "Sharp", "Triangle", "GridCell", "Strip", "Grid", "StepCheck", "Ledger", "Tiles", "Bezier", "Facet", "SweepGeometry", "Rim", "Flanks", "Advance", "Border", "Reject", "CriticalLadder", "EqualLadder", "CriticalTable", "EqualTable", "EqualCubic", "CriticalCubic", "Results", "Audit"]

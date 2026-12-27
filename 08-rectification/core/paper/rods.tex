@@ -1,0 +1,334 @@
+\sect{Computing the minimum number of rods}
+For a fixed table, the path of Section 3 gives both the value \(S\)
+and the smallest number of rods attaining it among SP networks.
+Write \(D_a(x)=K_a(x)+S K_a(v_\star(x))\).
+
+\sub{Equality under composition}
+In Lemma~\ref{lem:comparison}, assume \(x<X\) and \(f=Sr\).
+Then \(y=v_\star(x)\) and \(Y=v_\star(X)\). Moreover, \([x,X]\)
+can be partitioned into at most as many intervals as there are rods,
+with some \(D_a\) constant on each interval.
+
+For a single rod this follows from strict increase of \(K_a\) and
+the comparison inequality. At a series junction the proof of the lemma
+first selects one part. Equality on that part forces \(w=v_\star(z)\),
+so equality applies to the other part as well. The forward current is
+positive, hence \(x<z<X\). Concatenate the two partitions. In parallel
+each term saturates its bound, so retain any one partition. This
+proves the assertion by induction. A network with \(r=Sf\) is handled
+by the terminal exchange of Section 3.
+
+On each positive-length cell segment record the set of maximisers of
+\(A_{ij}\). Group consecutive sets as long as their intersection
+remains nonempty. When it becomes empty, start a new group. Each group
+needs a single rod. Conversely, sample one interior point of each
+segment away from the finitely many junctions of the partition above.
+The assigned label must maximise \(A_{ij}\) there. The points therefore
+give a feasible grouping using no more groups than that partition.
+Taking the longest possible first group is optimal, since deleting a
+longer prefix cannot increase the number of groups for the remainder.
+
+\sub{Exact rational shooting}
+The program \lk{series.py} uses at most \(2m-1\) trial paths. Write
+\(z=R(L-y)\). In a known cell the slope of \(z\) against \(x\) is
+\(A_{ij}\). At entry write \(x=c+dR,\ z=e+fR\). The next vertical
+line \(X=b_{i+1}\) and horizontal line \(z=ZR,\ Z=L-b_j\) tie at
+\[
+        R_0=\frac{A_{ij}(X-c)+e}{Z-f+A_{ij}d}.
+\]
+Initially all four coefficients vanish. The invariants \(c\le b_i\),
+\(d,e\ge0,\ f\le L-b_{j+1}\) ensure \(R_0>0\). A trial at \(R_0\)
+from the original terminals determines its order relative to \(S\)
+by Section 3. If \(R_0<S\), take the vertical exit and replace
+\((x,z)\) by \((X,z+A_{ij}(X-x))\). If \(R_0>S\), take the horizontal
+exit and use \((x+(ZR-z)/A_{ij},ZR)\). Both updates preserve the
+invariants. Equality ends the search, at latest at the final corner.
+All operations are rational on rational data.
+
+\sect{Two materials that require every rod}
+Choose any \(n\ge1,\ R>1,\ c>1\). Put
+\[
+  m=n+1,\quad \alpha=Rc,\quad A=n(Rc^2-1),\quad
+  w=c(R-1),\quad X=n(R-1),\quad L=A+nw .
+\]
+The first band has width \(A\) and both conductivities equal one.
+On the remaining \(n\) bands of width \(w\), material \(U\) takes
+values \(\alpha^{-1},\alpha,\alpha^{-1},\ldots\), and material \(V\)
+uses the opposite assignment.
+
+\begin{thm}[Sharp rod budget]\label{thm:rods}
+This table has \(\gm=S=R\), attained by a series chain of \(2n\) rods.
+For a finite network with \(p\) rods, if \(p+k\le2n\) and \(k\ge1\)
+then \(\mathcal R\le RM/(M+\kappa_k)<R\), with constants as in
+Section 11. Taking \(R,c\) close to one makes the full table contrast
+smaller than any prescribed \(D>1\).
+\end{thm}
+
+\lead{Attainment.}
+Use the path
+\[
+ v_\star(x)=\begin{cases}
+ L-cx & 0\le x\le X,\\
+ A-(x-X)/R & X\le x\le A,\\
+ c(L-x)& A\le x\le L.
+ \end{cases}
+\]
+The identities \(v_\star(X)=A,\ v_\star(A)=c^2X<A\) give continuity.
+The first and last parts each pass through \(n\) outer bands in one
+coordinate, with the other coordinate in the first band. Their optimal
+slope is \(-\alpha/R=-c\). The middle part allows either label.
+The first part ends with the low label on the first outer band and the
+last starts with the high label there. Thus the two strings together
+force \(2n\) alternating labels by Section 9.
+
+\art{count}{3}{Take \(n=3,\ R=8/3,\ c=3/2\) and scale all widths by
+\(2/5\), giving \(6,1,1,1\). The conductivity axis uses a logarithmic
+scale. Attaching the central part to \(U\) gives six rods with multipliers
+\(4,4,4/7,2/3,2/3,2/3\), in order from \(O\) to \(H\).}
+
+\sect{Quantitative losses from missing rods}
+Let \(U_0,B_0\) be the primitives of the pointwise maximum and minimum.
+Use the notation
+\[
+ M=U_0(L)=A+\alpha nw=R B_0(L),\qquad
+ H=R(A-c^2 X),\qquad \lambda=H/A\in(0,1).
+\]
+The integral bound of \cite{lv} gives \(\gm\le R\).
+Define \(\delta=w/2,\ d=(\alpha-\alpha^{-1})\delta,\ 
+g=(1-\alpha^{-1})\delta\), and
+\[
+        \rho=\min\{d,2Rg\}>0,\qquad \kappa_k=\min\{H^2/A,\ k\rho\} .
+\]
+For each edge choose its orientation so \(x=u_i\le u_j=x'\), with
+reverse values \(y,y'\) in the same order. Put \(P=\delta_e K_a(u)\),
+\(Q=\delta_e K_a(v)\), \(C=\delta_e U_0(u)\), \(B=\delta_e B_0(v)\).
+Then \(C\ge P\ge0\) and \(B(Q-B)\ge0\). The edge loss
+\[
+ W=P(C+2RB)+R^2QB
+   =P(C-P)+(P+RB)^2+R^2B(Q-B)
+\]
+is nonnegative. Summation in \eqref{eq:k} gives
+\(\sum_e w_eW=M(Rr-f)\). We need two estimates.
+
+\lead{Simultaneously high temperatures.}
+Use the nodal potential
+\[
+ Z(x,y)=(2\lambda-\lambda^2)U_0(x)
+       +2\lambda R[B_0(y)-B_0(L)] .
+\]
+It satisfies \(Z(x,y)\ge Z(A,A)=H^2/A\) whenever \(x,y\ge A\).
+The inequality \(W\ge P\delta_e Z\) follows by completing the square.
+The remainder is
+\((1-\lambda)^2P(C-P)+[(1-\lambda)P+RB]^2+R^2B(Q-B)\).
+
+\lead{Accumulated cost of a wrong material.}
+When \(y'\le y\), put \(z=-B,\ q=-Q,\ h=(q-z)/(\alpha+1)\).
+Since \(z\le q\le\alpha^2z\), we have \(0\le h\le(\alpha-1)z\).
+The same loss has the useful expansion
+\[
+ W=P(C-P+2Rh)+[P-R(z+h)]^2+R^2h[(\alpha-1)z-h].
+\]
+If \(y'>y\), set \(h=0\). In either case \(W\ge P(C-P+2Rh)\).
+Every disjoint half-band crossed forward on the low material adds
+\(d\) to \(C-P\). For decreasing reverse temperature, every disjoint
+half-band crossed on the high material adds \(d/(\alpha+1)=g\) to
+\(h\). Thus both types of cost can be added on the same rod.
+
+\sect{Counting for arbitrary connections}
+Let \(j(t)\) count outer band midpoints at or below \(t\). Define
+\[
+ s(x,y)=j(x)+n-j(y),\qquad
+ N(x)=\#\{e=ij:\max(u_i,u_j)\le x\}.
+\]
+The endpoint scores are \(0\) and \(2n\). On any rod with \(x<x'\),
+the count \(N\) increases by at least one. For \(p+k\le2n\), use
+\[
+ \Phi(x,y)=\min\{H^2/A,\ \max\{0,Z(x,y),\rho[s(x,y)-N(x)]\}\}.
+\]
+At the terminals \(\Phi_O=0,\ \Phi_H\ge\kappa_k\). We show
+\(W\ge P\delta_e\Phi\) on every rod.
+
+Only \(P>0\) and \(\delta_e\Phi>0\) require proof. At the first end,
+\(\Phi\) lies below the cap, hence dominates \(Z\) and
+\(\rho(s-N)\). If \(\Phi(x',y')\le Z(x',y')\), use the estimate for
+\(Z\) in Section 11. Otherwise the positive end value is at most
+\(\rho(s'-N')\), where primes denote final values. Neither end has
+both coordinates at least \(A\), since there \(Z\ge H^2/A\).
+With \(a=j(x')-j(x)\ge0,\ b=j(y)-j(y')\) we obtain
+\[
+  \delta_e\Phi\le \rho(\delta_e s-\delta_e N)\le\rho(a+b-1).
+\]
+
+If \(a>0\), the \(a-1\) intervals between successive midpoints each
+contain two half-bands of opposite labels. One half is low on the
+chosen material. If \(b>0\), the same reasoning gives \(b-1\) high
+halves crossed in reverse. When \(a=0\) or \(b\le0\), the positive
+contribution alone suffices. When both are positive, \(x',y\) reach
+the first midpoint, forcing \(x,y'<A\). Both coordinates cross the
+first half of the first outer band. This extra half lies outside the
+previous intervals. The rod is low there in the forward experiment or
+high there in the reverse experiment. Hence \(C-P+2Rh\ge\rho(a+b-1)\),
+as required.
+
+Multiplying by \(w_e\) and summing now yields
+\(M(Rr-f)\ge f\kappa_k\). Exchanging the experiments proves
+Theorem~\ref{thm:rods}.\proofend
+
+\lead{Four-band consequence.}
+In the units of Figure 3, \(M=18,\ H=4,\ \kappa_1=15/8\).
+At most five rods give \(\mathcal R\le128/53\), at least \(5/53\) below
+the six-rod optimum in relative terms. This certificate leaves the
+exact five-rod optimum open.
+
+\clearpage\phantomsection
+\addcontentsline{toc}{subsection}{A fixed contrast and a variable rod budget}
+{\sffamily\color{ink}\Large\bfseries A fixed contrast and a variable rod budget\par}\vspace{3pt}
+Choose \(R=5/2,\ c=2\) in Section 10 and divide the temperature
+widths by three. This leaves every ratio unchanged and gives
+\[
+ A=3n,\quad w=1,\quad L=4n,\quad
+ k_U=(1,1/5,5,\ldots),\qquad k_V=(1,5,1/5,\ldots).
+\]
+Each material uses only the displayed levels, independently of \(n\).
+Write \(S_p,G_p\) for the SP and unrestricted suprema when at most
+\(p\) rods are allowed.
+
+\begin{thm}[Rod budgets at fixed contrast]\label{thm:stair}
+For \(n\ge1\) and \(0\le k\le n\), every \(p\le 2n-k\) satisfies
+\[
+ G_p\le\frac{10n}{4n+k}.
+\]
+In particular, \(G_n\le2\) and \(G_{2n}=5/2\). A design achieving
+\(95\%\) of the full value must use at least \(\lceil34n/19\rceil\)
+rods. For every \emph{even} \(k\) in this range,
+\[
+ \boxed{\displaystyle S_{2n-k}=S_{2n-k+1}
+         = \frac52-\frac{3k}{4n}.}
+\]
+A series chain attains both values using \(2n-k\) rods.
+\end{thm}
+
+\lead{Arbitrary networks.}
+Here \(M=8n,\ B_0(L)=16n/5,\ H=5n/2,\ H^2/A=25n/12\) and
+\(d=12/5,\ 2Rg=2\). Therefore \(\kappa_k=2k\) for \(k\le n\).
+Substitute in Theorem~\ref{thm:rods}. For the \(95\%\) claim the case
+\(p\le n\) is excluded by \(G_n\le2\), and \(p\ge2n\) already suffices
+for the rod count. Otherwise substitute \(k=2n-p\) and solve
+\(19/8\le10n/(6n-p)\) for \(p\).
+
+\sub{An example with five temperature bands}
+For \(n=4\), two extra rods raise the optimal SP ratio by \(3/8\)
+at each step shown. One extra rod after an even budget does nothing.
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Available rods \(p\) & 4 & 5 & 6 & 7 & 8\\
+\midrule
+Attained SP optimum \(S_p\) & \(7/4\)&\(7/4\)&\(17/8\)&\(17/8\)&\(5/2\)\\
+Upper bound on \(G_p\) & \(2\)&\(40/19\)&\(20/9\)&\(40/17\)&\(5/2\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For every even \(n\), the exact half-budget SP value is \(7/4\).
+The unrestricted half-budget interval is \([7/4,2]\). The possible
+advantage of a bridge under that constraint remains unresolved.
+
+\clearpage\phantomsection
+\addcontentsline{toc}{subsection}{Why the series-parallel optimum has plateaus}
+{\sffamily\color{ink}\Large\bfseries Why the series-parallel optimum has plateaus\par}\vspace{3pt}
+\lead{Upper bound in the SP class.}
+Fix even \(k\le n\) and write \(T=5/2-3k/(4n)\ge7/4\).
+Suppose an SP design with at most \(2n-k+1\) rods has \(t=f/r>T\),
+after exchanging the experiments if necessary. At every parallel split
+retain a branch with forward current at least \(t\) times its reverse
+current. Such a branch exists by addition. At each series split keep
+both parts in order. The common currents there pass the same test.
+Strict monotonicity of the rod primitives and the composition rules
+give \(x<x'\) and \(y>y'\) along the resulting path.
+
+On a retained rod of type \(a\), \(\delta_e K_a(u)+t\delta_e K_a(v)\ge0\).
+Thus \(U_0(x)+tB_0(y)\) is nondecreasing on this path, ending at \(8n\).
+Since \((1+t)3n>8n\), no selected vertex has both \(x,y\ge3n\). Set
+\[
+ V_a(x,y)=K_a(x)+K_a(y)+(t-1)B_0(y).
+\]
+On a rod of type \(a\), \(\delta_e V_a\ge0\) since
+\(\delta_e B_0(v)\ge\delta_e K_a(v)\). The triangular profile
+\(K_V-K_U\) vanishes on \([0,3n]\) and stays in \([0,24/5]\).
+At most one coordinate contributes at any selected vertex, giving
+\(0\le V_V-V_U\le24/5\). Thus on the opposite type, \(V_a\) can drop
+by at most \(24/5\). Its total drop is \((t-1)16n/5\) for either label.
+Both material counts are at least \((t-1)2n/3\), and the smaller is
+at most \(\lfloor(2n-k+1)/2\rfloor=n-k/2\). This forces \(t\le T\).
+
+\lead{A chain meeting the bound.}
+List the junction states in the following order, including the terminals,
+\[
+ \begin{array}{ll}
+ ((n-i)T/5,\ 3n+i),& i=n,n-1,\ldots,1,\\
+ (3n+j,\ 5(n-j)/T),& j=k,k+1,\ldots,n .
+ \end{array}
+\]
+Within the first row take the low label of the band traversed in reverse
+and multiplier 5. Within the second take the high label of the forward
+band and multiplier \(T/5\). The other coordinate stays in the common
+band in each row. Join the rows with \(U\) and multiplier
+\(\big[3n+1/5-5(n-k)/T\big]^{-1}>0\). For even \(k\),
+\(K_U(3n+k)=3n+13k/5\). Substitution gives currents \((T,1)\) on the
+joining rod and on all other rods. The count is
+\((n-1)+1+(n-k)=2n-k\), completing Theorem~\ref{thm:stair}.\proofend
+
+\art{stair}{4}{For \(n=10\), attaining \(95\%\) of \(5/2\) requires
+at least 18 rods under any wiring. The SP optimum stays at \(2.35\)
+for both 18 and 19 rods, so an SP design needs 20. The lines join
+integer budgets as a visual guide.}
+
+\input{curve}
+\sect{Equality in the integral envelope}
+The argument above suggests a general restriction on wiring when a
+graph saturates the integral envelope. Choose arbitrary constants
+\(c_a>0\) and put
+\[
+    U(x)=\int_0^x\max_a c_a k_a(t)\,\dif t,\qquad
+    B(y)=\int_0^y\min_a c_a k_a(t)\,\dif t,\qquad R=U(L)/B(L).
+\]
+\begin{prop}[Reduction at equality]\label{prop:compress}
+If a finite rod network with \(p\) rods attains the integral bound
+\(\mathcal R=R\), a chain of at most \(p\) rods from the same library
+also attains it.
+\end{prop}
+
+\lead{Proof.}
+Orient the experiments so \(f=Rr\). For each rod of type \(a\), replace
+\(K_a\) by \(c_aK_a\) and \(w_e\) by \(w_e/c_a\). Use \(U,B\) in
+the loss identity of Section 11. Its sum is zero, so all three
+nonnegative terms vanish on every rod. In the notation of that section
+we have \(P=C,\ Q=B_{\rm drop},\ P+RB_{\rm drop}=0\), where
+\(B_{\rm drop}=\delta_e B(v)\). The conclusions at zero drops follow
+by strict increase of the primitives. Consequently \(U(u)+RB(v)\)
+is constant along each edge. The component containing the terminals
+lies on the curve
+\[
+     v_e(x)= B^{-1}\!\big(B(L)-[U(x)-U(0)]/R\big).
+\]
+This curve is strictly decreasing. For every material the function
+\(D_a(x)=K_a(x)+R K_a(v_e(x))\) is nonincreasing by the two envelope
+inequalities. The edge identities give equality of its values at the
+ends of each rod of material \(a\) in that component. Thus \(D_a\) is
+constant on the whole forward interval of that rod.
+
+Those intervals cover \([0,L]\). More precisely, for every \(0\le x<L\)
+a rod has its lower forward temperature at most \(x\) and its upper
+temperature strictly greater than \(x\). This follows by a terminal
+path, or by the cut test in \eqref{eq:k} restricted to the component.
+Starting at zero, select such a rod and proceed to its upper temperature.
+No selected rod can be used again. Restrict each interval to its new
+part and rescale its multiplier to unit reverse current. The resulting
+chain has ratio \(R\) and uses at most \(p\) rods.\proofend
+
+For example, returning to Figure 3, the six-rod chain saturates the
+integral envelope. Section 9 and the proposition already exclude equality
+with five rods. The quantitative argument of Sections 11 and 12 also
+excludes a sequence of five-rod designs whose ratios tend to the
+optimum. The proposition alone concerns equality for a finite graph.
+

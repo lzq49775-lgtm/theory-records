@@ -1,0 +1,84 @@
+Diode.Bands.Response.represent {ι V : Type} {es : List (Bands.Rod ι V)} (hp : Bands.Response.Positive es)
+  (F : (V → ℝ) → ℝ) (lin : Bands.Response.AddLoad F) (van : ∀ (x : V → ℝ), Bands.Response.Flat es x → F x = 0) :
+  ∃ h, ∀ (x : V → ℝ), Bands.Response.E h x es = F x
+Diode.Bands.Response.rayleigh {ι V : Type} {d : Bands.Medium ι} {es : List (Bands.Rod ι V)} {a b : V} {u v h : V → ℝ}
+  {r f : ℝ} (s : d.State a b u v es f r) (hr : 0 < r) (w : Bands.Response.UnitLoad es a b h) (B : ℝ → ℝ)
+  (mono : Monotone B) (base : ∀ (m : ι) (x y : ℝ), 0 ≤ x → x ≤ y → y ≤ d.L → B y - B x ≤ d.K m y - d.K m x) :
+  B d.L - B 0 ≤ r * (h b - h a)
+Diode.Bands.Response.accessible {ι V : Type} {d : Bands.Medium ι} {es : List (Bands.Rod ι V)} {a b : V} {u v h : V → ℝ}
+  {r f : ℝ} (s : d.State a b u v es f r) (w : Bands.Response.UnitLoad es a b h) (z : V → ℝ) (base D : ℝ) (dd : 0 ≤ D)
+  (lo : z a ≤ base) (hi : z b ≤ base)
+  (err :
+    ∀ i ∈ es,
+      -D ≤ Bands.Response.joint d u v i - Bands.Response.drop i z ∧
+        Bands.Response.joint d u v i - Bands.Response.drop i z ≤ D)
+  (e : Bands.Rod ι V) (he : e ∈ es) (active : Bands.Response.drop e h ≠ 0) : max (z e.a) (z e.b) ≤ base + ↑es.length * D
+Diode.Bands.Response.label_bound {V : Type} {d : Bands.Medium Bool} {es : List (Bands.Rod Bool V)} {a b : V}
+  {u v h : V → ℝ} {r f : ℝ} (s : d.State a b u v es f r) (w : Bands.Response.UnitLoad es a b h) (m : Bool) (t D : ℝ)
+  (dd : 0 ≤ D)
+  (bound :
+    ∀ i ∈ es, Bands.Response.drop i h ≠ 0 → Bands.Response.Spread d u v t D i.a ∧ Bands.Response.Spread d u v t D i.b) :
+  (t * f - r) * (h b - h a) - (t - 1) * (d.K m d.L - d.K m 0) ≤ ↑(Bands.Response.other m es) * D
+Diode.Bands.Alternating.all_budgets (t : Bands.Alternating) (p : ℕ) (hp : 0 < p) :
+  let j := min (p / 2) t.n;
+  let s := (t.n + 1 - p) / 2;
+  let T := 1 + t.D * ↑j / (t.A + ↑t.n * t.l + t.D * ↑s);
+  Bands.Wide.used t.n p ≤ p ∧
+    Bands.Sized t.d.K false (Bands.Wide.used t.n p) 0 t.d.L t.d.L 0 T 1 ∧
+      t.d.Built (Bands.Wide.used t.n p) T 1 ∧
+        ratio T 1 = T ∧ ∀ (q : ℕ) (f r : ℝ), q ≤ p → t.d.Built q f r → ratio f r ≤ T
+Diode.Bands.Wide.exact_curve (n : ℕ) (h : 0 < n) (p : ℕ) (hp : 0 < p) :
+  let d := (Bands.Wide.lib n h).table;
+  d.N = n + 1 ∧
+    d.Optimal (4 / 3) ∧
+      Bands.Wide.used n p ≤ p ∧
+        Bands.Sized d.K false (Bands.Wide.used n p) 0 d.L d.L 0 (Bands.Wide.answer n p) 1 ∧
+          d.Built (Bands.Wide.used n p) (Bands.Wide.answer n p) 1 ∧
+            ratio (Bands.Wide.answer n p) 1 = Bands.Wide.answer n p ∧
+              ∀ (q : ℕ) (f r : ℝ), q ≤ p → d.Built q f r → ratio f r ≤ Bands.Wide.answer n p
+Diode.Bands.Wide.half (n : ℕ) (h : 0 < n) (even : n % 2 = 0) :
+  let d := (Bands.Wide.lib n h).table;
+  d.Built n (7 / 6) 1 ∧ d.Built (2 * n) (4 / 3) 1 ∧ ∀ (q : ℕ) (f r : ℝ), q ≤ n → d.Built q f r → ratio f r ≤ 7 / 6
+Diode.Bands.Quintic.certified (m : Bool) (n : ℕ) :
+  ContDiff ℝ 1 (Bands.Quintic.law n m) ∧
+    ∀ (x : ℝ),
+      HasDerivAt (Bands.Quintic.K n m) (Bands.Quintic.law n m x) x ∧
+        1 ≤ Bands.Quintic.law n m x ∧ Bands.Quintic.law n m x ≤ 16
+Diode.Bands.Quintic.exact_curve (n : ℕ) (h : 0 < n) (p : ℕ) (hp : 0 < p) :
+  let d := Bands.Quintic.laws n h;
+  Bands.Wide.used n p ≤ p ∧
+    Bands.Sized d.K false (Bands.Wide.used n p) 0 d.L d.L 0 (Bands.Wide.answer n p) 1 ∧
+      d.Built (Bands.Wide.used n p) (Bands.Wide.answer n p) 1 ∧
+        ratio (Bands.Wide.answer n p) 1 = Bands.Wide.answer n p ∧
+          ∀ (q : ℕ) (f r : ℝ), q ≤ p → d.Built q f r → ratio f r ≤ Bands.Wide.answer n p
+'Diode.Bands.Sized.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Response.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Response.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Response.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Response.rayleigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Response.thomson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Response.insulated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Response.short_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Response.accessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Response.label_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Alternating.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Alternating.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Alternating.upper_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Alternating.at_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Alternating.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Alternating.graph_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Alternating.prefix_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Alternating.small_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Alternating.long_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Alternating.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Alternating.all_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Wide.exact_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Wide.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Quintic.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Quintic.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Quintic.ramp_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Quintic.slope_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Quintic.K_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Quintic.law_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Quintic.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Quintic.exact_curve' depends on axioms: [propext, Classical.choice, Quot.sound]

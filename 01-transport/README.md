@@ -1,0 +1,30 @@
+# 按供给行收取固定费的平衡运输
+
+**Approximation bounds for pure fixed-charge transportation with sink-independent costs (PFCT-S)**
+
+在完全二分图上给定总量相等的正有理供需，允许分流。每条正流量边只收一次费用，取决于供给行，行费为非负有理数。记最优费用为 $O$，输出费用为 $C$。以下比例均假设 $O>0$。全零费用可直接得到零费用解。未包含禁配边、边容量、线性费用或多温区约束。
+
+## 三种保证及可复核范围
+
+| 结果 | 研究内容 | 证据边界 |
+|---|---|---|
+| $C/O<1.933769$ | [分组基数 7、11 与贪心的联合选择](05_Matching/independent/proof.md)，通过最小可容重配和两个跨组计数界消去松弛量 | [完整实现](05_Matching/joint.py)、[有限状态检查](核验/PFCT/check_states.py)及 [Lean 局部证明](05_Matching/independent/Prefix.lean)。动态规划、跨组保持和相位积分仍依赖纸笔证明 |
+| $C/O<3/2+\varepsilon$ | [按行费分层、预留整行与共享容量](05_Matching/分层算法.md)，适用任意固定正有理精度 | [验证程序](05_Matching/tiered.py)，精度改变复杂度次数。另有[逐实例下界](05_Matching/实例证书.md) |
+| $C/O<4/3+\varepsilon$ | [三点星局部取整候选定理](05_Matching/局部取整/三分之四.md)，对任意固定正有理精度给出确定性强多项式算术构造。取 $H=16384$ 时纸笔保证小于 1.334 | 使用固定数量的统计量、分批消边和单侧误差控制。[程序](05_Matching/局部取整/thirds.py)检验部分构造和常数。未实现该参数规模下的完整计算，未证明精确 4/3 可达或最优 |
+
+最后一项请依次参阅[局部取整主证明](05_Matching/局部取整/README.md)、[两列分别截止](05_Matching/局部取整/二次选择.md)、[极点分批消边](核验/SecondReview/Peeling.md)、[三点星证明](05_Matching/局部取整/三分之四.md)和[简化的删除步骤](核验/RepeatReview/HalfShortcut.md)。[消边形式化](05_Matching/消边Lean)只涉及相应局部步骤。较新的候选界不可直接用于旧版求解器。
+
+## 对照与重算
+
+[Liang 等，JCSS](https://doi.org/10.1016/j.jcss.2026.103830)给出近似比 2 并提出能否严格改进。[Zhu 等](https://doi.org/10.1016/j.disopt.2024.100875)讨论目的地较少的情况。三点星的小分量半边际界沿用 [Füredi、Kahn 与 Seymour 的定理 3.1](https://doi.org/10.1007/BF01303202) 所含特例。这里的候选贡献在多项统计量的同时控制与运输费用证明。
+
+在本目录用 Python 3.10 或更新版本执行。保留断言。
+
+~~~sh
+python -B 05_Matching/joint.py 05_Matching/example.json
+python -B 05_Matching/check_plan.py 05_Matching/example.json 05_Matching/example_answer.json
+python -B 核验/PFCT/check_states.py
+python -B 05_Matching/局部取整/test_thirds.py
+~~~
+
+研究稿，未经外部同行评议。引用时请列出题名、所用算法、仓库版本和提交标识，并注明各原始文献。记录维护者为 lzq49775-lgtm。权利范围见[仓库声明](../RIGHTS.md)。

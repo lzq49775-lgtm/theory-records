@@ -1,0 +1,76 @@
+\section{Estimator and design rules}
+\label{sec:rule}
+
+Let $T_n$ denote the Chebyshev polynomial of the first kind. For a polynomial $p(z)=b+\sum_{k=1}^n p_k z^k$, use
+\begin{align}
+ b&=p(0),\quad c=p(-1),\quad C=p(1),\nonumber\\
+ S&=\sum_{k=1}^n p_k\DD_k,\qquad
+ H=2\delta(C-b)+M(b-c).
+ \label{eq:noise}
+\end{align}
+All designs below satisfy $C>1$, $p_k\ge0$, $b\ge c$ and $|p|\le1$ on $[-1,0]$. For $M=\infty$ we require $b=c$ and omit the last term of $H$. The estimator and error claimed for it are
+\begin{equation}
+ F_p(t)=\frac{L(S+H)}{CL+H},\qquad
+ r_p=\frac{L+H}{CL+H}.
+ \label{eq:estimator}
+\end{equation}
+Define $P_n(z)=T_n(1+2z)$ and $C_n=T_n(3)$. The gains follow $C_0=1$, $C_1=3$, $C_{n+1}=6C_n-C_{n-1}$.
+
+\begin{theorem}[Constant offset and even lengths]
+\label{th:even}
+For every $n\ge1$ when $M=0$, and every positive even $n$ for any $M$, $P_n$ in \eqref{eq:estimator} is minimax and
+\begin{equation}
+ \RR_n=\frac{L+2\delta(C_n-1)}
+ {C_n L+2\delta(C_n-1)}.
+ \label{eq:ordinary}
+\end{equation}
+For one interval and finite $M$, replace $\delta$ by $\delta+M/2$ in \eqref{eq:ordinary} and its rule. For $n=1$, $M=\infty$, the error is one.
+\end{theorem}
+
+\begin{theorem}[Odd lengths with a calibrated trend]
+\label{th:odd}
+Suppose $n\ge3$ is odd and $0\le M<\infty$. Choose $-1\le c\le b\le1$ and put
+\begin{align}
+ A&=\cos\big((\arccos b)/n\big),\quad
+ B=\cos\big((\arccos(-c))/n\big),\nonumber\\
+ p(z)&=T_n\big(A+(A+B)z\big),\quad C=T_n(2A+B).
+ \label{eq:shape}
+\end{align}
+Minimize the following continuous function on the closed triangle,
+\begin{equation}
+ J(b,c)=\frac{L+2\delta(1-b)+M(b-c)}{C-1}.
+ \label{eq:J}
+\end{equation}
+At any minimum $j=J(b,c)$, the rule \eqref{eq:estimator} is minimax, with
+\begin{equation}
+ \RR_n=r_p=\frac{j+2\delta}{L+j+2\delta}.
+ \label{eq:jr}
+\end{equation}
+In particular this is a two-variable design problem for all network orders. It does not require finding the poles.
+\end{theorem}
+
+\begin{theorem}[Unrestricted trend]
+\label{th:unbounded}
+For odd $n\ge3$ and $M=\infty$, minimize \eqref{eq:J} on the diagonal $b=c$, omitting the trend term. Equations \eqref{eq:shape} and \eqref{eq:estimator} again give the minimax rule. The risk is strictly greater than \eqref{eq:ordinary}. If $\delta=0$ then
+\begin{equation}
+ \RR_n=\frac{1}{T_n\big(\sqrt{5+4\cos(\pi/n)}\big)}.
+ \label{eq:ideal}
+\end{equation}
+The minimizing diagonal design can be found by the scalar equation in Section~\ref{sec:limits}.
+\end{theorem}
+
+\subsection{A rule for two complete cycles}
+At $n=4$, $P_4=1+32z+160z^2+256z^3+128z^4$. The CRVZ estimate $Q=S/577$ can be computed directly as
+\begin{equation}
+ Q=\frac{-32t_0+192t_1-416t_2+384t_3-128t_4}{577}.
+ \label{eq:q}
+\end{equation}
+Both the sum and the first moment of the five coefficients vanish. Even without a floor, any admissible $W>0$ satisfies
+\begin{equation}
+ \max\left(0,\frac{577Q-1152\delta}{578}\right)
+ \le W\le\frac{577Q+1152\delta}{576}.
+ \label{eq:band}
+\end{equation}
+This is a conditional enclosure. Its endpoints need not be attainable for the given record. For $\delta>0$ and $L>0$, \eqref{eq:estimator} uses $S=577Q$ and $H=1152\delta$ to optimize relative error. Reporting $Q$ alone in that setting would omit the floor adjustment.
+
+With $L=20\unitK$, $\delta=0.1\unitK$, the optimal error for two cycles is $169/14569$, or approximately $1.1600\%$. Even with zero slope, five half-cycles give $1.01925\%$ and every shorter record has at least that risk. Six give $0.99510\%$ with arbitrary linear drift. Thus a baseline and six switching temperatures are necessary and sufficient for a uniform $1\%$ guarantee within this experiment. The percentage is a design limit on the estimator, independent of settling time.

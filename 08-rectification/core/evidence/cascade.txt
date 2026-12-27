@@ -1,0 +1,48 @@
+$ python -S -B cascade.py --t 16
+ 2 bands,    3 nodes,    4 rods, R/SP = 7/8 = 0.875000000, limit 1
+ 4 bands,   13 nodes,   30 rods, R/SP = 211/152 = 1.388157895, limit 3
+ 6 bands,   23 nodes,   56 rods, R/SP = 1049/664 = 1.579819277, limit 5
+ 8 bands,   33 nodes,   82 rods, R/SP = 1465/872 = 1.680045872, limit 7
+12 bands,   53 nodes,  134 rods, R/SP = 2297/1288 = 1.783385093, limit 11
+20 bands,   93 nodes,  238 rods, R/SP = 3961/2120 = 1.868396226, limit 19
+40 bands,  193 nodes,  498 rods, R/SP = 2707/1400 = 1.933571429, limit 39
+$ python -S -B cascade.py --t 32
+ 2 bands,    3 nodes,    4 rods, R/SP = 15/16 = 0.937500000, limit 1
+ 4 bands,   13 nodes,   30 rods, R/SP = 5617/2960 = 1.897635135, limit 3
+ 6 bands,   23 nodes,   56 rods, R/SP = 9329/3888 = 2.399434156, limit 5
+ 8 bands,   33 nodes,   82 rods, R/SP = 1863/688 = 2.707848837, limit 7
+12 bands,   53 nodes,  134 rods, R/SP = 20465/6672 = 3.067296163, limit 11
+20 bands,   93 nodes,  238 rods, R/SP = 35313/10384 = 3.400712635, limit 19
+40 bands,  193 nodes,  498 rods, R/SP = 72433/19664 = 3.683533360, limit 39
+$ python -S -B cascade.py --t 100
+ 2 bands,    3 nodes,    4 rods, R/SP = 49/50 = 0.980000000, limit 1
+ 4 bands,   13 nodes,   30 rods, R/SP = 60817/24050 = 2.528773389, limit 3
+ 6 bands,   23 nodes,   56 rods, R/SP = 303701/81850 = 3.710458155, limit 5
+ 8 bands,   33 nodes,   82 rods, R/SP = 424951/91550 = 4.641736756, limit 7
+12 bands,   53 nodes,  134 rods, R/SP = 667451/110950 = 6.015781884, limit 11
+20 bands,   93 nodes,  238 rods, R/SP = 1152451/149750 = 7.695833055, limit 19
+40 bands,  193 nodes,  498 rods, R/SP = 788317/82250 = 9.584401216, limit 39
+$ python -S -B cascade.py --t 1000
+ 2 bands,    3 nodes,    4 rods, R/SP = 499/500 = 0.998000000, limit 1
+ 4 bands,   13 nodes,   30 rods, R/SP = 62333167/21165500 = 2.945036356, limit 3
+ 6 bands,   23 nodes,   56 rods, R/SP = 311624501/64493500 = 4.831874545, limit 5
+ 8 bands,   33 nodes,   82 rods, R/SP = 436249501/65490500 = 6.661263863, limit 7
+12 bands,   53 nodes,  134 rods, R/SP = 685499501/67484500 = 10.157880713, limit 11
+20 bands,   93 nodes,  238 rods, R/SP = 1183999501/71472500 = 16.565805044, limit 19
+40 bands,  193 nodes,  498 rods, R/SP = 810083167/27147500 = 29.840065089, limit 39
+$ python -S -B cascade.py --t 10000
+ 2 bands,    3 nodes,    4 rods, R/SP = 4999/5000 = 0.999800000, limit 1
+ 4 bands,   13 nodes,   30 rods, R/SP = 62483331667/20866655000 = 2.994410540, limit 3
+ 6 bands,   23 nodes,   56 rods, R/SP = 312412495001/62699935000 = 4.982660588, limit 5
+ 8 bands,   33 nodes,   82 rods, R/SP = 62482142143/8971415000 = 6.964580520, limit 7
+12 bands,   53 nodes,  134 rods, R/SP = 687299995001/62999845000 = 10.909550571, limit 11
+20 bands,   93 nodes,  238 rods, R/SP = 1187149995001/63399725000 = 18.724844548, limit 19
+40 bands,  193 nodes,  498 rods, R/SP = 812258331667/21466475000 = 37.838458884, limit 39
+$ python -S -B cascade.py --t 100000
+ 2 bands,    3 nodes,    4 rods, R/SP = 49999/50000 = 0.999980000, limit 1
+ 4 bands,   13 nodes,   30 rods, R/SP = 62498333316667/20836666550000 = 2.999440106, limit 3
+ 6 bands,   23 nodes,   56 rods, R/SP = 312491249950001/62519999350000 = 4.998260608, limit 5
+ 8 bands,   33 nodes,   82 rods, R/SP = 437487499950001/62529999050000 = 6.996441813, limit 7
+12 bands,   53 nodes,  134 rods, R/SP = 687479999950001/62549998450000 = 10.990887562, limit 11
+20 bands,   93 nodes,  238 rods, R/SP = 1187464999950001/62589997250000 = 18.972120980, limit 19
+40 bands,  193 nodes,  498 rods, R/SP = 62498141024359/1607435750000 = 38.880646411, limit 39

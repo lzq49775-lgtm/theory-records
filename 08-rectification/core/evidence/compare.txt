@@ -1,0 +1,16 @@
+$ python -S -B tools/compare.py
+1128079/250000 = 4.5123160000, 167094 integer tests, smallest slack 119829315633473212433994581033100064596
+critical exact ordering verified, displaying rounded witnesses
+  lower witness 4.50619433308190 -> 4.50619743796607
+  internal upper 225617/50000 -> 1128079/250000
+  reduction from Lv, Appendix C (8093408603/1246125000) = 30.524825184%
+  reported width / lower threshold = 0.135781890%
+  improvement of lower threshold over S = 12.654935000%
+306441/156250 = 1.9612224000, 144990 integer tests, smallest slack 1778040660990044774241651386190397674176
+equal exact ordering verified, displaying rounded witnesses
+  lower witness 1.96089407478420 -> 1.96089772943117
+  internal upper 196123/100000 -> 306441/156250
+  reduction from Lv, Appendix C (22903144597/9999990000) = 14.368944820%
+  reported width / lower threshold = 0.016558742%
+  improvement of lower threshold over S = 0.324998605%
+PASS both rational improvements and both control arrays reproduced

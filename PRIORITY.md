@@ -1,0 +1,28 @@
+# 研究贡献与公开版本记录
+
+**Research disclosures and provenance** · [v1.0.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.0.0) · 2026-12-27 · [lzq49775-lgtm](https://github.com/lzq49775-lgtm)
+
+本表记录本合集公开了哪些可检验的研究主张。公开时间以 [GitHub 发布记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/releases/tags/v1.0.0) 的 `published_at` 为准。它记录这次发布，无法据此排除他人先例。各项研究的实际贡献以原文给定的假设、目标和证明为准。部分稿件提出的是待复核命题。记录维护者不据此代替论文作者署名。
+
+## 可检验的主张与先例
+
+| 章节 | 本版公开的内容 | 既有基础及适用边界 |
+|---|---|---|
+| [01　固定费用运输](01-transport/) | 最小可容重配和跨组计数证明，以及分层、三点星取整的不同构造。正最优时，已实现的双基数算法保证小于 1.933769。对任意固定正有理精度的 $4/3+\varepsilon$ 是另一份[候选证明](01-transport/05_Matching/局部取整/三分之四.md) | [Liang 等](https://doi.org/10.1016/j.jcss.2026.103830)的 2 近似与公开问题仅在相同模型下比较。局部消边有独立形式化，整个新比值仍依赖纸笔证明 |
+| [02　有限链](02-coherence/) | 以最小稳态概率和衰减率归一的全相干比最小熵产、共享读数下的环长竞争和取等条件。另给十九态严格主导反例 | [Ma 等](https://arxiv.org/abs/2611.38858)及章内所引单环、固定读数工作为比较基础。反例最少态数未完全解决 |
+| [03　对流](03-convection/) | 从双壁联合约束得到系数约 0.2466728574 及有限参数修正 | 沿用[有限 Prandtl 数的指数](https://arxiv.org/pdf/2612.03184v2)。系数锐性限于所定义的标量问题 |
+| [04　热记忆](04-memory/) | 正指数混合的端点谱极值，有限制备最优谱与限速损失，两浴分别单调时的 $3-2\sqrt2$ 上确界 | 沿用 [Santos](https://doi.org/10.3390/e28121359) 的幅度指标。区分核、制备时长和两种限速口径 |
+| [05　热脉冲](05-pulses/) | 峰温恢复的选时规律、半占空比极限、漂移与误差下的峰谷差最坏风险和最短记录 | 加速变换有[已有出处](https://people.mpim-bonn.mpg.de/zagier/files/exp-math-9/fulltext.pdf)。测量保证依赖同端口、正谱及误差预算 |
+| [06　换热分流](06-heat-split/) | 三加一反例、累计递推、方向错误与损失界，以及等冷出口时的最优判据和约束下的增量 | 对照[论文式（18）](https://doi.org/10.1016/j.compchemeng.2014.03.020)与更早三台显式式。反例和定量结论针对指定稳态模型 |
+| [07　喷雾](07-sprays/) | 交叉的严格界、最小粒径耗尽邻域的尺度、有限阶与噪声下矩信息的极限 | 采用共同平方直径律。误差比较取决于直接测得哪一组矩和相应误差预算 |
+| [08　热整流](08-rectification/) | 固定材料后比较全部接法与串并联，求跨材料表的偶数温区最佳倍数和最少杆数。给出两组基准区间与独立扰动分析 | [Lv 附录 C](https://doi.org/10.21203/rs.3.rs-11058050/v1)是基准及检验方法来源。候选网络属于理想导热模型 |
+| [09　热暴露](09-exposure/) | 用对数矩母函数和量化区间为连续活化能查询给出逐记录保证，列出同摘要反例与两类编码 | 误差相对于已采集数字读数。插值余项依[标准公式](https://dlmf.nist.gov/3.3) |
+| [10　多孔芯](10-wick/) | 热载荷族的保证容量及取等形状、体积和对比度受限下的特例，以及取标定端点的相对损失判据 | 相关压力预算参见 [Zhang 等](https://doi.org/10.1016/j.ijheatmasstransfer.2021.121241)。维数和边界条件改变时须重新论证 |
+
+[已先行发布的时滞换浴证明](https://github.com/lzq49775-lgtm/mpemba-optimality-lean/tree/bffc24bd176b35132fd2c11c43613c6e6e894ac7)与 [Milnor 热核积分证明](https://github.com/lzq49775-lgtm/milnor-heat-lean/tree/76c2c2150bc8d932382a1d75aa6f07e6a1bc760b)沿用原仓库的历史和许可。此合集未重置其首次公开日期。
+
+## 如何定位这个版本
+
+[固定标签](https://github.com/lzq49775-lgtm/theory-records/tree/v1.0.0)对应本版的提交。请同时记录提交全长、[文件清单](SHA256SUMS)及发布页所附清单的 SHA-256。将来出现新证据、先例或勘误时，可以用新的版本标明差异。公开时间、作者归属及专利权是不同问题。本记录没有主张对已知方法、数学概念或独立成果的排他权。
+
+The release documents specific disclosures and their provenance. It makes no claim to worldwide priority by virtue of the timestamp alone. Please cite the exact commit, the relevant chapter and prior work. See [rights and attribution](RIGHTS.md).

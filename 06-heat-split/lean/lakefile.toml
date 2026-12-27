@@ -1,0 +1,12 @@
+name = "flowsplit"
+version = "0.1.0"
+defaultTargets = ["FlowSplit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "FlowSplit"
+roots = ["AMTDBridge", "AdjustControl", "AdjustLaws", "AdjustLimit", "AdjustMoments", "AdjustTight", "AdjustTransfer", "Allocation", "Ambiguity", "Bias", "Bridge", "Classification", "Continuity", "Curvature", "Example", "ExtremeBand", "ExtremeBase", "ExtremeBoxes", "ExtremeContacts", "ExtremeDecimal", "ExtremeEqual", "ExtremeExp", "ExtremeFinal", "ExtremeGlobal", "ExtremeLimit", "ExtremeOptimum", "ExtremePath", "ExtremeRange", "ExtremeSplit", "ExtremeTwo", "ExtremeUpper", "FixedDecay", "FixedFinal", "FixedInverse", "FixedPath", "FixedRates", "FixedRatio", "FixedRebalance", "FixedShape", "FixedSplit", "FloorCore", "FloorFinal", "FloorFormula", "FloorPath", "FloorProtect", "FloorRange", "FloorReach", "FloorResidual", "FloorShare", "FloorThreshold", "FloorTight", "FloorUpper", "GainAtoms", "GainCore", "GainDonor", "GainJoint", "GainLength", "GainNetwork", "GainOptimum", "GainPairs", "GainPhysical", "GainReceiver", "GainRefined", "GainStrong", "HeatSplit", "OutletAllocation", "OutletBranch", "OutletExample", "OutletKernel", "OutletOrder", "Physical", "Profiles", "SharpDomain", "SharpNetwork", "SharpPrices", "StrictBranch", "StrictNetwork", "ThreeBounds", "ThreeBox", "ThreeContact", "ThreeDonor", "ThreeNetwork", "ThreePlusOne", "ThreeRoot", "TubeRealization", "Weights"]

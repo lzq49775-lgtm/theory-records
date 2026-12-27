@@ -1,0 +1,105 @@
+$ python -S -B curve.py --n 1 --curve
+budget   used     ratio    relative loss
+     1      1         1              1/4
+     2      2       4/3                0
+     3      2       4/3                0
+PASS every budget from 1 to 3 for n=1
+$ python -S -B curve.py --n 4 --curve
+budget   used     ratio    relative loss
+     1      1         1              1/4
+     2      2     14/13             5/26
+     3      3     14/13             5/26
+     4      4       7/6              1/8
+     5      4       7/6              1/8
+     6      6       5/4             1/16
+     7      6       5/4             1/16
+     8      8       4/3                0
+     9      8       4/3                0
+PASS every budget from 1 to 9 for n=4
+$ python -S -B curve.py --n 5 --curve
+budget   used     ratio    relative loss
+     1      1         1              1/4
+     2      2     18/17             7/34
+     3      3     17/16            13/64
+     4      4       9/8             5/32
+     5      5     17/15             3/20
+     6      6       6/5             1/10
+     7      6       6/5             1/10
+     8      8     19/15             1/20
+     9      8     19/15             1/20
+    10     10       4/3                0
+    11     10       4/3                0
+PASS every budget from 1 to 11 for n=5
+$ python -S -B curve.py --n 10 --curve
+budget   used     ratio    relative loss
+     1      1         1              1/4
+     2      2     35/34           31/136
+     3      3     35/34           31/136
+     4      4     35/33             9/44
+     5      5     35/33             9/44
+     6      6     35/32           23/128
+     7      7     35/32           23/128
+     8      8     35/31           19/124
+     9      9     35/31           19/124
+    10     10       7/6              1/8
+    11     10       7/6              1/8
+    12     12       6/5             1/10
+    13     12       6/5             1/10
+    14     14     37/30             3/40
+    15     14     37/30             3/40
+    16     16     19/15             1/20
+    17     16     19/15             1/20
+    18     18     13/10             1/40
+    19     18     13/10             1/40
+    20     20       4/3                0
+    21     20       4/3                0
+PASS every budget from 1 to 21 for n=10
+$ python -S -B curve.py --n 4 --rods 4
+{
+  "law": "step",
+  "n": 4,
+  "budget": 4,
+  "rods": 4,
+  "ratio": "7/6",
+  "relative_loss": "1/8",
+  "states": [
+    [
+      "0",
+      "104"
+    ],
+    [
+      "7/6",
+      "101"
+    ],
+    [
+      "7/3",
+      "98"
+    ],
+    [
+      "7/2",
+      "95"
+    ],
+    [
+      "104",
+      "0"
+    ]
+  ],
+  "materials_and_weights": [
+    [
+      "V",
+      "1"
+    ],
+    [
+      "U",
+      "1"
+    ],
+    [
+      "V",
+      "1"
+    ],
+    [
+      "U",
+      "1/93"
+    ]
+  ]
+}

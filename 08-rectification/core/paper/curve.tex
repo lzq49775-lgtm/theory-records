@@ -1,0 +1,191 @@
+\clearpage\phantomsection
+\addcontentsline{toc}{subsection}{An exact optimum for every finite rod budget}
+{\sffamily\color{ink}\Large\bfseries An exact optimum for every finite rod budget\par}\vspace{3pt}
+A wider common band gives an exact answer even when arbitrary bridges
+are allowed. The proof uses an auxiliary linear current on the very same
+graph. It depends only on the conductance multipliers.
+
+\sub{Two laws specified by their integrals}
+Take a common band \([0,A]\) of unit conductivity. Let
+\(A=b_0<b_1<\cdots<b_n=L\), \(n\ge1\). On each outer band one law
+is pointwise lower than or equal to the other. The integral of the
+lower law is \(l>0\), and that of the higher law is \(l+D\) with
+\(D>0\), independent of the band. Let \(U\) be lower on odd bands and
+\(V\) lower on even bands. As in Section 1, all conductivities are bounded
+above and bounded away from zero. Assume
+\begin{equation}\label{eq:wide}
+                   A>n(l+5D/2).
+\end{equation}
+Write \(B=A+nl\) for the total lower integral. For any positive integer
+\(p\), put
+\[
+ j=\min\{\lfloor p/2\rfloor,n\},\qquad
+ s=\max\{0,\lceil(n-p)/2\rceil\}.
+\]
+
+\begin{thm}[All budgets, unrestricted topology]\label{thm:allbudget}
+Under \eqref{eq:wide}, the best rectification ratio with at most \(p\)
+rods satisfies
+\[
+       \boxed{\displaystyle G_p=S_p=1+\frac{D j}{B+D s}.}
+\]
+A single series chain attains this value. At \(p\le n\) the construction
+uses \(p\) rods. At \(p>n\) it uses \(2j\) rods.
+\end{thm}
+
+\lead{An explicit table.}
+Set \(A=23n\) with outer widths 3 and alternating conductivities \(1/3,3\).
+Then \(l=1,\ D=8,\ B=24n\) and the answer is \(1+j/(3n+s)\).
+At \(n=4\) one obtains the following exact values for arbitrary wiring.
+
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\toprule
+Rod limit \(p\)&1&2&3&4&5&6&7&8\\
+\midrule
+\(G_p\)&\(1\)&\(14/13\)&\(14/13\)&\(7/6\)&\(7/6\)&\(5/4\)&\(5/4\)&\(4/3\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For every even \(n\), halving the full count \(2n\) reduces the value
+from \(4/3\) to \(7/6\), an exact relative loss of \(1/8\).
+This example has a different first band and a different contrast from
+Theorem~\ref{thm:stair}. The width condition \eqref{eq:wide} is sufficient.
+Its necessity is not claimed.
+
+\clearpage\phantomsection
+\addcontentsline{toc}{subsection}{Auxiliary current and the common band}
+{\sffamily\color{ink}\Large\bfseries Auxiliary current and the common band\par}\vspace{3pt}
+\lead{Proof of Theorem~\ref{thm:allbudget}.}
+Choose a potential \(h\) whose auxiliary currents \(I_e=w_e\delta_e h\)
+carry one unit between the terminals,
+\[
+       \sum_e I_e\delta_e\phi=\phi_H-\phi_O .
+\]
+On a connected finite graph this follows by solving the linear system
+with one potential fixed. The weighted Laplacian is positive definite
+on that subspace. In particular \(d_h=h_H-h_O=\sum_e w_e(\delta_e h)^2>0\).
+Testing at a level cut of \(h\) crossed by a given edge shows
+\(|I_e|\le1\), since every contribution has the same sign.
+
+\sub{A lower bound on the reverse current}
+Let \(B_0\) be the primitive of the lower law, \(B_0(L)=B\). On
+each rod put \(Q_e=\delta_e K_{a_e}(v)\), \(z_e=\delta_e B_0(v)\).
+Then \(z_e^2\le Q_e z_e\), irrespective of orientation. Hence
+\[
+ 0\le\sum_e w_e(z_e+r\delta_e h)^2
+     \le r B-2r B+r^2d_h,\qquad r d_h\ge B .
+\]
+Indeed, testing the reverse equation in \eqref{eq:k} with \(B_0(v)\)
+gives \(\sum_e w_e Q_e z_e=r B\). The unit load gives
+\(\sum_e I_e z_e=-B\). The integral envelope \cite{lv} gives
+\(\mathcal R\le1+nD/B\), which suffices when \(p\ge2n\).
+
+\sub{Excluding two high temperatures at one junction}
+Suppose the graph has \(q\le p\le2n\) rods. Define
+\[
+  E=K_V-K_U,\qquad C=(K_U+K_V)/2,\qquad Z=C(u)+C(v).
+\]
+We have \(0\le E\le D\) by alternation and ordering. On an edge of
+label \(a\), the joint drop
+\(J_e=\delta_e[K_a(u)+K_a(v)]\) differs from \(\delta_e Z\) by at most
+\(D\). Both terminals have \(Z=Z_0=B+nD/2\).
+
+For \(Z_0\le t<\max Z\) consider the cut \(\{Z>t\}\). At least one rod
+crosses, and some crossing has \(|\delta_e Z|\le D\). Otherwise every
+\(J_e\) directed into the cut would be positive, contradicting
+\eqref{eq:k} for its indicator. The intervals of \(Z\) on such short
+crossings cover \([Z_0,\max Z)\). Thus
+\[
+      \max Z\le Z_0+qD\le A+n(l+5D/2)<2A .
+\]
+Each vertex has \(u<A\) or \(v<A\). In particular \(0\le E(u)+E(v)\le D\).
+The Lean proof also permits disconnected components and only needs
+this conclusion at endpoints of rods with \(I_e\ne0\).
+
+\clearpage\phantomsection
+\addcontentsline{toc}{subsection}{Matching the count bound by a chain}
+{\sffamily\color{ink}\Large\bfseries Matching the count bound by a chain\par}\vspace{3pt}
+\lead{Counting the two materials.}
+Let \(q_U,q_V\) count rods of each label. Test \eqref{eq:k} with \(h\).
+Subtract the unit-load identity tested with \(K_U(u)+K_U(v)\) to get
+\[
+ (f-r)d_h=\sum_{e:\,a_e=V}I_e\delta_e[E(u)+E(v)]\le Dq_V .
+\]
+Exchanging labels gives the same estimate with \(q_U\). Applying the
+same calculation to \(K_U(v)\) and \(K_V(v)\) separately gives
+\[
+ r d_h\ge B+D(\lfloor n/2\rfloor-q_V),\qquad
+ r d_h\ge B+D(\lceil n/2\rceil-q_U).
+\]
+The two integer corrections sum to \(n-q\ge n-p\). Their larger one
+is at least \(\lceil(n-p)/2\rceil\). Combining with \(rd_h\ge B\)
+gives \(rd_h\ge B+Ds\). Also \(\min(q_U,q_V)\le j\).
+Division and exchange of the two experiments prove the upper bound.
+
+\lead{Attainment.}
+Set \(T=1+Dj/(B+Ds)\). We list the vertex states \((u,v)\) including
+the terminals. Each rod receives a multiplier equal to the reciprocal
+of its reverse primitive drop. Since \(1\le T\le (B+nD)/B\le(l+D)/l\),
+all coordinates below of the form \((n-i)Tl\) or
+\((n-i)(l+D)/T\) lie in the common band by \eqref{eq:wide}.
+
+For \(p\le n\) take \(a=n+1-p\) and descend through
+\[
+       ((n-i)Tl,b_i),\quad i=n,n-1,\ldots,a ,
+       \qquad\text{then go to }(L,0).
+\]
+Use the lower label on each band traversed in reverse. On the last rod
+choose the lower label of band \(a\). For that label \(m\),
+\(K_m(b_a)=A+al+Ds\) and \(K_m(L)=B+D(s+j)\), by counting alternating
+bands. Hence the last forward drop is \(T K_m(b_a)\).
+
+For \(p>n\) put \(k=2n-2j\). Descend as above to \(a=1\), then append
+\[
+       (b_i,(n-i)(l+D)/T),\quad i=k,k+1,\ldots,n .
+\]
+Use \(U\) on the joining rod and the higher label on each subsequent
+forward band. Since \(k\) is even, \(K_U(b_k)=A+kl+Dk/2\).
+The joining rod has forward drop \(K_U(b_k)-(n-1)Tl\) and reverse
+drop \(A+l-(n-k)(l+D)/T\). Their quotient is \(T\) by \(TB=B+Dj\).
+All other rods also give currents \((T,1)\), as required.\proofend
+
+
+\clearpage\phantomsection
+\addcontentsline{toc}{subsection}{A smooth pair with the same exact optimum}
+{\sffamily\color{ink}\Large\bfseries A smooth pair with the same exact optimum\par}\vspace{3pt}
+In the table of Theorem~\ref{thm:allbudget} keep \(A=23n\). Shorten each
+outer band from 3 to 1 and let \(t\) denote temperature measured from
+its lower endpoint. Use the two profiles
+\[
+          k_{\rm low}=1,\qquad k_{\rm high}=1+240t^2(1-t)^2
+               \quad(0\le t\le1).
+\]
+Assign them alternately to \(U,V\) as before. The high profile reaches
+16 and has zero slope at both ends. Both laws are \(C^1\) on the entire
+interval. The common band still has unit conductivity.
+
+\art{profiles}{5}{Conductivities outside the common band for \(n=4\).
+The axes use different scales. On each band the low and high integrals
+are 1 and 9 in both panels. The two material labels exchange roles.}
+
+\lead{Integral check.}
+Let \(P(t)=10t^3-15t^4+6t^5\) on \([0,1]\), extended by 0 to the left
+and 1 to the right. The primitive of a high band in local coordinates
+is \(t+8P(t)\). Both \(P'\) and \(P''\) vanish at the shoulders.
+Thus \(l=1,\ D=8\) as before. Every budget has the same optimum in
+the two libraries. Only the locations of the outer temperature nodes
+change in the construction. All multipliers remain the same.
+
+\sub{A four-rod example}
+Take \(n=4,\ p=5\) for the smooth laws. The optimum uses only four
+rods. From \(O\) to \(H\) their labels are \(V,U,V,U\), their multipliers
+are \(1,1,1,1/93\), and their successive nodal states are
+\[
+ (0,96),\quad(7/6,95),\quad(7/3,94),\quad(7/2,93),\quad(96,0).
+\]
+On the last rod \(K_U(96)=112,\ K_U(93)=93\), so its current pair is
+\(((112-7/2)/93,93/93)=(7/6,1)\). The first three rods transmit
+the same currents. With six rods the optimum rises to \(5/4\).
+Both laws are continuously differentiable, and the only geometric
+assumption on each multiplier is positivity.

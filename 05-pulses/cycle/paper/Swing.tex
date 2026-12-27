@@ -1,0 +1,52 @@
+\RequirePackage[T1]{fontenc}
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor}
+\usepackage{newtxtext,newtxmath}
+\usepackage[unicode]{hyperref}
+\definecolor{teal}{HTML}{006762}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Minimax Estimation of Periodic Temperature Swing From Short Records With Readout Drift},
+pdfsubject={Deterministic limits on thermal cycling measurements in positive relaxation networks}}
+\newcommand{\DD}{\widehat D}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\unitK}{\,\mathrm{K}}
+\urlstyle{same}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi: \nolinkurl{#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\allowdisplaybreaks[2]
+\interdisplaylinepenalty=2500
+\begin{document}
+\title{Minimax Estimation of Periodic Temperature Swing From Short Records With Readout Drift}
+\author{}
+\markboth{Thermal characterization\enspace / \enspace Research manuscript}{Periodic temperature swing from short records}
+\maketitle
+\begin{abstract}
+How many heating and cooling intervals are needed to estimate periodic temperature swing when the thermometer drifts? We study a cold-start test with equal on and off times, unknown steady thermal resistance and any finite number of positive relaxation modes. The instrument has an unknown offset, a possibly time-varying trend and a bounded error at each switch. We derive the smallest uniform relative error among all estimators of the switching record. The classical Cohen--Rodriguez Villegas--Zagier alternating-series transform supplies the ideal reference. An even number of half-cycles eliminates linear drift without any increase in minimax error. For odd lengths we reduce the full recovery problem to two polynomial endpoint values and identify when the reference weights remain optimal. Pairs of finite networks with indistinguishable records give matching lower bounds, sometimes in the limit. A bound on the change of drift per interval reduces exactly to an adjusted endpoint tolerance and a bound on constant slope. For a 20 K swing floor and 0.1 K endpoint tolerance, six half-cycles are necessary and sufficient for 1\% accuracy under unrestricted linear drift. With unrestricted initial slope, allowing the drift increment to change by up to 0.002 K per step raises this requirement to seven. If network order is bounded, we determine the shortest record reaching the noise floor. Lean 4 verifies the affine results and selected extensions.
+\end{abstract}
+\begin{IEEEkeywords}
+Optimal recovery, power cycling, temperature measurement, thermal impedance, transient thermal analysis.
+\end{IEEEkeywords}
+
+\section{Introduction}
+A power-cycling experiment can end long before the slowest thermal mode has settled. The temperature range in a periodic cycle is relevant to thermal stress \cite{hernes}. Waiting for the mean temperature to stabilize can be expensive, and taking the last heating or cooling increment can be misleading. The question here is whether a short record contains enough information to guarantee a specified accuracy for the eventual peak-to-trough swing.
+
+Thermal impedance and frequency-domain methods predict temperature under prescribed power waveforms \cite{bencic,ma,zhang}. Such predictions normally use a measured or modeled response. Identification of an equivalent thermal circuit is itself a substantive inverse problem \cite{ziegeler}. We ask how accurately one scalar can be recovered directly when the only data are the initial temperature and the next $n$ switching temperatures. A collocated positive relaxation model supplies the physical constraint. No bound is imposed on its order, time constants or total resistance.
+
+The instrument matters in a short record. Switching delay can require extrapolation back to the switching instant \cite{sarkany}. A slowly varying additive measurement bias can also accumulate across cycles. Classical calibration designs cancel linear trends by balancing measurement times \cite{nist}. Here the underlying temperatures at those times are different and unknown. We quantify the cost of enforcing such a balance when the desired temperature swing is itself unknown.
+
+There is an exact link to convergence acceleration. After alternating the signs of successive temperature changes, the ideal observations are partial sums of a series of moments on $[0,1]$. Cohen, Rodriguez Villegas and Zagier (CRVZ) already gave the relevant Chebyshev transform, its relative error bound and the four-term denominator 577 \cite[Prop.~1 and Remark~3]{crvz}. Our contribution concerns sharp recovery from \emph{shared, perturbed temperatures} with a nuisance trend. General optimal-recovery results explain the importance of affine estimators \cite{sukharev,ettehad}. We give explicit coefficients, calibration thresholds and matching lower experiments in the positive thermal model under a relative loss.
+
+The principal design distinction is parity. With $n$ even, an unrestricted linear readout trend costs no information for this target. With $n$ odd, an instrument specification on the trend can materially improve the guarantee. For $n=3$ the ordinary relative weights $18:48:32$ remain optimal exactly up to a drift of $5/32$ of the specified swing floor per half-cycle. The threshold is independent of the per-reading error tolerance. We prove this by reducing the odd-length problem to a compact triangle and constructing indistinguishable networks at its optimum. We then allow the drift rate to change, giving an exact reduction to the linear case in Theorem~\ref{th:bend}.
+
+\input{model}
+\input{design}
+\input{proof}
+\input{limits}
+\input{bend}
+\input{order}
+
+\input{references}
+\end{document}

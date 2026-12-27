@@ -1,0 +1,48 @@
+\section{Thermal experiment and loss}
+\label{sec:model}
+
+
+\subsection{From a thermal one-port to a moment problem}
+A step in dissipated power of magnitude $P>0$ produces the temperature rise $P\sum_i R_i(1-e^{-t/\tau_i})$. There are finitely many modes, $R_i\ge0$, $\sum_i R_i>0$, and $0<\tau_i<\infty$. The boundary condition is fixed. We measure at the heated port with the same spatial weighting. Positive one-port expansions are standard in linear thermal networks \cite{szalai}. For example, let $C_{\rm th}\dot x+Gx=fP(t)$, with symmetric positive definite heat capacity and conductance matrices. In coordinates $C_{\rm th}^{1/2}x$, diagonalize $C_{\rm th}^{-1/2}GC_{\rm th}^{-1/2}$ with orthonormal eigenvectors $v_i$ and eigenvalues $\lambda_i>0$. For output $f^\top x$, the step weights are
+\[
+ R_i=(v_i^\top C_{\rm th}^{-1/2}f)^2/\lambda_i,\qquad
+ \tau_i=1/\lambda_i .
+\]
+A different sensor location can change the signs of the weights.
+
+Power alternates between $P$ and zero, starting on, with half-period $T/2$. Write $u_i=\exp[-T/(2\tau_i)]$ and $q_i=PR_i$. At the $k$th switch the true temperature rise is $\theta_k=\sum_i x_{i,k}$, where $x_{i,0}=0$ and
+\begin{equation}
+ x_{i,k+1}=u_i x_{i,k}+(1-u_i)q_i\,{\bf 1}_{k\ {\rm even}} .
+ \label{eq:update}
+\end{equation}
+At periodic steady state each branch rises from $q_i u_i/(1+u_i)$ to $q_i/(1+u_i)$ and falls again. The monotonicity in each half-cycle makes the total periodic swing
+\begin{equation}
+ W=\sum_i w_i,\qquad w_i=q_i(1-u_i)/(1+u_i)> 0
+ \label{eq:swing}
+\end{equation}
+after deleting zero branches. Conversely any $w_i>0$, $0<u_i<1$ gives a finite physical mode by inversion. Steady thermal resistance is absent from the input data.
+
+Define $D_k=(-1)^{k-1}(\theta_k-\theta_{k-1})$, $1\le k\le n$. Substitution in \eqref{eq:update} gives
+\begin{equation}
+ D_k=\sum_i w_i[1-(-u_i)^k]
+     =\sum_{j=0}^{k-1}(-1)^j a_j ,
+ \label{eq:moment}
+\end{equation}
+where $a_j=\sum_i q_i(1-u_i)u_i^j$. The even increments increase toward $W$ and the odd increments decrease toward it. Individual convergence can be arbitrarily slow. The ideal four-interval weighted sum in Section~\ref{sec:rule} uses the full alternating record.
+
+\subsection{What is known about the instrument}
+The observed temperatures, including the initial reading, are
+\begin{equation}
+ t_k=\theta_k+c_0+sk+\xi_k,\quad 0\le k\le n,\quad
+ |s|\le M,\quad |\xi_k|\le\delta .
+ \label{eq:measurement}
+\end{equation}
+Here $c_0$ is arbitrary. The slope $s$ has units K per half-cycle. A bound on a constant drift rate per second must be multiplied by $T/2$. We also allow $M=\infty$. The errors have no distributional or independence assumption. Consecutive observed increments $\DD_k=(-1)^{k-1}(t_k-t_{k-1})$ share an endpoint. A changing physical boundary or a nonzero initial thermal state is outside \eqref{eq:measurement}.
+
+Fix an independently justified floor $W\ge L>0$. Define
+\begin{equation}
+ \RR_n(\delta,M,L)=\inf_{F:\mathbb R^{n+1}\to\mathbb R}
+       \ \sup_{\rm admissible}\frac{|F(t)-W|}{W}.
+ \label{eq:risk}
+\end{equation}
+The supremum includes all thermal networks and records satisfying \eqref{eq:update}--\eqref{eq:measurement} and the floor. No continuity or linearity is required of $F$. A floor estimated from the same noisy record requires a separate justification. We address a missing floor below.

@@ -1,0 +1,3 @@
+$ python -S -B rebuild.py
+critical identical reconstruction, 428 nodes, 852 positive shared weights, ratio 4.506197437966
+equal identical reconstruction, 428 nodes, 852 positive shared weights, ratio 1.960897729431

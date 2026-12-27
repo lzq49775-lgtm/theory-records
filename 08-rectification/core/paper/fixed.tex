@@ -1,0 +1,181 @@
+\sect{How few materials and bands suffice?}
+With one material law the Kirchhoff coordinate \(K_a\) is common to all
+rods and the two biases are equivalent. With two temperature bands,
+Theorem~\ref{thm:main} gives \(\gm=S\) for any finite material set.
+A closed form illustrates this conclusion.
+
+\sub{The two-band optimum}
+Change temperature coordinate using the primitive of a material with
+the smallest high-to-low conductivity ratio. Absorb each transformed
+low value into its rod multiplier. All rows are now \((1,d_i)\) with
+\(1\le d_i\le D\). Write \(a,b\) for the transformed band widths. Then
+\begin{equation}\label{eq:two}
+  S=\gm=\min\left\{\frac{a+Db}{a+b},\,\frac{D(a+b)}{a+Db}\right\}
+  =:\min\{H_1,H_2\}.
+\end{equation}
+To see the upper bound, use the scaled upper and lower envelopes of
+\cite[Theorem 3.1]{lv}. If \(U',B'\) bound \(c_i k_i\) above and below,
+put \(\rho=U(L)/B(L)\), taking both primitives zero at zero.
+Formula \eqref{eq:env} with \(S\) replaced by \(\rho\) gives
+\(\mathcal R\le\rho\). For \(H_1\) use scales one. For \(H_2\) use
+\(c_i=D/d_i\). The extreme rows attain \eqref{eq:two} in series.
+Use junction pair \((H_1b,a)\) for \(Db^2\le a^2\) and
+\((a,a+b-a/H_2)\) otherwise. In each case choose unit reverse current.
+
+\sub{Two materials on three bands}
+Widths \(3,8,1\) and rows \(A=(1,1,1)\), \(B=(16,1,160)\) give \(S=3\).
+In \eqref{eq:bar} use \(v_\star=12-x/3\) up to 11, then
+\(160(12-x)/3-45\) to \(11.1\), then \(10(12-x)/3\). For material \(B\)
+the comparison expression is \(648-144\min(x,3)\). The \(A,B\) bilayer
+meeting at \((11,25/3)\) attains three.
+
+The next network has ratio \(644/214=322/107>3\). Number the states
+from 0 to 6 in the order
+\[
+ (0,12),\ (3/2,45/4),\ (11,11),\ (23/10,11),\
+ (3,15/2),\ (11,5),\ (12,0).
+\]
+\begin{center}\small
+\begin{tabular}{@{}ccc@{\qquad\qquad}ccc@{}}
+\toprule
+Rod & Law & \((f_e,r_e)\) & Rod & Law & \((f_e,r_e)\) \\
+\midrule
+\(01\)&\(A\)&\((380,190)\)&\(34\)&\(B\)&\((304,95)\)\\
+\(02\)&\(A\)&\((264,24)\)&\(45\)&\(A\)&\((304,95)\)\\
+\(12\)&\(B\)&\((76,95)\)&\(56\)&\(B\)&\((304,95)\)\\
+\(13\)&\(A\)&\((304,95)\)&\(26\)&\(B\)&\((340,119)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row determines \(w_e=f_e/\delta_eK_a(u)\). Substitution in the
+reverse law checks the common geometry. Thus two materials and three
+common constant bands are the minimum counts for a strict gain.
+
+\sect{A three-band family with sharp factor two}\label{sec:family}
+Let \(h>1\), \(a=h^2,\ d=a+1,\ L=d+h\), and \(H_0=h^3\). The
+conductivity table and the corresponding masses are
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \([0,a]\)&\([a,d]\)&\([d,L]\)& \(K(L)\)\\
+\midrule
+\(A\)&1&1&1&\(L\)\\
+\(B\)&1&\(H_0\)&1&\(hL\)\\
+\(C\)&1&\(H_0\)&\(H_0\)&\(h^2L\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(h=4\) this is \cite[Eq.~(43)]{lv} after rescaling the temperature
+axis. The following comparison separates three design restrictions.
+\begin{thm}\label{thm:two}
+For this family \(S=h\). Every finite network omitting any one label has
+\(\mathcal R\le h\). With all three labels,
+\[
+      h<\gm\le2h,\qquad \lim_{h\to\infty}\gm/h=2 .
+\]
+A single five-node topology supplies both lower statements.
+\end{thm}
+\lead{Series and pairs.}
+In \eqref{eq:bar} take \(v_\star=L-x/h\) until \(x=a+h\), then
+\(v_\star=h^2(L-x)\). An \(A,C\) bilayer at \((a,d)\) with multiplier
+ratio \(h(h+1):1\) attains \(h\). The pairs \(A,B\) and \(B,C\) are
+ordered pointwise with mass ratio \(h\). For \(A,C\) use
+\(k_C\le h^3 k_A\), also with mass ratio \(h\). The integral envelope
+therefore bounds every two-label network.
+
+\lead{Two strips.}
+On \(y\ge d\) use
+\[
+ F_1=\max\{0,\,2(L-y)/h-K_B(x)/a\},\qquad G_1=L-y .
+\]
+On \(y\le d\) put
+\begin{align*}
+ F_2&=\max\{F_1(x,d),\ \min\{1,\ 1+(L-x)/(h+1)-2K_C(y)/K_C(d)\}\},\\
+ G_2&=h+h[1-K_C(y)/K_C(d)] .
+\end{align*}
+These are clipped instances of \eqref{eq:env}. The first uses \(K_B(x),y\)
+and scales \(1,1,h^{-3}\). The second uses \(h^3x,K_C(y)\) and scales
+\(h^3,1,1\). At \(y=d\), the inner term in \(F_2\) before clipping is
+\((a-x)/(h+1)\). It is nonpositive for \(x\ge a\), while \(F_1(x,d)\ge1\)
+for \(x\le a\). Thus the fields agree. The terminal differences are \(1,2h\).
+This proves the universal upper bound. The bridges below prove sharpness.
+
+\sect{Two explicit bridges}
+Use the six rods in Figure 6. Node states in this section are \((u,v)\).
+Let \(j,b,m\) denote the current pairs on \(PJ,\ PM,\ OM\), respectively.
+Use \(j\) also on \(JH\), \(j+b\) on \(OP\), and \(m+b\) on \(MH\).
+These choices impose both nodal balances identically.
+\art{mechanism}{6}{The same topology serves all \(h>1\). Each line in
+panel b is the rectification ratio of a specific bridge divided by \(h\).
+Both the band widths and the conductivity contrast vary with \(h\).}
+
+\lead{Bridge I.}
+Set \(V=h^2+1\), \(W=h^2+h+1\), \(Y=2h^3+2h^2+3h+1\), and take
+\begin{align*}
+ P&=(V/2,d+(h-1)/h),\qquad M=(a+(h-1)^2/(2h^2),d),\\
+ J&=(L-(h+1)^2/(4h),a),\\
+ j&=((h+1)^2V^2,4V^2),\quad b=((h-1)VW,2h^2(h-1)W),\\
+ m&=(hVY,2hY).
+\end{align*}
+All drops are positive in the orientation of the drawing from \(O\)
+towards \(H\), with \(PM\) directed downwards. For example,
+\(\delta_{PM}K_C(u)=(h-1)V/2\) and
+\(-\delta_{PM}K_C(v)=h^2(h-1)\), giving the required ratio.
+For every rod choose \(w_e=r_e/[-\delta_eK(v)]\). Direct substitution
+in \eqref{eq:rod} and summation give
+\[
+ \mathcal R=h+\frac{h(h-1)^3}{2(h^3+4h^2+h+2)}>h .
+\]
+This strict separation holds at arbitrarily small positive contrast above
+one. The improvement over \(h\) is cubic near \(h=1\). The ratio relative
+to \(h\) tends to \(3/2\) at high contrast.
+
+\sect{Approaching the sharp factor with six rods}
+\lead{Bridge II.}
+Set \(h=t^2\) with \(t\ge2\). Keep \(a=h^2,\ d=a+1,\ L=d+h\), and choose
+\begin{align*}
+ P&=(a-t^3,d+1),\quad M=(a+1/2,d),\quad
+ J=\left(L-\frac{t^3+t^2+1}{2t^2+1},a\right),\\
+ I&=2t^6-t^4-t^3-2t-2,\qquad W=t^4+t^2+1,\\
+ Z_0&=2t^7-t^3-2t^2-2 .
+\end{align*}
+The three current pairs now read
+\begin{align*}
+ j&=\big(t^2(t^3+t^2+1)I,(2t^2+1)I\big),\\
+ b&=\big(t^2(t^3+2)W,2t^5 W\big),\\
+ m&=\big(t^2(t^2+2)Z_0,2Z_0\big).
+\end{align*}
+The orders \(0<u_P<a<u_M<d\), \(a<u_J<L\) and \(d<v_P<L\)
+follow by substitution. Cross multiplication of \eqref{eq:rod} checks a
+common positive multiplier on each edge. Let \((f,r)=j+b+m\).
+Expansion in \(t-2\) gives positive constant terms and nonnegative
+remaining coefficients for each of
+\[
+  r,\quad f-t^2r,\quad f-(2t^2-3t)r,\quad 2t^2r-f .
+\]
+Consequently \(2-3/t<\mathcal R/h<2\). Combined with the two-strip
+upper bound, this proves Theorem~\ref{thm:two}.\proofend
+
+\sub{A small rational design at \(h=4\)}
+For the fixed table on \([0,21]\) another choice of the same graph gives
+\[
+  P=(35/3,434/25),\quad M=(1039/64,17),\quad J=(1349/69,16).
+\]
+\begin{center}\small
+\begin{tabular*}{0.93\linewidth}{@{\extracolsep{\fill}}lcrrr@{}}
+\toprule
+Rod&Material&\(w_e\)&\(f_e\)&\(r_e\)\\
+\midrule
+\(OP\)&\(A\)&126675&1477875&461097\\
+\(PJ\)&\(A\)&\(5501025/34\)&1275600&220041\\
+\(JH\)&\(C\)&\(220041/16\)&1275600&220041\\
+\(PM\)&\(C\)&\(20925/2\)&202275&241056\\
+\(OM\)&\(B\)&45508&1410748&182032\\
+\(MH\)&\(C\)&\(26443/5\)&1613023&423088\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The resulting ratio is \(2888623/643129=4.491514\ldots\). A common
+rescaling of all six multipliers changes only the current units.
+The same design is the starting point of the sensitivity test in Section 21.
+

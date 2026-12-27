@@ -1,0 +1,169 @@
+Diode.Bands.sharp_even (i : ℕ) :
+  (∀ (ι : Type) [inst : Fintype ι] [inst : Nonempty ι] (d : Bands.Table ι),
+      d.N = 2 * (i + 1) → ∃ R, d.Optimal R ∧ ∀ (f r : ℝ), d.Network f r → ratio f r / R ≤ 2 * ↑i + 1) ∧
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ d R f r,
+          d.N = 2 * (i + 1) ∧
+            (∀ j < d.N, d.T (j + 1) - d.T j = d.T 1) ∧
+              d.Optimal R ∧ d.Network f r ∧ 2 * ↑i + 1 - ε < ratio f r / R ∧ ratio f r / R < 2 * ↑i + 1
+Diode.Bands.sharp_rods (n : ℕ) (hn : 0 < n) :
+  (∀ (ι : Type) [inst : Fintype ι] [inst : Nonempty ι] (d : Bands.Table ι),
+      d.N = n + 1 → ∃ S p, d.Optimal S ∧ p ≤ 2 * n ∧ Bands.Sized d.K false p 0 d.L d.L 0 S 1) ∧
+    ∀ (R c : ℝ),
+      1 < R →
+        1 < c →
+          ∃ d,
+            d.N = n + 1 ∧
+              (∀ (m : Bool) (j : ℕ), 1 / (R * c) ≤ d.k m j ∧ d.k m j ≤ R * c) ∧
+                d.Optimal R ∧
+                  Bands.Sized d.K false (2 * n) 0 d.L d.L 0 R 1 ∧
+                    ∀ (p : ℕ) (f r : ℝ),
+                      Bands.Sized d.K true p 0 d.L d.L 0 f r → 0 < f → 0 < r → ratio f r = R → 2 * n ≤ p
+Diode.Bands.weak_contrast (n : ℕ) (hn : 0 < n) (D : ℝ) (hd : 1 < D) :
+  ∃ d R,
+    d.N = n + 1 ∧
+      1 < R ∧
+        (∀ (a b : Bool) (i j : ℕ), d.k a i < D * d.k b j) ∧
+          d.Optimal R ∧
+            Bands.Sized d.K false (2 * n) 0 d.L d.L 0 R 1 ∧
+              ∀ (p : ℕ) (f r : ℝ), Bands.Sized d.K true p 0 d.L d.L 0 f r → 0 < f → 0 < r → ratio f r = R → 2 * n ≤ p
+Diode.Bands.sharp_budget (n : ℕ) (hn : 0 < n) (R c : ℝ) (h : 1 < R) (t : 1 < c) :
+  ∃ d B,
+    d.N = n + 1 ∧
+      (∀ (m : Bool) (j : ℕ), 1 / (R * c) ≤ d.k m j ∧ d.k m j ≤ R * c) ∧
+        d.Optimal R ∧
+          d.Built (2 * n) R 1 ∧ B < R ∧ ∀ (p : ℕ) (f r : ℝ), d.Built p f r → ratio f r ≤ R ∧ (p < 2 * n → ratio f r ≤ B)
+Diode.Bands.five_rods :
+  Bands.four.table.N = 4 ∧
+    Bands.four.table.Built 6 (8 / 3) 1 ∧
+      Bands.four.table.Optimal (8 / 3) ∧
+        ∀ (p : ℕ) (f r : ℝ), Bands.four.table.Built p f r → ratio f r ≤ 8 / 3 ∧ (p ≤ 5 → ratio f r ≤ 128 / 53)
+Diode.Bands.Envelope.compress {ι V : Type} {d : Bands.Table ι} {R f r : ℝ} {a b : V} {u v : V → ℝ}
+  {es : List (Bands.Rod ι V)} (e : Bands.Envelope d R) (s : d.State a b u v es f r) (hf : 0 < f) (hr : 0 < r)
+  (h : ratio f r = R) : ∃ p ≤ es.length, Bands.Sized d.K false p 0 d.L d.L 0 R 1
+Diode.Smooth.robust {J : Material → ℝ → ℝ} {w : Bond Bridge.Node → ℝ} {f r : ℝ} {a b : Bridge.Node → ℝ}
+  (j : Smooth.Perturbed J) (g : Smooth.Geometry w) (s : Smooth.Steady J w a b f r) (hr : 0 < r) :
+  404 / 99 < 41559 / 10000 ∧
+    41559 / 10000 < Smooth.worst ∧
+      Smooth.worst ≤ ratio f r ∧
+        (∀ (F Q : ℝ), SP J 0 21 21 0 F Q → 0 < F → 0 < Q → ratio F Q ≤ 404 / 99) ∧
+          ∀ (Z : Type) (lo hi : Z) (u v : Z → ℝ) (es : List (Bond Z)) (F Q : ℝ),
+            Device J 21 lo hi u v es F Q → 0 < F → 0 < Q → (∃ m, ∀ e ∈ es, e.m ≠ m) → ratio F Q ≤ 404 / 99
+Diode.Bands.Table.limit {ι : Type} [Fintype ι] [Nonempty ι] (d : Bands.Table ι) :
+  ∃ R, d.Optimal R ∧ ∀ (f r : ℝ), d.Network f r → ratio f r ≤ ↑(Bands.Table.factor d.N) * R
+Diode.Bands.Table.sharp {ι : Type} [Fintype ι] [Nonempty ι] (d : Bands.Table ι) :
+  ∃ R,
+    0 < R ∧ Bands.SeriesOnly d.K 0 d.L d.L 0 R 1 ∧ ∀ (f r : ℝ), SP d.K 0 d.L d.L 0 f r → 0 < f → 0 < r → ratio f r ≤ R
+Diode.benchmark_critical : Enclosure critical 21 4 (45061974 / 10000000) (1128079 / 250000)
+Diode.benchmark_equal : Enclosure equalBands 3 (43 / 22) (19608977 / 10000000) (306441 / 156250)
+Diode.Family.sp_ratio {f r h : ℝ} (hh : 1 < h) (s : SP (Family.K h) 0 (Family.L h) (Family.L h) 0 f r) (hf : 0 < f)
+  (hr : 0 < r) : ratio f r ≤ h
+Diode.Family.sp_exact {h : ℝ} (hh : 1 < h) :
+  ∃ f r, SP (Family.K h) 0 (Family.L h) (Family.L h) 0 f r ∧ 0 < r ∧ f = h * r
+Diode.Family.pair_ratio {f r : ℝ} {V : Type} {lo hi : V} {u v : V → ℝ} {es : List (Bond V)} {h : ℝ} (hh : 1 < h)
+  (net : Device (Family.K h) (Family.L h) lo hi u v es f r) (absent : ∃ m, ∀ e ∈ es, e.m ≠ m) (hf : 0 < f)
+  (hr : 0 < r) : ratio f r ≤ h
+Diode.Family.explicit_gain {h : ℝ} (hh : 1 < h) :
+  Achievable (Family.K h) (Family.L h) (h + h * (h - 1) ^ 3 / (2 * (h ^ 3 + 4 * h ^ 2 + h + 2)))
+Diode.DoubleGain.factor_two {t : ℝ} (ht : 2 ≤ t) :
+  Achievable (Family.K (t ^ 2)) (Family.L (t ^ 2)) (DoubleGain.F t / DoubleGain.Q t) ∧
+    t ^ 2 < DoubleGain.F t / DoubleGain.Q t ∧
+      2 * t ^ 2 - 3 * t < DoubleGain.F t / DoubleGain.Q t ∧ DoubleGain.F t / DoubleGain.Q t < 2 * t ^ 2
+Diode.DoubleGain.arbitrarily_close {t ε : ℝ} (he : 0 < ε) (ht : 2 ≤ t) (big : 3 / ε < t) :
+  2 - ε < DoubleGain.F t / DoubleGain.Q t / t ^ 2 ∧ DoubleGain.F t / DoubleGain.Q t / t ^ 2 < 2
+Diode.Ceiling.sharp_factor :
+  (∀ (h : ℝ), 1 < h → ∀ (R : ℝ), Achievable (Family.K h) (Family.L h) R → R / h ≤ 2) ∧
+    ∀ (ε : ℝ), 0 < ε → ∃ h R, 1 < h ∧ Achievable (Family.K h) (Family.L h) R ∧ 2 - ε < R / h
+Diode.Cascade.estimate {t : ℝ} (ht : 16 ≤ t) (i : ℕ) :
+  Cascade.limit i - 10 * Cascade.limit i ^ 2 / t < Cascade.gain t i ∧ Cascade.gain t i < Cascade.limit i
+Diode.Cascade.near (i : ℕ) {ε : ℝ} (he : 0 < ε) :
+  ∃ t,
+    16 ≤ t ∧
+      Achievable (Cascade.lib t (i + 1) t 1) (Cascade.size t (i + 1)) (Cascade.F t i / Cascade.Q t i) ∧
+        Cascade.limit i - ε < Cascade.gain t i ∧ Cascade.gain t i < Cascade.limit i
+Diode.Cascade.unbounded (M : ℝ) :
+  ∃ i t R,
+    16 ≤ t ∧
+      SP (Cascade.lib t (i + 1) t 1) 0 (Cascade.size t (i + 1)) (Cascade.size t (i + 1)) 0 t 1 ∧
+        (∀ (f q : ℝ),
+            SP (Cascade.lib t (i + 1) t 1) 0 (Cascade.size t (i + 1)) (Cascade.size t (i + 1)) 0 f q →
+              0 < f → 0 < q → ratio f q ≤ t) ∧
+          (∃ u v es,
+              (∀ e ∈ es, e.m ≠ Material.C) ∧
+                Device (Cascade.lib t (i + 1) t 1) (Cascade.size t (i + 1)) (Ports.O (Cascade.size t (i + 1)))
+                  (Ports.H (Cascade.size t (i + 1))) u v es (Cascade.F t i) (Cascade.Q t i)) ∧
+            Achievable (Cascade.lib t (i + 1) t 1) (Cascade.size t (i + 1)) R ∧ M < R / t
+Diode.TwoLaws.separation :
+  (∀ e ∈ TwoLaws.edges, e.m = Material.A ∨ e.m = Material.B) ∧
+    ∃ f r,
+      Device TwoLaws.K 12 TwoLaws.Node.l TwoLaws.Node.h TwoLaws.u TwoLaws.v TwoLaws.edges f r ∧
+        0 < r ∧ f / r = 322 / 107 ∧ 3 < f / r ∧ ¬SP TwoLaws.K 0 12 12 0 f r
+Diode.TwoBand.upper {a b d : ℝ} {V : Type} {lo hi : V} {u v : V → ℝ} {es : List (Bond V)} {f r : ℝ} (ha : 0 < a)
+  (hb : 0 < b) (hd : 1 ≤ d) (net : Device (TwoBand.K a d) (a + b) lo hi u v es f r) :
+  f ≤ min (TwoBand.H a b d) (TwoBand.J a b d) * r
+Diode.TwoBand.attained {a b d : ℝ} (ha : 0 < a) (hb : 0 < b) (hd : 1 ≤ d) :
+  SP (TwoBand.K a d) 0 (a + b) (a + b) 0 (min (TwoBand.H a b d) (TwoBand.J a b d)) 1
+'Diode.Bands.sharp_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.sharp_rods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Envelope.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Envelope.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Sized.built' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.SP.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.optimal_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.graph_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Pattern.fewer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.sharp_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.five_rods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Smooth.bilayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Smooth.Perturbed.sp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Smooth.Perturbed.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Smooth.nominal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Smooth.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Smooth.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Smooth.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.weak_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Table.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Sized.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Pattern.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Pattern.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Table.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Table.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Table.even_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Cascade.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Cascade.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Cascade.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.benchmark_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.benchmark_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Family.sp_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Family.sp_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Family.pair_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Family.explicit_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Family.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.DoubleGain.factor_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.DoubleGain.arbitrarily_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Ceiling.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Ceiling.sharp_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Cascade.optimalSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Cascade.network' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Cascade.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Cascade.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Cascade.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.TwoLaws.sp_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.TwoLaws.sp_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.TwoLaws.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.TwoBand.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.TwoBand.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Reject.ledger_control' does not depend on any axioms
+'Diode.Reject.sweep_control' does not depend on any axioms
+'Diode.trial_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.trial_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Fan.outperforms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bridge.outperforms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.EqualBridge.outperforms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.CriticalTable.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.EqualTable.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.CriticalLadder.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.EqualLadder.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.CriticalCubic.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.EqualCubic.upper' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,136 @@
+\sect{Two materials approaching the even-band limit}
+Write \(m=2n\) with \(n\ge1\), set \(L=2n\), and take unit bands.
+Let \(L_i=[i-1,i]\), \(H_i=[2n-i,2n-i+1]\) for \(1\le i\le n\).
+For \(t\ge16\) choose \(g=t^6\). The entire library is specified by
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Material & \(L_i\) & \(H_i\)\\
+\midrule
+\(U\) & \(t\,g^{i-1}\) & \(g^{i-1}\)\\
+\(V\) & \(g^{n-i}\) & \(t\,g^{n-i}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The symbol \(U\) here is a material label. \(U_j\) in the preceding sections
+is a scaled primitive. The curve \(v_\star(x)=L-x\) satisfies
+\eqref{eq:bar} with \(R=t\). The two rods \(U,V\) meeting at \((n,n)\)
+attain this ratio, each scaled to unit reverse current. Hence \(S=t\).
+
+\sub{How the gain accumulates}
+Use coordinates \((x,s)=(u,L-v)\) in Sections 6--8. Both terminal
+coordinates increase from \(O=(0,0)\) to \(H=(L,L)\). Put
+\[
+ \delta=t^{-1},\quad \eta=t^{-2},\quad
+ a=t-2,\quad D=t^2/8,\quad p=\frac{a-1}{D-1}\in(0,1).
+\]
+Along the main path the pair of currents is \((a,1)\). At \(P\) divert
+\((Dp,p)\) to \(H\), pass \((1-p,1-p)\) to \(M\) and inject \((Dp,p)\)
+from \(O\) at \(M\). This is balanced because \(a=1-p+Dp\).
+Each pair of junctions therefore adds \((Dp,p)\) to the terminal currents.
+An arrow may stand for two rods in parallel. Intermediate nodes on the
+two auxiliary paths have degree two after parallel reduction.
+
+\art{cascade}{2}{Each junction pair maintains the same two currents on the
+main path. Lines in panel b use the exact formula in Section 7. The
+markers are obtained by independently integrating the assigned law
+on every rod in both biases. The family changes with \(t\).}
+
+\sect{Realising every current in the cascade}
+For \(1\le i<n\), at the boundary \(i\) choose
+\[
+\begin{array}{lll}
+ P=(i-\delta,i-\eta), & M=(i+\delta,i+\eta),& W=(i+\delta/2,i),\\
+ Z=(i-3\delta/4,i), & J=(i-\delta/2,2n-i).&
+\end{array}
+\]
+Use the paths \(O\,W\,M,\ P\,Z\,J\,H,\ P\,M\). Reflect the entire pattern
+by \((x,s)\mapsto(2n-x,2n-s)\) and reverse the arrows at the corresponding
+boundary \(2n-i\). Each half thus has \(n-1\) junction pairs. Along the
+main path, connect from \(O\) to the first \(P\), from each \(M\) to
+the next \(P\), through the middle point \((n,n)\), and on to \(H\).
+For \(n=1\) only the two main links remain.
+
+\sub{Parallel realisation}
+A rod from \((x,s)\) to \((X,S')\) has rate
+\[
+ d_b=\frac{K_b(X)-K_b(x)}{K_b(L-s)-K_b(L-S')}.
+\]
+Two rates \(d_1<d_2\) realise every intermediate rate \(d\) with total
+reverse current \(q\) by assigning \(q(d_2-d)/(d_2-d_1)\) to the first
+rod and the balance to the second. Omit zero shares. Divide each share
+by that rod's reverse drop to get its single positive multiplier.
+
+Inside a matched pair of bands the available rates are
+\((X-x)/(t(S'-s))\) and \(t(X-x)/(S'-s)\). On a main link the two
+increments have the form \((1-k\delta,1-k\eta)\) for \(k=0,1,2\).
+They bracket the target rate \(a\), since the smaller rate is at most one
+and the larger is at least \(t-2\). The same two formulas give rates
+\(1/2,t^2/2\) on \(WM\), and \(1/4,t^2/4\) on \(PZ\). Each brackets \(D\).
+On \(PM\) the material with the smaller left-to-right conductivity ratio
+gives rate one, as the two halves of the link have equal increments.
+
+\sub{The resulting terminal ratio}
+The long links are verified on the next page. There are \(m-2\) junction
+pairs, so
+\begin{equation}\label{eq:gain}
+  \frac{\mathcal R}{S}
+   =\frac{a+(m-2)Dp}{t[1+(m-2)p]},\qquad
+  m-1-\frac{10(m-1)^2}{t}<\frac{\mathcal R}{S}<m-1.
+\end{equation}
+For the estimate use \(0<p<8/t\), \(Dp=t-3+p\) and
+\((1+z)^{-1}\ge1-z\) for \(z\ge0\). This proves the limiting assertion for
+every fixed even \(m\). The constants in the remainder bound are conservative.
+
+\sect{Checking the long links}
+A single calculation treats a half of the network and its reflection.
+In a given material the left and right conductivity factors are
+\((l,r)=(t,1)\) or \((1,t)\), multiplied by common positive amplitudes
+\(w_j\) in bands \(L_j,H_j\). Reflection interchanges \(l,r\).
+Write
+\[
+ B=\sum_{j=1}^i w_j,\qquad E=\sum_{j=i+1}^n w_j,\qquad
+ z=w_i,\quad w=w_{i+1}.
+\]
+Integration gives the following pairs of primitive drops. Dividing the
+middle column by the last column gives the rate.
+\begin{center}
+\begin{tabular*}{0.93\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Link & Forward drop & Reverse drop\\
+\midrule
+\(OW\) & \(l(B+\delta w/2)\) & \(rB\)\\
+\(ZJ\) & \(l\delta z/4\) & \((l+r)E\)\\
+\(JH\) & \(l\delta z/2+(l+r)E+rB\) & \(lB\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For the increasing amplitudes, \(w\ge(g-1)B\) and \(E\ge w\).
+The decreasing amplitudes give \(z\ge(g-1)E\) and \(B\ge z\).
+These inequalities follow by summing finite geometric progressions.
+They imply the following bounds, with \(D=t^2/8\).
+\begin{align*}
+ d_{OW}^{\rm inc}&\ge\frac{g-1}{2t^2}>D,
+ &d_{OW}^{\rm dec}&\le 2t\le D,\\
+ d_{ZJ}^{\rm inc}&\le \delta/4<D,
+ &d_{ZJ}^{\rm dec}&\ge\frac{g-1}{4t(1+t)}>D,\\
+ d_{JH}^{\rm inc}&\ge g-1>D,
+ &d_{JH}^{\rm dec}&\le\frac{\delta}{2}+\frac{1+t}{g-1}+t<D .
+\end{align*}
+Thus \(D\) can be implemented on every remaining link. In the Lean files the
+temperatures are scaled by \(4t^2\) and both currents by \(t^2-8\).
+The Lean table also divides the entire \(V\) row by \(g^{n-1}\).
+Multiplying the corresponding rod multipliers by \(g^{n-1}\) compensates
+for this normalisation in both biases. These choices preserve the ratio.
+This completes the proof of Theorem~\ref{thm:main}.\proofend
+
+\sub{What the limit requires}
+Each material spans a factor \(t^{6(n-1)+1}\) in conductivity over the
+full interval. The ratio of its two values on a mirrored pair is only
+\(t\) or \(1/t\). The large contrast across different pairs permits the
+auxiliary paths to contribute a forward current of order \(t\) at a
+reverse cost of order \(1/t\). The construction establishes a worst-case
+theory for prescribed laws. It gives no claim that a readily available
+material attains these contrasts. For each fixed library, Section 4 and
+the integral envelope give a finite bound.
+

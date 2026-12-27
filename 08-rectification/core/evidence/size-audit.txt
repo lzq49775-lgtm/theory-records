@@ -1,0 +1,51 @@
+Diode.Bands.Pattern.missing (s : Bands.Pattern) {f r : ℝ} {p k : ℕ} (net : s.table.Built p f r)
+  (small : p + k ≤ 2 * s.n) : ratio f r ≤ s.cap k
+Diode.Bands.budget_curve (n : ℕ) (h : 0 < n) {p k : ℕ} {f r : ℝ} (d : (Bands.halfFamily n h).table.Built p f r)
+  (hk : k ≤ n) (l : p + k ≤ 2 * n) : ratio f r ≤ 10 * ↑n / (4 * ↑n + ↑k)
+Diode.Bands.half_budget (n : ℕ) (h : 0 < n) :
+  let d := (Bands.halfFamily n h).table;
+  d.N = n + 1 ∧
+    (∀ (m : Bool) (j : ℕ), d.k m j = 1 ∨ d.k m j = 1 / 5 ∨ d.k m j = 5) ∧
+      d.Optimal (5 / 2) ∧
+        d.Built (2 * n) (5 / 2) 1 ∧ ∀ (p : ℕ) (f r : ℝ), d.Built p f r → ratio f r ≤ 5 / 2 ∧ (p ≤ n → ratio f r ≤ 2)
+Diode.Bands.near_full (n : ℕ) (h : 0 < n) {p : ℕ} {f r : ℝ} (d : (Bands.halfFamily n h).table.Built p f r)
+  (t : 19 / 20 * (5 / 2) ≤ ratio f r) : 34 * n ≤ 19 * p
+Diode.Bands.exact_short (n : ℕ) (h : 0 < n) (k : ℕ) (hk : k ≤ n) (even : ∃ q, k = 2 * q) :
+  let d := (Bands.halfFamily n h).table;
+  Bands.Sized d.K false (2 * n - k) 0 d.L d.L 0 (Bands.chainCap n k) 1 ∧
+    d.Built (2 * n - k) (Bands.chainCap n k) 1 ∧
+      (∀ (p : ℕ) (f r : ℝ),
+          p + k ≤ 2 * n → Bands.Sized d.K true p 0 d.L d.L 0 f r → 0 < f → 0 < r → ratio f r ≤ Bands.chainCap n k) ∧
+        ∀ (p : ℕ) (f r : ℝ), p + k ≤ 2 * n → d.Built p f r → ratio f r ≤ 10 * ↑n / (4 * ↑n + ↑k)
+Diode.Bands.exact_half (n : ℕ) (h : 0 < n) (even : ∃ q, n = 2 * q) :
+  let d := (Bands.halfFamily n h).table;
+  Bands.Sized d.K false n 0 d.L d.L 0 (7 / 4) 1 ∧
+    d.Built n (7 / 4) 1 ∧
+      (∀ (p : ℕ) (f r : ℝ), p ≤ n → Bands.Sized d.K true p 0 d.L d.L 0 f r → 0 < f → 0 < r → ratio f r ≤ 7 / 4) ∧
+        ∀ (p : ℕ) (f r : ℝ), p ≤ n → d.Built p f r → ratio f r ≤ 2
+Diode.Bands.plateau (n : ℕ) (h : 0 < n) (q : ℕ) (hq : 2 * q ≤ n) :
+  let d := (Bands.halfFamily n h).table;
+  Bands.Sized d.K false (2 * n - 2 * q) 0 d.L d.L 0 (Bands.chainCap n (2 * q)) 1 ∧
+    ∀ (p : ℕ) (f r : ℝ),
+      p + 2 * q ≤ 2 * n + 1 →
+        Bands.Sized d.K true p 0 d.L d.L 0 f r → 0 < f → 0 < r → ratio f r ≤ Bands.chainCap n (2 * q)
+'Diode.Bands.Pattern.Pays.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Pattern.coverCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Pattern.multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Pattern.penalise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Pattern.deficitForward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Pattern.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.familyCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.budget_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.half_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.near_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Pattern.tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Pattern.branchLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.sp_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Short.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Short.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.exact_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.exact_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Short.skew_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.Short.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Bands.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]

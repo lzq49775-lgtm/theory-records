@@ -1,0 +1,53 @@
+\section{Reaching the noise floor at known order}
+\label{sec:order}
+Suppose each candidate network has at most $m\ge1$ distinct modes. Classical Prony methods use an annihilating polynomial to recover $m$ exponentials from $2m$ exact samples \cite{prony}. Here the target is a scalar and the observations have bounded errors and time-varying bias. No minimum pole separation is imposed.
+
+\begin{theorem}[Length at bounded order]
+\label{th:order}
+Under the difference bounds of Theorem~\ref{th:bend}, put $D=\delta+h$, $M=V-2h$ and $r=2m$. The minimax relative error is at least $2D/(L+2D)$. The shortest record attaining this value has
+\[
+ n_*=\begin{cases}
+ r & M=0,\\
+ r+1 & 0<M\le2D,\\
+ r+2 & M>2D
+ \end{cases}
+\]
+half-cycles. The initial reading is additional.
+\end{theorem}
+
+\begin{IEEEproof}
+Clipping in Theorem~\ref{th:bend} preserves network order, so we can construct lower experiments in the affine model with parameters $D,M$. For $D>0$ compare swings $L$ and $L+a$ with $0<a<4D$ at a single common attenuation $u$. Decrease the larger network's offset by $a/2$. As $u\downarrow0$ the noiseless differences alternate between $\pm a/2$. On any finite record the midpoint is feasible for both networks for sufficiently small $u$. Let $a\uparrow4D$ to obtain the floor. For $D=0$ the floor is zero.
+
+For sufficiency take two explanations of a record in the full variable-bias model. Subtract their swing measures to obtain a signed measure $\nu$ on at most $r$ points. Write $\mu_j=\int u^j\,d\nu$ and $a=\mu_0=W_+-W_-\ge0$. Let $\lambda_k$ be the difference of bias increments in the order minus then plus. By \eqref{eq:moment},
+\[
+ (-1)^k(\mu_k-\lambda_k)=a-e_k,\quad |e_k|\le4\delta,
+ \quad 1\le k\le n .
+\]
+The two bounds on bias give $|\lambda_k|\le2V$ and $|\lambda_{k+1}-\lambda_k|\le8h$. Suppose $a>4D$. A moment sequence on at most $r$ positive points cannot alternate strictly for $r+1$ consecutive indices. Indeed the coefficients of the product of linear factors at its support alternate strictly. Integrating the product times a monomial would sum nonzero terms of one sign to zero.
+
+If $M=0$, $2V=4h$, so the $\mu_k$ alternate starting at $k=0$. Otherwise take $b_k=\mu_k-\mu_{k+1}$, the moments of $(1-u)\nu$. For $1\le k<n$,
+\[
+ (-1)^k b_k\ge 2a-8\delta-8h>0.
+\]
+For $M\le2D$, also $b_0=2a-e_1-\lambda_1>0$ since $2V\le4\delta+8h$. These contradictions prove $a\le4D$ at the lengths stated. If $A_0,B_0$ are the infimum and supremum of compatible swings, then $A_0\ge L$, $B_0\le A_0+4D$. Returning $2A_0B_0/(A_0+B_0)$ gives the desired risk. This is an existence argument.
+
+For necessity construct a pair at $n_*-1$. Pick distinct $0<u_1<\cdots<u_r<1$. Put $P(x)=\prod_i(x-u_i)$, $A=P(-1)$, $B=P(0)$, $C=P(1)$, all positive. For $t>0$ define
+\[
+ \mathcal H(f)=t f(-1)+(4D-\lambda)f(0)+\lambda f(1).
+\]
+Let $v_i=\mathcal H(\ell_i)$ for the Lagrange basis on these nodes. The weights realize $\mathcal H$ through degree $r-1$. If $\mathcal H(P)=0$ they do so through $r$, and if also $\mathcal H(xP)=0$ through $r+1$, by polynomial division. We need exactly $m$ weights of each sign, negative mass $L$ in absolute value, and $|\lambda|\le2M$.
+
+\emph{Case 1.} For $M=0$ take $\lambda=0$, $t=LB$. Both $\ell_i(-1)$ and $\ell_i(0)$ have sign $(-1)^{i+1}$. With the other nodes fixed, the negative mass tends to zero as $u_1\downarrow0$, and to infinity as $u_1\uparrow u_2$ because $v_2$ diverges. Continuity gives the required mass.
+
+\emph{Case 2.} For $0<M\le2D$ use nodes close to zero. Take $t=LB$ and $\lambda=-(tA+4DB)/(C-B)$ so $\mathcal H(P)=0$. Uniformly for sufficiently small nodes $C>B$ and $0<-\lambda\le2M$. Now $\lambda\ell_i(1)$ has the same sign as the other terms. Varying $u_1$ gives the same two limits as in Case 1 since $t$ and $\lambda$ vanish at the lower end.
+
+\emph{Case 3.} For $M>2D$ impose $tA=\lambda C$ and $(\lambda-4D)B=2\lambda C$. Both extra moment conditions hold. Substitution gives
+\[
+ v_i=\frac{2\lambda C}{u_i(1-u_i^2)P'(u_i)} .
+\]
+For $D>0$ put the nodes sufficiently close to one and take $\lambda=4DB/(B-2C)$, giving $4D<\lambda\le2M$. Odd indices are negative. As $u_r\uparrow1$ their mass tends to zero with $C$. As $u_r\downarrow u_{r-1}$ the last negative weight diverges. For $D=0$ take odds $u_i/(1-u_i)=2^{1/r}\exp(\eta(i-(r+1)/2))$ with $\eta>0$. Then $B=2C$. With $\lambda=1$ the negative mass $N$ diverges as $\eta\downarrow0$ since the nodes coalesce in the interior. Set $\lambda=L/N$ for sufficiently small $\eta$ and reset $t=\lambda C/A$.
+
+In every case split the signed weights into two networks. Their swings differ by $4D+t$. Their thermal records differ by $2D[1-(-1)^k]+\lambda k$. Assign the larger and smaller networks offsets $\mp D$, slopes $\mp\lambda/2$ and errors $\pm D(-1)^k$, respectively. They now give identical data with smaller swing $L$. The relative lower bound strictly exceeds the floor and survives truncation.
+\end{IEEEproof}
+
+For example, with at most two modes, $L=20\unitK$, $\delta=0.1\unitK$, $\Gamma=0.002\unitK$ and unrestricted speed, six intervals suffice to reach $201/20201<1\%$. Without the order restriction those six intervals just miss $1\%$. The bounded-order estimator requires the feasible swing range. Applying the unrestricted-order weights would forfeit the improvement.

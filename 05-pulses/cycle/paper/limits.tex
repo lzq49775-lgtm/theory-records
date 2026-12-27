@@ -1,0 +1,65 @@
+\section{Drift limits and implementation}
+\label{sec:limits}
+
+
+\subsection{When cancelling the entire slope is optimal}
+For odd $n\ge3$, put $A=\cos\alpha$, $B=\cos(\phi-\alpha)$, $0<\alpha<\phi$. Then $b=c=\cos(n\alpha)$. On this diagonal
+\begin{equation}
+ j=\frac{L+2\delta(1-b)}{C-1},\qquad
+ j(-\ell_0-\ell_n)=2\delta
+ \label{eq:tie}
+\end{equation}
+specifies an optimal angle. Indeed, as $\alpha$ goes from zero to $\phi$, the expression $j(-\ell_0-\ell_n)$ goes from $+\infty$ to $-\infty$ by \eqref{eq:mult}. The intermediate value theorem gives a root. At any root set $m_*=-j\ell_n>0$. Now $f=g=0$. For every $M\ge m_*$, Lemma~\ref{lem:conditions} applies and \eqref{eq:estimator} cancels the slope. The same lower experiments still apply at $M=\infty$. In fact both endpoint weights $v_0(0),v_n(0)$ vanish, so the two physical networks can use just the interior knots without taking a limit. This proves optimality on the diagonal and for unrestricted trend. Every other minimizing diagonal point gives the same risk and an admissible rule. The singular endpoints are excluded by \eqref{eq:dir} for the finite cap $m_*$.
+
+For a diagonal root, $C<C_n$ and $b<1$. Thus $j>L/(C_n-1)$ and \eqref{eq:jr} gives a strict cost for odd lengths. With $\delta=0$ minimizing $j$ amounts to maximizing
+\[
+ 2A+B=(2+\cos\phi)\cos\alpha+\sin\phi\sin\alpha .
+\]
+The maximum is $\sqrt{5+4\cos\phi}$ at $\tan\alpha=\sin\phi/(2+\cos\phi)$. This proves Theorem~\ref{th:unbounded}. For $n=3$, the ideal risk increases from $1/99$ to $1/(25\sqrt7)$ when the slope bound is removed. At $n=4$, both values are $1/577$.
+
+\subsection{When the ordinary shape suffices}
+Let $U_{n-1}$ be the Chebyshev polynomial of the second kind and put $K_n=U_{n-1}(3)/n$. At $(b,c)=(1,-1)$, the interior knots are the zeros of $U_{n-1}(1+2z)$. Hence $G(1)/G(0)=G(1)/G(-1)=K_n$ for odd $n$, with $\ell_0=2K_n$, $\ell_n=-K_n$. Since $K_n>1$ by the product expression and $C_n=\sum_i|\ell_i|\ge3K_n$, the denominator in the next test is positive.
+
+\begin{corollary}
+\label{cor:cap}
+For odd $n\ge3$, the ordinary polynomial $P_n$ with the adjustment in \eqref{eq:estimator} gives the minimax error if and only if
+\begin{equation}
+ M\le \frac{K_nL}{C_n-1-2K_n}.
+ \label{eq:cut}
+\end{equation}
+\end{corollary}
+\begin{IEEEproof}
+At that corner $j=(L+2M)/(C_n-1)$, $m=M$ is forced, and $g=jK_n-M\ge0$ implies $f\ge0$. Lemma~\ref{lem:conditions} gives \eqref{eq:cut}. The risk is strictly increasing in $j$. For this shape \eqref{eq:rawband} has a sharp lower endpoint, attained by one mode at an interior knot with $p=1$ and errors of the unfavorable signs. Hence its stated error is its actual worst error.
+\end{IEEEproof}
+
+For $n=3$, $K_3=35/3$ and \eqref{eq:cut} is $M\le5L/32$. In this region,
+\begin{align}
+ S&=-18t_0+66t_1-80t_2+32t_3,\nonumber\\
+ H&=196\delta+2M,\quad F_p=L(S+H)/(99L+H).
+ \label{eq:short}
+\end{align}
+The threshold does not depend on $\delta$ because the numerator of \eqref{eq:J} loses its $2\delta(1-b)$ term at $b=1$. The risk still depends on $\delta$. For a finite cap between the two simple regimes, \eqref{eq:conditions} is a global test for a candidate solution.
+
+\subsection{Resolution and record length}
+If no positive floor is available and $\delta>0$, no estimator can guarantee relative error below $100\%$. This follows from \eqref{eq:ordinary} by taking $L\downarrow0$ in the lower experiments with zero slope. A positive interval such as \eqref{eq:band} can still be useful on a particular record. If $\delta=0$ the ideal constant-offset and unrestricted-trend relative guarantees apply to all $W>0$ by scaling.
+
+For $L>0$, even lengths approach the relative error floor $2\delta/(L+2\delta)$. All finite lengths exceed it, by the constant-offset lower bound. More precisely, a target $0<r<1$ can be guaranteed with some finite number of complete cycles exactly when $rL>2\delta(1-r)$. In that case the smallest positive even $n$ satisfying
+\begin{equation}
+ C_n\ge\frac{L-2\delta(1-r)}{rL-2\delta(1-r)}
+ \label{eq:duration}
+\end{equation}
+gives the shortest complete-cycle record. The physical period must stay fixed for this comparison. The same swing floor need not hold at a different period.
+
+Inverting \eqref{eq:ordinary} is a useful instrument check. At fixed even $n$, a target $r\ge1/C_n$ requires
+\[
+ \delta\le \delta_{\max}=\frac{L(rC_n-1)}{2(1-r)(C_n-1)}.
+\]
+At $L=20\unitK$ and $r=0.01$, four intervals allow approximately $0.083649\unitK$ per endpoint and six allow $(0.1+97/194040)\unitK$. In the six-interval example, a sensor already using $0.1\unitK$ leaves less than $0.0005\unitK$ for additional bounded effects if they enter additively. This narrow margin is an important limitation in an actual power-cycling test.
+
+For even lengths a joint absolute and relative budget is also available. Given $0\le a\le1$, some estimator satisfies $|F-W|\le aW+e$ uniformly exactly when
+\begin{equation}
+ a C_n\ge1,\quad
+ e\ge 2\delta(1-a)+\frac{(1-aC_n)L}{C_n-1}.
+ \label{eq:frontier}
+\end{equation}
+To see necessity, use the zero-slope pair at every floor $w\ge L$. Its limiting swing difference is $2w/(C_n-1)+4\delta$. Taking $w\to\infty$ gives the first condition and $w=L$ gives the second. For sufficiency substitute $(1-a)[S/(C_n-1)+2\delta]-e$ into \eqref{eq:rawband}. This characterization applies also with a constant offset alone at odd lengths, with the corresponding $P_n$.

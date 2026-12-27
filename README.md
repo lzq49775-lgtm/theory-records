@@ -1,0 +1,40 @@
+# 热输运、随机热力学与组合优化
+
+**Theory records in thermal transport, stochastic thermodynamics and optimization**
+
+[贡献与公开记录](PRIORITY.md) · [引用格式](CITATION.cff) · [权利与署名](RIGHTS.md) · [v1.0.0 发布页](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.0.0)
+
+This collection publishes research drafts, mathematical arguments, Lean sources and computational certificates. Each chapter states its assumptions, relation to earlier work and verification limits. The collection is maintained by [lzq49775-lgtm](https://github.com/lzq49775-lgtm). The drafts used AI assistance and have not undergone external peer review.
+
+## 研究目录
+
+各章给出命题、推导、先例和复核入口。下表中的最优值只在相应模型和目标下成立。标题链接通往各章，最右列可直接查看关键证据。
+
+| 研究问题 | 本版收录的主要结果 | 证据入口 |
+|---|---|---|
+| [01　固定费用运输](01-transport/) | 平衡 PFCT-S 的联合算法给出小于 1.933769 的保证。另列分层算法及 $4/3+\varepsilon$ 候选界 | [联合证明](01-transport/05_Matching/independent/proof.md) · [候选定理](01-transport/05_Matching/局部取整/三分之四.md) |
+| [02　振荡相干比与熵产](02-coherence/) | 有限双向马尔可夫网络的归一化熵产极值、取等分类及主导模态反例 | [全相干比推导](02-coherence/07_Coherence/全相干比精确解.md) · [主导性](02-coherence/08_Dominance/README.md) |
+| [03　二维对流](03-convection/) | 自由滑移、有限正 Prandtl 数下的双壁估计与有限 Rayleigh 数修正 | [标量优化与归约](03-convection/核验/Convection/README.md) |
+| [04　热记忆反超](04-memory/) | 不限历史、有限时间限速、两浴单调冷却三种制备条件的极值 | [基础定理](04-memory/base/Optimum.lean) · [单调冷却](04-memory/cooling/README.md) |
+| [05　热脉冲测量](05-pulses/) | 两次读数的峰温估计，以及有偏置和漂移时恢复周期峰谷温差的极小极大界 | [峰温](05-pulses/peak/Article.tex) · [峰谷温差](05-pulses/cycle/paper/Swing.tex) |
+| [06　换热分流](06-heat-split/) | 公开温度递推判据的四台反例、修正边际、损失上界和等出口问题 | [论文](06-heat-split/output/pdf/Allocation.pdf) · [等出口论文](06-heat-split/output/pdf/EqualOutlets.pdf) |
+| [07　蒸发喷雾](07-sprays/) | 粒径矩与剩余液量的交叉、移动前沿误差阶、带噪观测的可辨识性 | [交叉证明](07-sprays/theory.md) · [噪声界](07-sprays/noise/定理与证明.md) |
+| [08　被动热整流](08-rectification/) | 偶数温区下的最佳拓扑倍数、杆数下界与扰动下的比较 | [中文导读](08-rectification/core/output/pdf/reading-guide-zh.pdf) · [英文稿](08-rectification/core/output/pdf/thermal-rectification.pdf) · [新补充](08-rectification/perturbations/) |
+| [09　光伏热暴露](09-exposure/) | Arrhenius 连续能量查询的误差保证、编码和反例 | [理论推导](09-exposure/theory.md) · [记录格式](09-exposure/packet.md) |
+| [10　多孔芯压力约束](10-wick/) | 不确定热载荷下的供液、排汽和相对损失界 | [连续模型](10-wick/output/pdf/Bounds.pdf) · [离散模型](10-wick/discrete.md) |
+
+## 已经公开的两项证明
+
+下列项目保留原始发布版本和 BSD-3-Clause 许可。这里仅提供固定提交链接。
+
+- [时滞牛顿冷却下的同步换浴全局最优性](https://github.com/lzq49775-lgtm/mpemba-optimality-lean/tree/bffc24bd176b35132fd2c11c43613c6e6e894ac7) · [Santos 的模型和猜想](https://doi.org/10.3390/e28121359)
+- [两个 Milnor 环面的根方向热核积分恒等式](https://github.com/lzq49775-lgtm/milnor-heat-lean/tree/76c2c2150bc8d932382a1d75aa6f07e6a1bc760b) · [Mohades 的问题 6.2](https://arxiv.org/html/2611.29403v1#S6)
+
+## 如何使用本记录
+
+1. 先阅读对应章节的模型与证据边界。论文中的文献、字母、公式和编号以各篇为单位。部分内容只抽取了理论章节，沿用原稿编号。
+2. 在各章指定目录运行示例，保留 Python 断言。Lean 源码以各章配置为准，使用独立模块搜索路径。书面推导、有限算例、区间证书和 Lean 的覆盖范围各不相同。没有对全库作一次统一的从零形式验证。
+3. [SHA256SUMS](SHA256SUMS) 记录本版本内除清单自身外的文件。解压发布包后可在根目录运行 `python -B verify_manifest.py`。该命令只核对文件内容。
+4. 引用时请列出具体章节、版本、提交和相关原始文献。举例可写为 “lzq49775-lgtm (maintainer), Theory records in thermal transport, stochastic thermodynamics and optimization, §08, v1.0.0, 2026, [versioned source](https://github.com/lzq49775-lgtm/theory-records/tree/v1.0.0/08-rectification)”。
+
+公开版包含数学构造及可检验的理论算例。实测原始数据、制造文件和内部审阅材料不在本次发布范围。**新增原创内容保留权利。** 已有许可单独适用。详见[权利声明](RIGHTS.md)。

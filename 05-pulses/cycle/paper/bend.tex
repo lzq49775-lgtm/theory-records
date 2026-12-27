@@ -1,0 +1,70 @@
+\section{A readout trend that changes speed}
+\label{sec:bend}
+Replace $c_0+sk$ in \eqref{eq:measurement} by a sequence $d_k$ with arbitrary $d_0$. Suppose its successive changes $s_k=d_k-d_{k-1}$ satisfy
+\[
+ |s_k|\le V,\qquad |s_{k+1}-s_k|\le \Gamma.
+\]
+The second bound applies to consecutive half-cycles and has units K. Allow $V=\infty$ and assume $0\le\Gamma<\infty$. The endpoint error bound $\delta$ is additional. The two constraints apply only to instrument bias.
+
+\begin{theorem}[Reduction to a calibrated line]
+\label{th:bend}
+With $h=\min(V/2,\Gamma/4)$, the minimax risk for this experiment is exactly
+\begin{equation}
+ \RR_n(\delta+h,V-2h,L).
+ \label{eq:reduce}
+\end{equation}
+Take the second argument to be $\infty$ if $V=\infty$. The estimator designed above for those parameters remains optimal. Individual records can have different feasible sets.
+\end{theorem}
+
+\begin{IEEEproof}
+For the lower bound take any record in the affine model on the right of \eqref{eq:reduce}. Split its endpoint residuals by clipping each to $[-h,h]$ and adding the clipped part to the affine bias. The remaining residuals have magnitude at most $\delta$. The added bias has first and second differences bounded by $2h$ and $4h$, respectively. Both new constraints hold, so every such experiment is allowed.
+
+For the upper bound use an optimal polynomial from Section~\ref{sec:rule}. It admits the decomposition
+\begin{equation}
+ p(z)-b=(b-c)z^n+z(1+z)Q_0(z).
+ \label{eq:pairform}
+\end{equation}
+Here $Q_0(z)=\sum_j a_j z^j$ has nonnegative coefficients. For odd $n\ge3$ use the regular knots of \eqref{eq:knots}. For even $n$ use the ordinary extrema, so $b=c=1$. Interpolate $p-b$ as in Lemma~\ref{lem:support}. The term at zero vanishes. Each interior basis numerator includes $z(1+z)$, and its other factors have nonnegative coefficients. The sign of the denominator is cancelled by that of the value. The term at $-1$ vanishes for even $n$. For odd $n$ it equals $(b-c)zG(z)/G(-1)$. In each factor of $G$, write
+\[
+ z+u=(1-u)z+u(1+z),\qquad u=-x_i\in(0,1).
+\]
+Selecting the first term throughout gives $G(-1)z^{n-1}$ since $n-1$ is even. Every other product contains $1+z$ with a nonnegative quotient. This proves \eqref{eq:pairform}, also immediate for $n=1$ with finite $V$.
+
+Each $a_j$ multiplies two consecutive signed increments. Its bias is bounded by $a_j\min(2V,\Gamma)=4ha_j$. The last unpaired increment contributes at most $V(b-c)$ for finite $V$. As $2Q_0(1)=C-b-(b-c)$, the total allowance is
+\begin{align*}
+ &2\delta(C-b)+4hQ_0(1)+V(b-c)\\
+ &\qquad=2(\delta+h)(C-b)+(V-2h)(b-c).
+\end{align*}
+For unrestricted speed and $n\ge2$ the unpaired term is absent. This recovers the same response band and risk as the affine design. For one interval with unrestricted speed the lower bound is one, attained by returning zero.
+\end{IEEEproof}
+
+\subsection{A design decision at two millikelvin}
+Let $V=\infty$, $L=20\unitK$ and $\delta=0.1\unitK$. Substituting $\delta+\Gamma/4$ in the resolution test shows that six intervals guarantee $1\%$ exactly when
+\[
+ \Gamma \le (97/48510)\unitK = 0.0019995877\ldots\unitK.
+\]
+At $\Gamma=0.002\unitK$, six intervals have risk above $1.0000010\%$, whereas the certified seven-interval rule is below $0.996020\%$. Thus seven are necessary and sufficient. If the test must end on a complete cycle, eight are required. For $\Gamma\ge(2/495)\unitK$, no finite record suffices. These thresholds apply at fixed period. They require an independent bound on the change in instrument drift.
+
+The accompanying calculation uses rational coefficients in \eqref{eq:pairform}. It checks nonnegativity and exact cancellation again after rounding. A displayed decimal approximation to a balanced coefficient vector need not cancel an unrestricted linear trend.
+
+\subsection{A seven-interval rule with small integers}
+For the last example one can avoid high-precision coefficients. Let $S_a=\sum_{k=1}^7 a_k\widehat D_k$, with
+\[
+ a=(1,14,66,143,156,83,17),\qquad \sum_k a_k=480.
+\]
+The alternating sum is zero. The adjacent pair weights are $(1,13,53,90,66,17)$, all positive. With $\epsilon=1/20000$ the modal ripple satisfies
+\[
+ \left|\sum_{k=1}^7 a_k(-u)^k\right|\le480\epsilon,\quad 0\le u\le1 .
+\]
+Nine leaves of dyadic Bernstein subdivision certify this inequality using rationals. For $D=\delta+\Gamma/4$, use
+\begin{align*}
+ r_a&=(\epsilon L+2D)/(L+2D),\\
+ F_a&=(1-r_a)(S_a/480+2D)/(1-\epsilon).
+\end{align*}
+The same band argument gives relative error at most $r_a$. At $\Gamma=0.002\unitK$ this is $202/20201<1\%$. This convenient rule has a slightly larger bound than the optimized design.
+
+The sum 480 is minimal among strictly positive integer vectors with zero slope response and the above $50$ ppm normalized ripple. Here is the finite certificate in the supplement. Such a vector has polynomial $z(1+z)Q(z)$ with integer coefficients in $Q$, degree at most five and $Q(1)=s$, half the weight sum. For each $4\le s<240$ impose
+\[
+ |Q(-u)|\le 2s\epsilon/[u(1-u)]
+\]
+on the grid $u=j/100$, $1\le j\le99$. With the first $k$ coefficients known, subtract their polynomial and divide by $z^k$. Interpolate this polynomial at zero from its value at one and bounds at any $5-k$ negative grid nodes. Intersecting the resulting intervals and enumerating the remaining integers recursively gives all possible next coefficients. No vector survives the grid. This minimality concerns the integer representation with a symmetric ripple bound only.

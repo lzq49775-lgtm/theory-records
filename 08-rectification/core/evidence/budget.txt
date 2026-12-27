@@ -1,0 +1,60 @@
+$ python -S -B budget.py
+{
+  "bands": 4,
+  "full_rods": 6,
+  "S": "8/3",
+  "G": "8/3",
+  "missing": 1,
+  "max_short_rods": 5,
+  "short_upper": "128/53",
+  "relative_loss_at_least": "5/53",
+  "M": "18",
+  "H": "4",
+  "kappa_terms": [
+    "8/3",
+    "15/8",
+    "2"
+  ],
+  "kappa": "15/8",
+  "conductivity_span_upper": "16"
+}
+$ python -S -B budget.py --n 10 --R 5/2 --c 2 --rods 10
+{
+  "bands": 11,
+  "full_rods": 20,
+  "S": "5/2",
+  "G": "5/2",
+  "missing": 10,
+  "max_short_rods": 10,
+  "short_upper": "2",
+  "relative_loss_at_least": "1/5",
+  "M": "80",
+  "H": "25",
+  "kappa_terms": [
+    "125/6",
+    "24",
+    "20"
+  ],
+  "kappa": "20",
+  "conductivity_span_upper": "25"
+}
+$ python -S -B budget.py --n 10 --R 5/2 --c 2 --rods 17
+{
+  "bands": 11,
+  "full_rods": 20,
+  "S": "5/2",
+  "G": "5/2",
+  "missing": 3,
+  "max_short_rods": 17,
+  "short_upper": "100/43",
+  "relative_loss_at_least": "3/43",
+  "M": "80",
+  "H": "25",
+  "kappa_terms": [
+    "125/6",
+    "36/5",
+    "6"
+  ],
+  "kappa": "6",
+  "conductivity_span_upper": "25"
+}

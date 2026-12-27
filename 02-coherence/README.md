@@ -1,0 +1,33 @@
+# 指定相干比时的归一化熵产与最优网络
+
+**Optimal normalized entropy production at fixed coherence in finite Markov networks**
+
+取有限不可约连续时间马尔可夫链，允许边均有双向正速率，每条无向边计一次，以自然对数定义稳态熵产率 $\sigma$。对任意非实本征值 $-r+\mathrm i\omega$，记 $\rho=|\omega|/r>0$，最小稳态概率为 $p$。允许状态数和网络变化，每条链使用自身的 $p$。研究稿给出的可达最小值为
+
+$$
+\min\frac{\sigma}{pr}=\frac{\rho^2}{R(\rho)},\qquad
+R(\rho)=\max_{\substack{n\in\mathbb Z,\ n\ge5\\x_n=\rho\tan(\pi/n)<1}}
+\frac{\cos^2(\pi/n)}{n}\frac{x_n}{\operatorname{atanh}(x_n)} .
+$$
+
+取等分类只允许最优长度的均匀偏置近邻环第一谐波。若相邻长度并列，任一单环可取等。固定相干比仍可通过缩放速率改变绝对熵产。
+
+## 证明和检验
+
+1. [全相干比主证明](07_Coherence/全相干比精确解.md)通过共享顶点平方和约束排除相邻竞争环的混合改进。包括[小参数支撑](核验/Support/README.md)、[中段](核验/Middle/README.md)、[尾段](07_Coherence/tail.py)和[几何稳定性](核验/Stability/README.md)。
+2. [五态最优常数](02_FiveState/README.md)为 $(3+\sqrt5)/40$。伪熵产取等有[生成元证明](核验/Markov/README.md)与[分类](核验/Markov/取等分类.md)，真实熵产只在弱驱动极限逼近。另附[联合界](07_Coherence/定理与证明.md)、[大相干比](07_Coherence/大相干精确解.md)及[图结构限制](核验/AllRangeReview/Graph.md)。
+3. 在均匀稳态、$\rho\ge1$、$\sigma r<\omega^2$ 下，若振荡模态还须在非零谱中主导，[十九态整数例](08_Dominance/README.md)与[十态排除](核验/TenState/README.md)给出 $11\le N_{\min}\le19$。[十一态振幅与相干比限制](核验/ElevenState/README.md)、[近圆周限制](核验/ElevenGeneral/README.md)及[严格衰减率间隔](核验/NearReview/README.md)进一步排除了若干子类。十一态的一般情形仍未解决。
+
+全参数结论依赖人工证明和有理区间计算。Lean 4.19.0 源码覆盖五态链及[部分归约](核验/TransferLean/README.md)，没有覆盖完整全参数证明。以下在本目录执行，使用 Python 3.10 或更新版本。部分覆盖程序另需 C++ 编译器，详见各节。
+
+~~~sh
+python -B 07_Coherence/ring.py 1
+python -B 07_Coherence/tail.py
+python -B 核验/SmallNetwork/verify_network.py 08_Dominance/witness19.csv
+~~~
+
+## 与已知结果的关系
+
+[Ma、Zhang、Gu](https://arxiv.org/abs/2611.38858)已研究任意振荡模态的非线性熵产界与均匀环取等。[He 的定理 1](https://worldresearchstate.com/research/papers/WRS-P009253/v/1/paper.pdf#page=2)讨论固定平面读数的对偶问题。[Balfagón 的定理 D](https://zenodo.org/records/25583779/files/Markov_rings_complete.pdf#page=3)覆盖特定单环子类。此处重点是允许所有有限网络时的归一化精确值与全部取等网络。未确认全球首创性。
+
+研究稿，未经外部同行评议。引用请列出题名、版本、提交标识和相关先例。记录维护者为 lzq49775-lgtm。见[仓库声明](../RIGHTS.md)。

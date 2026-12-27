@@ -1,0 +1,16 @@
+$ python -S -B verify.py
+bridge.json  LOWER  2888623/643129 = 4.491514144130   5 nodes, 6 edges
+critical_grid.json  UPPER  4529/1000 = 4.529000000000   15552 faces, degree 1, 46656 PSD checks, min integer slack 139775351930645934818685344406505920
+critical_ladder.json  LOWER  4.506197437966   428 nodes, 852 edges
+critical_linear.json  UPPER  4527/1000 = 4.527000000000   3800 faces, degree 1, 11400 PSD checks, min integer slack 847171960472733557308664681892775040
+critical_upper.json  UPPER  1128079/250000 = 4.512316000000   9283 faces, degree 3, 167094 PSD checks, min integer slack 119829315633473212433994581033100064596
+equal_bridge.json  LOWER  8046202/4108597 = 1.958381900196   5 nodes, 6 edges
+equal_grid.json  UPPER  1963/1000 = 1.963000000000   14094 faces, degree 1, 42282 PSD checks, min integer slack 564632960417030054694304106801740314504
+equal_ladder.json  LOWER  1.960897729431   428 nodes, 852 edges
+equal_linear.json  UPPER  9813/5000 = 1.962600000000   3312 faces, degree 1, 9936 PSD checks, min integer slack 3049798748679175406266197269432136729104
+equal_upper.json  UPPER  306441/156250 = 1.961222400000   8055 faces, degree 3, 144990 PSD checks, min integer slack 1778040660990044774241651386190397674176
+fan.json  LOWER  3843973237532190/854210260548691 = 4.500031684310   8 nodes, 12 edges
+two_laws.json  LOWER  322/107 = 3.009345794393   7 nodes, 8 edges
+critical: 22530987/5000000 < optimum <= 1128079/250000. Relative width 0.135782%
+equal: 19608977/10000000 < optimum <= 306441/156250. Relative width 0.016559%
+PASS all bounds and thresholds

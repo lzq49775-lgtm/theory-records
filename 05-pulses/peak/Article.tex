@@ -1,0 +1,896 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23mm,right=23mm,top=24mm,bottom=24mm,headheight=22pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,longtable,graphicx,xcolor,enumitem}
+\usepackage{fancyhdr,titlesec}
+\usepackage[font=small,labelfont=bf,labelsep=period,hypcap=false]{caption}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{183247}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{muted}{HTML}{506576}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdftitle={When to sample a thermal step response twice to predict the peak under periodic heating},
+ pdfsubject={Positive thermal impedance, worst-case estimation and pulse heating}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}Two thermal step readings for periodic peak temperature}
+\fancyhead[R]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted}\leaders\hrule height \headrulewidth\hfill}}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .4ex minus .3ex}{.95ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .4ex minus .3ex}{.65ex}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\um}{\mathrm{m}}
+\newcommand{\KW}{\,\mathrm{K\,W^{-1}}}
+\newcommand{\kv}[1]{#1\KW}
+\newcommand{\Fo}{\mathrm{Fo}}
+\newcommand{\Pon}{P_{\mathrm{on}}}
+\newcommand{\pmid}{p_0}
+\newcommand{\maxerr}{\mathcal{R}}
+\newcommand{\DOI}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\setlist{leftmargin=1.65em,itemsep=1pt,topsep=3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0pt plus .35pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.11}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.75}
+\renewcommand{\textfraction}{.1}
+\renewcommand{\floatpagefraction}{.72}
+\raggedbottom
+\widowpenalty=9000
+\clubpenalty=9000
+\begin{document}
+\thispagestyle{empty}
+
+\noindent{\color{accent}\sffamily\small\bfseries THERMAL MEASUREMENTS}\hfill
+{\color{muted}\sffamily\small Theory draft}
+\par\vspace{4pt}\noindent{\color{accent}\rule{\linewidth}{.9pt}}
+\par\vspace{11pt}
+\noindent{\color{ink}\fontsize{19.6}{23.5}\selectfont\bfseries
+When to sample a thermal step response twice\\to predict the peak under periodic heating\par}
+\vspace{12pt}
+\begingroup\small
+\noindent\textbf{Objective.}
+A step test can be easier to run than a long pulse train. We seek two step sampling times that minimize worst-case error in the steady periodic peak for a known rectangular load.
+\par\noindent\textbf{Methods.}
+We assume a known steady resistance $R$ and an unknown positive spectrum of thermal relaxation times. We optimize over all estimators using indistinguishable spectra, uniform approximation and Lean~4 verification. We compare a fixed terminal reading, two freely chosen times and a clock with 20 ticks per period.
+\par\noindent\textbf{Results.}
+With a terminal reading at period $T$, the unique optimal first time lies between $2dT/3$ and $dT$ for every duty fraction $d$. It stays optimal under sufficiently small bounded errors. At half duty a rounded rule reduces the equal-spacing worst-case error by over 63.1\%. If both times are free, the half-duty error approaches 0.11915\% of the full steady rise, but no distinct pair attains the limit. A positive error allowance $\varepsilon R$ restores attainment. The optimal time separation scales as $T\varepsilon^{1/3}$ and the excess normalized error as $\varepsilon^{2/3}$. The clock has three changes of optimal pair up to $\varepsilon=0.01$.
+\par\noindent\textbf{Implications.}
+The instrument error budget determines whether close spacing is useful.
+\par\medskip
+\noindent\textbf{Keywords.} Transient thermal impedance, pulse heating, optimal recovery, time resolution, thermal characterization.
+\endgroup
+
+\section{Introduction}
+Suppose a test station can store two ordinates of a thermal step response, in addition to the steady resistance. A field application switches the power on and off at a prescribed duty and period. A natural choice is to store one temperature at the end of the on-time and another at the end of the period. This choice uses two recognizable events in the operating waveform. Its justification is less clear when the aim is to bound the periodic peak and the thermal time constants are unknown.
+
+The distinction matters for thermal characterization of power devices. With a full Foster network, the periodic temperature follows from summing the branch responses \cite{manual}. Application notes give approximate formulas from one or three readings of the single-pulse characteristic \cite{dynex,onsemi}. Pulse-current thermal impedance has also been treated directly \cite{bencic}. A measured point represents an average over the time constants seen at the port. Agreement at two points can mask a difference in the accumulation of heat over cycles.
+
+A distributed RC one-port admits a time-constant representation \cite{szalai}. Moment matching and thermal network identification can recover reduced models from port data \cite{codecasa,ziegeler}. Work on periodic losses simplifies the power history or replaces it with an equivalent pulse \cite{zhang19,zhang21}. Error specifications for network reduction \cite{zhangerror} and reconstructions from a few key values \cite{evdokimov} address related engineering objectives. We fix the load, allow arbitrary positive mode weights and compute how much information two ordinates can guarantee. The result applies when one cannot defend a specific fitted order or time-constant range.
+
+Optimal recovery of a linear functional from fixed measurements of a convex class has an extensive theory \cite{sukharev,ettehad}. Moment problems give a complementary description in terms of extremal distributions \cite{bertsimas,pinelis,dette}. Classical work on Chebyshev approximation treats variable exponents and the appearance of exponential polynomials when exponents merge \cite{rice60,rice62,kammler,dunham}. These ideas suggest competing thermal sampling strategies. A pair of well separated observations can be insensitive to measurement errors. Closely spaced observations may give access to the slope as well as the value of a step trace.
+
+Here the constraint on the second reading decides which strategy is optimal. We prove a strict timing window and local stability when the second time is fixed at the period. At half duty, freeing that time changes existence of a minimum in the noiseless problem. We obtain matching powers of the noise level for every optimal separation and for the excess error, including a lower bound against all nonlinear estimators. We then determine all optimal pairs on a specified finite clock.
+
+\section{Thermal model and information in the readings}
+\subsection{Periodic peak and the admissible spectra}
+Consider a time-invariant self thermal impedance at one port, with a fixed reference temperature. For a unit power step the rise is
+\begin{equation}
+ Z(t)=\sum_i R_i(1-e^{-t/\tau_i}),\qquad
+ R=\sum_iR_i>0,\qquad R_i\geq 0,\quad 0<\tau_i<\infty .
+ \label{eq:step}
+\end{equation}
+The input alternates between $\Pon>0$ for $dT$ and zero for $(1-d)T$, with $T>0$ and $0<d<1$. Write $x_i=e^{-T/\tau_i}$ and $w_i=R_i/R$. Expectation refers to the resistance fractions $w_i$. For a normalized branch, cooling and heating over $sT$ send a state $a$ to $a x_i^s$ and $1-(1-a)x_i^s$, respectively. The map between successive on-end values is $a\mapsto x_i a+1-x_i^d$. Starting from zero, the $j$th peak is $(1-x_i^j)K_d(x_i)$. All branches rise during the on interval and fall during cooling. Their periodic peaks therefore coincide and give
+\begin{equation}
+ K_d(x)=\frac{1-x^d}{1-x},\qquad
+ h_d=\frac{H_d}{R}=\E K_d(x),\qquad
+ \Delta T_{\rm pk}=\Pon H_d .
+ \label{eq:k}
+\end{equation}
+Here $H_d$ is in K/W. We call a finite law on $(0,1)$ physical because its time constants are positive and finite. A compact law may include 0 or 1, with $K_d(0)=1$ and $K_d(1)=d$ by continuity. The periodic limit precedes the endpoint limit.
+
+\subsection{The observations}
+Fix $0<p<1$ independently of the unknown spectrum and read $X=Z(pT)$ and $Y=Z(T)$. The resistance $R$ is known separately. Define
+\begin{equation}
+ m=1-Y/R=\E x,\qquad n=1-X/R=\E x^p,\qquad 0<m<n\leq m^p<1 .
+ \label{eq:m}
+\end{equation}
+Strict concavity and $x<x^p$ imply these conditions. They suffice for physical realization (Appendix~\ref{app:physical}). At $n=m^p$ all active modes coincide. Errors are normalized by the full on-power steady rise $\Pon R$.
+
+\section{The optimal first reading}\label{sec:balance}
+For fixed duty $d$, write the optimal uniform error at first fraction $p$ as
+\begin{equation}
+ \mathcal R_d(p)=\inf_{f:\mathbb R^2\to\mathbb R}\ \sup_{\mu\ {\rm physical}}
+ \big|h_d(\mu)-f(\E_\mu x,\E_\mu x^p)\big|.
+ \label{eq:risk}
+\end{equation}
+The two moments are interchangeable with the two normalized readings. The number of modes has no prescribed upper bound. Times are chosen before observing the readings.
+
+\begin{theorem}[Optimal timing]\label{th:opt}
+For each $d\in(0,1)$ there is a unique minimizer $p_*$ of $\mathcal R_d$ on $(0,1)$. It satisfies
+\begin{equation}
+             \boxed{\qquad 2d/3<p_*<d .\qquad} \label{eq:window}
+\end{equation}
+Write $E_*=\mathcal R_d(p_*)$. There is a coefficient $1-d<c_*<1$ for which the estimator
+\begin{equation}
+ \widehat H_*=(d+E_*)R+c_* Z(p_*T)-(d-1+c_*)Z(T) \label{eq:optimal}
+\end{equation}
+satisfies $|H_d-\widehat H_*|\leq E_*R$, with $E_*>0$. For any $q\ne p_*$ in $(0,1)$ the infimum in Eq.~\eqref{eq:risk} at $q$ is strictly larger than $E_*$.
+\end{theorem}
+
+A practitioner can therefore sample during the last third of the on-time and at the end of the period. The time window applies to all duty fractions. Sections~\ref{sec:robust}--\ref{sec:clock} treat bounded errors, two free times and a finite clock. Adaptive readings and prior constraints on the time constants are outside the present design class.
+
+
+
+\subsection{Balancing two maxima}
+Let $a(x)$ denote the departure from the chord joining the endpoints of $K_d$ and put $b_p(x)=x^p-x$. Define
+\begin{equation}
+ a(x)=1+(d-1)x-K_d(x),\qquad \rho_p(x)=\frac{a(x)}{b_p(x)},\qquad
+ G_{p,c}(x)=c\,b_p(x)-a(x).
+ \label{eq:ratio}
+\end{equation}
+We use $\rho_p$ in the open interval and $G_{p,c}$ on $[0,1]$. Strict convexity of $K_d$ gives $a>0$ inside. For $p\leq d$ we have $b_p\geq b_d$ and $b_d-a=x(K_d-d)>0$ there. Thus $0<\rho_p<1$.
+
+An elementary curvature property drives the timing argument. For any $A,B,C$ and $D(x)=K_d(x)-(A+Bx+Cx^p)$, five ordered sites in $[0,1]$ cannot satisfy
+\begin{equation}
+ D(x_1)\geq D(x_2)\leq D(x_3)\geq D(x_4)\leq D(x_5),\qquad x_1<\cdots<x_5 .
+ \label{eq:shape}
+\end{equation}
+Appendix~\ref{app:curv} proves this restriction. Its reverse can occur. In particular $\rho_p$ is strictly quasiconcave. If $\rho_p(y)$ were no greater than both flanking values, take $c=\rho_p(y)$. The gap $G_{p,c}$ vanishes at $0,y,1$ and is nonpositive at the flanking sites, which gives the forbidden pattern.
+
+\begin{lemma}[Balanced gap]\label{lem:balance}
+There exist $0<p<d$, $0<c<1$, $E>0$ and $0<l<t<r<1$ such that
+\begin{equation}
+ 0\leq G_{p,c}\leq 2E,\qquad
+ G_{p,c}(0)=G_{p,c}(t)=G_{p,c}(1)=0,\qquad
+ G_{p,c}(l)=G_{p,c}(r)=2E .
+ \label{eq:balance}
+\end{equation}
+Every such solution has $2d/3<p$ and $c>1-d$.
+\end{lemma}
+
+\begin{proof}
+For clarity we give the compact-interval construction used in Lean. In the interior $\rho_0(x)=a(x)/(1-x)$ is strictly increasing by strict convexity of $K_d$. Also $\rho_d$ is strictly decreasing. Indeed $\rho_d(0+)=1$ follows from $b_d-a=x(K_d-d)$, and strict quasiconcavity then excludes an increase or a tie.
+
+There is an $\epsilon>0$ such that $\max_{x=1/4,1/2,3/4}|G_{p,c}(x)|\geq\epsilon$ for all $(p,c)\in[0,d]\times[0,1]$. The continuous maximum has a minimum on this rectangle. If that minimum vanished, the three ratios would be equal, contradicting strict quasiconcavity or the strict increase at $p=0$.
+
+Choose $\max(3/4,1-\epsilon)<u<b<1$. By continuity at $p=0$, choose $k\in(0,d)$ with $\rho_k(u)<\rho_k(b)$. Choose $0<a_0<1/4$ with $a_0^k<\epsilon$. For each $p\in[k,d]$, take the unique maximizer $t$ of $\rho_p$ on $[a_0,b]$, set $c=\rho_p(t)$, and take a global maximizer $x$ of $G_{p,c}$ on $[0,1]$. The gap is nonnegative at the three test sites. Its maximum is at least $\epsilon$ and every maximizing $x$ satisfies $a_0<x<u$, since $G_{p,c}(x)\leq x^p-x\leq\min(x^k,1-x)$.
+
+For $p=k$ the pivot $t$ is at least $u$, by strict quasiconcavity. At $p=d$ it equals $a_0$. The exponents permitting a maximum at $x\leq t$ and those permitting one at $x\geq t$ form two nonempty closed sets covering $[k,d]$. They are projections of compact sets of triples $(p,t,x)$ satisfying the respective inequalities and both maximization conditions. Connectedness gives a common exponent. Uniqueness of $t$ gives the same pivot for both maxima. Since $G_{p,c}(t)=0$, we obtain $a_0<l<t<r<u$. The pivot is interior, so strict quasiconcavity extends its ratio maximum to $(0,1)$. This proves Eq.~\eqref{eq:balance} with $2E=\max G_{p,c}$ and $p<d$.
+
+For the sharper restriction define $F(x)=(1-x)G_{p,c}(x)/x$. Direct differentiation gives $F(1)=F'(1)=0$ and
+\begin{equation}
+ F''(x)=x^{p-3}\{c(1-p)(2-p+px)-(1-d)(2-d)x^{d-p}\}.
+ \label{eq:slow}
+\end{equation}
+Nonnegativity near 1 forces $2c(1-p)\geq(1-d)(2-d)$. If $3p\leq2d$, strict concavity gives $2x^{d-p}<2-2(d-p)(1-x)\leq2-p+px$ inside. Thus $F''>0$, contradicting $F(t)=0$. Finally $p>2d/3$ and the inequality on $c$ give $c>1-d$.
+\end{proof}
+
+\subsection{Identical readings and the strict lower bound}
+\begin{proof}[Proof of Theorem~\ref{th:opt}]
+For a balanced gap the residual
+\[
+ D(x)=G_{p,c}(x)-E=K_d(x)-[1+E+(d-1+c)x-cx^p]
+\]
+has magnitude at most $E$. Its average gives the upper bound in Eq.~\eqref{eq:optimal}. We prove the matching lower bound while comparing with every competing fraction $q\in(0,1)$.
+
+Interpolate $x^p$ on $l,t,r$ by $S(x)=a_0'+b'x+c'x^q$. Strict concavity of $x^q$ guarantees a unique interpolant. When $q=p$, it is the power itself. Otherwise at least one of $S(0)<0$ and $S(1)<1$ holds. To see this, divide the second derivative of $S(x)-x^p$ by $x^{q-2}$. The resulting expression
+\[
+ c'q(q-1)+p(1-p)x^{p-q}
+\]
+is strictly monotone. Nonnegative differences at both endpoints and the three intermediate zeros would imply ordered second-derivative signs $\geq0,\leq0,\geq0$ by the mean value theorem applied twice.
+
+Replacing $x^p$ by $S(x)$ preserves the three interior residuals and lowers at least one outer residual strictly when $q\ne p$. Use the four sites $0,l,t,r$ or $l,t,r,1$ containing this outer point. In the strictly concave graph $(x,x^q)$, the chord joining the first and third sites intersects the chord joining the second and fourth in the interior of both. Their intersection provides two probability laws with identical observed moments and hence identical plane averages. The law on $l,r$ has residual $E$. The other law has residual at most $-E$, strictly less for $q\ne p$.
+
+The law on $l,r$ is physical. The law containing an endpoint can be approximated by physical laws that preserve the two moments exactly (Appendix~\ref{app:physical}). A common estimate must have worst-case error at least half the limiting difference of the two peaks. That difference is at least $2E$ and strictly larger for $q\ne p$, independently of the estimator. This establishes optimality and uniqueness of $p$, including for discontinuous estimators. Also $c=\max\rho_p$ and $E=\max G_{p,c}/2$, so the balanced triple $(p,c,E)$ is unique.
+\end{proof}
+
+\subsection{Computing and enclosing the design}
+For $2d/3<p<d$ the ratio tends to zero at the fast end. At the slow end its expansion is
+\[
+ \rho_p(1-u)=\frac{(1-d)(2-d)}{2(1-p)}
+       \left[1+(p/2-d/3)u+O(u^2)\right].
+\]
+The positive linear term puts the unique maximizer $t$ in the interior. With $c=\rho_p(t)$, maximize the gap on each side of $t$. Each maximum is unique by Eq.~\eqref{eq:shape}. The two heights are continuous in $p$ on the open search interval by uniqueness of the ratio maximum and continuity on compact subintervals, including the extended endpoints in $x$. Their difference has just one zero. At $p=2d/3$ the slow-end limit is a strict upper bound on all interior ratios by Eq.~\eqref{eq:slow}. As $p$ increases to $d$, the pivot approaches zero since $\rho_d$ decreases from 1. The left peak therefore dominates near the first end of the search and the right peak near the other. We use bisection to initialize a high-precision solve for equal heights and stationarity.
+
+Independent certificates bound the error and localize $p_*$. For any trial $p$ and $0<l<t<r<1$ put $g_p(x)=G_{p,\rho_p(t)}(x)$. Then
+\begin{equation}
+ p_*\leq p\ \Longrightarrow\ g_p(l)\leq2E_*,\qquad
+ p_*\geq p\ \Longrightarrow\ g_p(r)\leq2E_* .
+ \label{eq:test}
+\end{equation}
+Indeed, for $q<p$,
+\[
+ \frac{b_p(x)}{b_q(x)}
+   =1-K_{(p-q)/(1-q)}(x^{1-q})
+\]
+increases strictly. If $q=p_*\leq p$, this gives $b_p(l)/b_p(t)\leq b_q(l)/b_q(t)$. Multiply by $a(t)$ and use $\rho_q(t)\leq c_*$ to get the first claim. Interchanging exponents on the right gives the second. Thus $\min(g_p(l),g_p(r))/2$ is a lower bound on $E_*$. With any certified upper bound $U$ on $E_*$, the tests $g_{p_-}(l)>2U$ and $g_{p_+}(r)>2U$ enclose $p_*$ strictly between $p_-$ and $p_+$.
+
+At 30 duties, Lean checks these comparisons and the uniform residual over the entire decay interval using the finite tests in Appendix~\ref{app:gaps}. The times are enclosed to widths below $2.001\times10^{-14}$ and radii to widths below $2.003\times10^{-24}$. The decimal rules in Table~\ref{tab:program} have separately verified allowances for rounding.
+
+\begin{table}[!htbp]
+\caption{Selected settings. Take $X=Z(pT)$ and $Y=Z(T)$. Then $|H_d-(\alpha R+\beta X-\chi Y)|\leq UR$. Use the digits shown. All 30 settings are provided in \code{results/engineering_rules.csv}.}
+\label{tab:program}
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$d$ & $p$ & $\alpha$ & $\beta$ & $\chi$ & $U$\\
+\midrule
+0.01 &0.009944270068&0.0109488943&0.9995540667&0.0095540667&0.000948895\\
+0.05 &0.048773092310&0.0533398684&0.9923362835&0.0423362835&0.003339869\\
+0.10 &0.095593315125&0.1047277778&0.9755609479&0.0755609479&0.004727779\\
+0.20 &0.184845061493&0.2052451113&0.9257127882&0.1257127882&0.005245112\\
+0.25 &0.227677325913&0.2549965296&0.8948269821&0.1448269821&0.004996531\\
+0.50 &0.428577221530&0.5027136641&0.6976018171&0.1976018171&0.002713665\\
+0.75 &0.613672402229&0.7509294112&0.4292192928&0.1792192928&0.000929412\\
+0.90 &0.719360721002&0.9002846618&0.2073502135&0.1073502135&0.000284663\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Half duty and measurement tolerances}
+\subsection{A simple rational setting}
+At $d=1/2$ the checked enclosures give
+\[
+ \begin{gathered}
+ 0.428577221530310912<p_*<0.428577221530330913,\\
+ 0.002713664052941060710058<E_*<0.002713664052941060710061 .
+ \end{gathered}
+\]
+The half-duty row of Table~\ref{tab:program} guarantees at most $1.00000035E_*$. A rational timing is useful when the period can be divided into seven equal ticks.
+
+\begin{corollary}\label{th:design}
+Set $p_0=3/7$ and $X=Z(3T/7)$. At half duty the estimate
+\begin{equation}
+ \boxed{\ \widehat H=0.502710344R+0.697587551X-0.197583837Y\ }
+ \label{eq:rule}
+\end{equation}
+has $|H_{1/2}-\widehat H|\leq E_+R$, where $E_+=0.002714060\leq1.000146 E_*$. For every fixed first fraction $0<q<1$, with the second reading at $T$, and every estimator there exists a physical two-mode law with normalized error at least $0.002713419$.
+\end{corollary}
+The rational comparisons in Appendix~\ref{app:gaps} prove the uniform bound and the two-mode assertion. The stronger limiting lower bound $E_*$ in Theorem~\ref{th:opt} permits physical approximation by additional modes.
+
+\subsection{An equal-spacing benchmark}
+At $p=d=1/2$ put $y=\sqrt x$. Then $K_{1/2}=1/(1+y)$. Cauchy--Schwarz applied to $(1-y)^2/(1-y^2)$ and to $y^2/(y+y^2)$ gives, respectively,
+\begin{equation}
+ \frac R2+\frac{X^2}{2Y}\leq H_{1/2}
+ \leq R-\frac{(R-X)^2}{2R-X-Y}.
+ \label{eq:half}
+\end{equation}
+Indeed $2K_{1/2}-1=(1-y)/(1+y)$ and $1-K_{1/2}=y/(1+y)$. For any interior moment pair in Eq.~\eqref{eq:m}, the lower bound is attained by a compact law in $y$ on $\{(n-m)/(1-n),1\}$ and the upper by one on $\{0,m/n\}$. The weights are those giving mean $n$. The second moment is then $m$ and, on the nonzero part of the respective denominator, the Cauchy--Schwarz quotient is constant. Appendix~\ref{app:physical} approximates the endpoint laws by physical laws with the same readings. At $m=n^2$ both bounds agree. The conditional midpoint therefore minimizes worst-case error for the specified readings.
+
+For clarity, write $W_2$ for the width of Eq.~\eqref{eq:half} divided by $R$ and $W_1$ for the corresponding width with only the first reading. A point mass and the endpoint mixture at fixed mean $n$ give the latter by convexity. For physical approximation of that mixture, shrink both sites towards their mean. Thus
+\begin{equation}
+ W_1(n)=\frac{n(1-n)}{2(1+n)},\qquad
+ W_2(m,n)=\frac{(n-m)(m-n^2)}{2(1-m)(m+n)}.
+ \label{eq:widths}
+\end{equation}
+
+\begin{proposition}[Sharp improvement at every first reading]\label{prop:contraction}
+For each fixed $0<n<1$, the maximum of $W_2(m,n)/W_1(n)$ over $n^2\leq m<n$ is $\gamma=3-2\sqrt2$. The global worst-case radius for equal spacing is $\gamma^2/4\simeq0.0073593129$.
+\end{proposition}
+\begin{proof}
+With $s=\sqrt2$ one obtains
+\begin{align}
+ \gamma W_1(n)-W_2(m,n)
+ &=\frac{[sn(1-m)-(1-n)(m+n)]^2}{2(1+n)(m+n)(1-m)},\label{eq:square}\\
+ \gamma/2-W_1(n)&=\frac{[n-(s-1)]^2}{2(1+n)} . \nonumber
+\end{align}
+The first numerator vanishes at $m=n(s-1+n)/(sn+1-n)$, strictly between $n^2$ and $n$. The second vanishes at $n=s-1$. Compact attainment and approximation at fixed moments make both bounds sharp.
+\end{proof}
+
+The global equal-spacing radius also follows from uniform quadratic approximation of $1/(1+y)$ on $[0,1]$ \cite{kraus}. Equation~\eqref{eq:square} resolves the improvement separately at every fixed first reading. Corollary~\ref{th:design} gives a guaranteed reduction of $1-4E_+/\gamma^2\simeq63.12\%$ relative to the best equal-spacing radius.
+
+\subsection{Readout and timing errors}
+Use a rule with coefficients $(\alpha,\beta,\chi)$ and certified normalized radius $U$ as in Table~\ref{tab:program} or Eq.~\eqref{eq:rule}. Let $R',X',Y'$ be the readings, with absolute tolerances $e_R,e_X,e_Y$ in K/W relative to their actual measurement times. The period $T$ is the actual operating period. Suppose the achieved step times are $p'T$ and $q'T$, and the periodic duty is $d'$. Define
+\begin{align}
+ J(a,b)&=\frac{|a-b|}{\exp(1)\min(a,b)},&
+ V(d',d)&=\frac{|d'-d|}{\min(1,2\min(d',d))},\label{eq:clock}\\
+ B_{\rm obs}&=[U+V(d',d)+\beta J(p',p)+\chi J(q',1)](R'+e_R)
+ \nonumber\\[-2pt]&\hspace{10mm}+\alpha e_R+\beta e_X+\chi e_Y .\label{eq:errors}
+\end{align}
+Then $|H_{d'}-(\alpha R'+\beta X'-\chi Y')|\leq B_{\rm obs}$ for positive sample times and fixed $d'\in(0,1)$. These terms allow deterministic offsets. They do not model cycle-to-cycle jitter. Write $\widehat H'=\alpha R'+\beta X'-\chi Y'$. If the on-power reading $P'$ has tolerance $e_P$, the rise estimate $P'\widehat H'$ has error at most $(P'+e_P)B_{\rm obs}+e_P|\widehat H'|$.
+
+For $0<a\leq b$ and $0<x<1$, $x^a-x^b\leq (b-a)x^a(-\log x)$ by the exponential tangent inequality. Maximizing $z e^{-z}$ gives the bound $J$ on the step difference. For the duty error use $-2y\log y\leq1-y^2$ on $(0,1)$, which follows by differentiation from $\log y\leq y-1$. Set $y=x^{\min(a,1/2)}$ to obtain
+$x^a(-\log x)/(1-x)\leq1/\min(1,2a)$. Averaging gives Eq.~\eqref{eq:clock}, and the triangle inequality gives Eq.~\eqref{eq:errors}.
+
+For $R=0.2\KW$ and $\Pon=100\,{\rm W}$ the simple rule with exact timing and readings has maximum error $0.0542812$ K. An uncertainty of $0.001\KW$ on $X$ alone adds $0.06976$ K. Switching to the tabulated timing reduces the guaranteed radius by only $7.9\times10^{-6}$ K. Unknown model discrepancy needs a separate allowance.
+
+\section{Does measurement error change the optimal time?}\label{sec:robust}
+Consider exact $R,T,\Pon$ and duty, with deterministic errors $|X'-X|\leq uR$ and $|Y'-Y|\leq vR$. Every combination in this box is allowed. The observed moments $n',m'$ therefore differ from $n,m$ by at most $u,v$, respectively. Put
+\begin{equation}
+ \mathcal R_d(q;u,v)=\inf_f\ \sup_{\mu,\ |n'-\E_\mu x^q|\leq u,\ |m'-\E_\mu x|\leq v}
+      |h_d(\mu)-f(m',n')| ,
+ \label{eq:robustrisk}
+\end{equation}
+using physical laws and arbitrary estimators as in Eq.~\eqref{eq:risk}. Bounded-error recovery is a natural formulation when accuracy limits are available without a noise distribution \cite{ettehad}. Here the measurement location itself is optimized.
+
+\begin{theorem}[Local stability]\label{th:stable}
+For every $0<d<1$ there is a $\delta_d>0$ such that for $0\leq u,v<\delta_d$ the unique minimizer of Eq.~\eqref{eq:robustrisk} is still $p_*$. Equation~\eqref{eq:optimal}, applied to the measured values, attains the exact worst-case radius
+\begin{equation}
+ \mathcal R_d(p_*;u,v)=E_*+c_*u+(d-1+c_*)v .
+ \label{eq:local}
+\end{equation}
+The tolerances may be unequal, including zero in either coordinate.
+\end{theorem}
+
+The distinction between a local theorem and a numerical guarantee is important here. The proof gives an open condition for Eq.~\eqref{eq:local}. Separately, we certify an upper bound on the loss from using a short decimal rule across an explicit rectangle. Define $M=\inf_q\mathcal R_d(q;u,v)$ with $0<q<1$. For a printed row and the corresponding numbers $h$ and $\xi$ in Table~\ref{tab:noise},
+\begin{equation}
+       M\leq U+\beta u+\chi v\leq M+\xi\qquad(0\leq u,v\leq h).
+ \label{eq:excess}
+\end{equation}
+The middle expression bounds the actual worst-case error of the printed rule. For $d=1/2$ and $u=v=0.01$, even the best time and estimator have error at least $0.011665700392$ in the worst case. The printed rule guarantees at most $0.011665701342$. With $R=0.2\KW$ and $\Pon=100$ W this last number gives $0.23331402684$ K. The difference between bounds describes the resolution of the optimization, independently of instrument precision.
+
+\begin{table}[htbp]\centering\small
+\caption{Guaranteed excess in Eq.~\eqref{eq:excess}. The cap $h$ applies separately to each error in units of $R$. The 30 caps are sufficient choices from a finite grid. All rows are in \code{results/readout_guarantees.csv}.}
+\label{tab:noise}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$d$ & 0.01 & 0.05 & 0.10 & 0.20 & 0.25 & 0.50 & 0.75 & 0.90\\
+\midrule
+$h$ & 0.010 & 0.025 & 0.030 & 0.030 & 0.025 & 0.010 & 0.003 & 0.001\\
+$10^9\xi$ & 0.72 & 0.59 & 1.17 & 0.72 & 1.38 & 0.95 & 0.77 & 1.22\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proof by shifted moment pairs}
+Write $p=p_*$, $c=c_*$, $E=E_*$ and $b_0=d-1+c>0$. Keep the three interior contacts $\ell,t,r$ from Eq.~\eqref{eq:balance}. Consider two laws
+\[
+  \mu=(1-a)\delta_\ell+a\delta_r,\qquad
+  \nu=(1-b)\delta_e+b\delta_t,\qquad e\in\{0,1\}.
+\]
+At exponent $q>0$ their signed moment difference is
+\begin{equation}
+  F(q)=(1-a)\ell^q+a r^q-(1-b)e-bt^q .
+  \label{eq:profile}
+\end{equation}
+Extend this expression continuously to $q=0$. At $q=1$ it gives the difference of the terminal moments. The peak difference is
+\begin{equation}
+ h_d(\mu)-h_d(\nu)=2E+b_0F(1)-cF(p)
+ \label{eq:cost}
+\end{equation}
+by the contact values. We will form pairs for which the two observations can be made identical under the allowed errors, despite a large difference in peak.
+
+\begin{proof}[Proof of Theorem~\ref{th:stable}]
+The upper bound in Eq.~\eqref{eq:local} follows by the triangle inequality. To obtain the reverse bound, construct three pairs of laws. For each pair solve the two linear equations in $a,b$ specified in the table below.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Pair & $e$ & $F(p)$ & $F(1)$ & Required slope\\
+\midrule
+A & 0 & $-2u$ & $2v$ & $F_A'(p)<0$\\
+B & 1 & $-2u$ & $2v$ & $F_B'(p)>0$\\
+C & 0 & $-2(u+b_0v/c)$ & 0 & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three peak differences equal $2(E+cu+b_0v)$. At zero tolerances the equations describe the intersection of the two chords in the proof of Theorem~\ref{th:opt}. Strict concavity gives nonparallel chords and $0<a,b<1$. The weights depend affinely on $u,v$.
+
+To check the slopes, observe that
+\[
+ \frac{F'(q)}{t^q}=b(-\log t)
+ -(1-a)(-\log\ell)(\ell/t)^q-a(-\log r)(r/t)^q
+\]
+is strictly concave in $q$. A nonnegative derivative at two sites forces a positive derivative between them. For A, $F_A(q)/t^q$ is strictly convex. At zero tolerances it vanishes at $p,1$ and has negative derivative at $p$. For B, $F_B(0)=0$ and at zero tolerances also $F_B(p)=F_B(1)=0$. Rolle's theorem supplies zeros of the derivative on both sides of $p$, so $F_B'(p)>0$. Strict slope signs and interior weights therefore persist throughout some rectangle containing the origin in the nonnegative quadrant.
+
+For any such tolerances, consider a competitor $q$.
+\begin{itemize}
+\item If $0<q<p$, we have $F_A(q)>-2u$. Otherwise the mean value theorem would give nonnegative derivatives on both sides of $p$, contradicting $F_A'(p)<0$. Also $F_B(q)<0$. Otherwise there would be a nonnegative derivative before $q$ and a nonpositive one between $q$ and $p$, contradicting the sign property and $F_B'(p)>0$.
+\item If $p<q<1$, we have $F_B(q)>-2u$. Otherwise a nonpositive derivative between $p$ and $q$ and a nonnegative one after $q$ would contradict the same sign property. Also $F_C(q)<0$ by strict convexity of $F_C(q)/t^q$ and the two endpoint tests at $p,1$.
+\end{itemize}
+Thus one pair gives $F(q)\geq-2u$ and another gives $F(q)\leq2u$. A convex combination of their signed differences gives $|F(q)|\leq2u$. Use the same combination for both positive laws and for both negative laws. This preserves the peak difference and $|F(1)|\leq2v$. At $q=p$ use A directly. The midpoints of the two moment pairs can therefore be observed under either law. Both laws retain positive mass at interior sites, so Appendix~\ref{app:physical} gives physical approximations with exactly their respective $q$ and first moments. Every estimator incurs at least half the peak difference in the supremum.
+
+For $q\ne p$ the two one-sided inequalities used for mixing are strict. Increase $u$ in the construction by a sufficiently small positive amount while keeping the observational limits at their original values. The terminal differences are unchanged and the two strict comparisons at $q$ persist by continuity. The peak separation increases strictly since $c>0$. Hence every competitor has strictly larger risk.
+\end{proof}
+
+
+
+\subsection{An explicit finite check}
+Use the trial $p$ from the integer table, the certified lower coefficient at the pivot in Appendix~\ref{app:gaps}, and the lower radius $L$. These numbers obey $G(\ell),G(r)\geq2L$ and $G(t)\leq0$. Equation~\eqref{eq:cost} becomes a lower bound, with $E$ replaced by $L$. Keep pairs A and B and use $F_C(p)=-2(u+v)$, which can only increase the certified separation because $c\geq b_0$. The same proof gives $M\geq L+cu+b_0v$ when the three weight pairs and two slope tests hold. This argument requires no assumption that the printed time is exactly optimal.
+
+To check a full rectangle, let $D=(r-\ell)(t^p-e)-(r^p-\ell^p)(t-e)>0$. Positivity follows at zero shift since $(1-b)D$ equals $(r-\ell)$ times the height of the power curve above the $\ell,r$ chord at $t$. For $F(p)=-2u$, $F(1)=2v$, the numerators of $a,b$ with denominator $D$ are
+\begin{align*}
+ N_a&=(2v-\ell+e)(t^p-e)+(2u+\ell^p-e)(t-e),\\
+ N_b&=(2v-\ell+e)(r^p-\ell^p)+(2u+\ell^p-e)(r-\ell).
+\end{align*}
+Use $u+v,0$ for pair C. Signed interval arithmetic on the mesh $1/S$ of Appendix~\ref{app:gaps} verifies $0<N_a,N_b<D$ and the two signs of $DF'(p)$ using the stored logarithmic coordinates. Each product uses the four endpoint combinations and outward rounding. Finally, Lean checks $\beta-c\leq10^{-10}$, $\chi-b_0\leq10^{-10}$ and $U-L+2h\,10^{-10}\leq\xi$. The maximum $\xi$ over the 30 rows is $1.39\times10^{-9}$. These bounds concern error in the two readings. Period, power, duty or resistance uncertainty requires the separate allowance in Eq.~\eqref{eq:errors}.
+
+\section{When both readings can move}\label{sec:free}
+
+The terminal reading can be convenient when a step trace has already been recorded at $T$. A new experiment can instead select two times $uT,vT$ with $0<u<v<\infty$. Write $S(q)=Z(qT)/R$ and let $\widetilde S_q$ denote the measured value, with $|\widetilde S_q-S(q)|\leq\varepsilon$ at both times. The two errors may have either sign. Define
+\begin{equation}
+ \Phi_d(\varepsilon)=\inf_{0<u<v}\inf_f\sup_{\mu,\widetilde S_u,\widetilde S_v}
+       |h_d(\mu)-f(\widetilde S_u,\widetilde S_v)|.
+ \label{eq:phi}
+\end{equation}
+The supremum uses the same physical laws as Eq.~\eqref{eq:risk} and all admissible readings. The times are fixed before either measurement. Removing the terminal constraint changes the effect of small readout errors.
+
+\begin{theorem}[Two free times]\label{th:free}
+At half duty, the noiseless infimum $E_\circ=\Phi_{1/2}(0)$ and a limiting time fraction $p_\circ$ satisfy
+\begin{align*}
+ 0.00119152098011406319827492 &\leq E_\circ \leq 0.00119152098011406319827493,\\
+ 0.57060730709726513851019597 &\leq p_\circ \leq 0.57060730709726513851019598 .
+\end{align*}
+No pair of distinct positive finite times attains $E_\circ$. The infimum is unchanged if both fractions must lie in $(1/2,1)$. For every $0<d<1$ and $\varepsilon>0$ a pair of distinct finite times and an affine rule attain $\Phi_d(\varepsilon)$.
+
+At $d=1/2$, set $w=\varepsilon^{1/3}$. For $0<w\leq0.1$,
+\begin{equation}
+ E_\circ+\kappa w^2\ \leq\ \Phi_{1/2}(\varepsilon)\ \leq\
+ E_\circ+0.6w^2,\qquad \kappa=\frac{\exp(-84)}{4\times10^9}.
+ \label{eq:rate}
+\end{equation}
+As $\varepsilon\downarrow0$, every minimizing pair converges to $(p_\circ,p_\circ)$ and $v-u=\Theta(\varepsilon^{1/3})$.
+\end{theorem}
+
+The lower constant in Eq.~\eqref{eq:rate} serves to establish the exponent. It is too small for precision budgeting. The upper bound has a direct implementation. Put $z=-\log x=T/\tau$. The limiting response has the form
+\begin{equation}
+ L(z)=A-(B+Cz)\exp(-p_\circ z), \qquad
+ \E L=A-B+B S(p_\circ)-C\,\frac{\dd S}{\dd q}(p_\circ).
+ \label{eq:limit}
+\end{equation}
+Here $A\simeq1.0011894717$, $B\simeq0.4999979507$, $C\simeq0.1710637218$. For $0<w\leq0.1$ take $u=p_\circ-w/2$, $v=p_\circ+w/2$ and use
+\begin{equation}
+ \widehat h_w=A-B+\left(\frac B2+\frac Cw\right)\widetilde S_u
+                 -\left(\frac Cw-\frac B2\right)\widetilde S_v .
+ \label{eq:central}
+\end{equation}
+This replaces $S$ by a local average and its derivative by a central difference. The normalized error is at most $E_\circ+0.225w^2+2C\varepsilon/w$. Substituting $w=\varepsilon^{1/3}$ gives the upper estimate in Eq.~\eqref{eq:rate}. The step heating must continue past $T/2$ to acquire both readings. The target pulse train is a separate load.
+
+
+
+Balancing truncation error and noise in finite differences is classical \cite{shi}. The question here is whether any other choice of times or estimator can improve the order for periodic peak recovery. The matching lower bound uses all five contacts in Appendix~\ref{app:free}. For any pair with guaranteed error $\rho\leq0.0013$ we show
+\begin{equation}
+ \rho \ \geq\ E_\circ+\kappa(v-u)^2+\frac{0.01\varepsilon}{v-u}.
+ \label{eq:penalty}
+\end{equation}
+The first penalty measures the price of keeping two distinct times. The second follows from the minimum amplification needed to reproduce the thermal kernel. Appendix~\ref{app:free} proves Theorem~\ref{th:free}.
+
+For $\varepsilon=10^{-6}$ and $w=0.01$, Eq.~\eqref{eq:central} gives a bound below $0.00124824$ with the coefficient and time enclosures in \code{results/free_limit.csv}. The two reading coefficients have magnitudes above 16. A timing offset or a common calibration error requires its own analysis. The program \code{scripts/clock_rule.py} uses rational midpoints of the enclosures and adds the effect of replacing the exact constants. The approximate constants displayed in this section describe the design.
+
+\section{A clock with twenty ticks per period}\label{sec:clock}
+Suppose the instrument can trigger only at $iT/20$ for $1\leq i\leq20$. This includes the pulse end $T/2$ and the period $T$. Let $G(\varepsilon)$ be Eq.~\eqref{eq:phi} at half duty restricted to the 190 pairs $i<j$ of these times. We allow arbitrary estimators for each pair.
+
+\begin{theorem}[Optimal clock pairs]\label{th:clock}
+For $0\leq\varepsilon\leq0.01$ the minimizers are the four rows of Table~\ref{tab:clock}, in order of increasing error allowance. The three transitions occur at $\eta_1,\eta_2,\eta_3$ in the open intervals
+\begin{align*}
+ 0.000078627402631290 &<\eta_1<0.000078627402643151,\\
+ 0.000481736792144637 &<\eta_2<0.000481736792220010,\\
+ 0.009083930355004631 &<\eta_3<0.009083930355189563 .
+\end{align*}
+At a transition both adjacent pairs minimize the risk. Elsewhere the optimal pair is unique. If $D(\varepsilon)$ is the smallest of the four printed bounds $U+(\beta+\chi)\varepsilon$, then
+\begin{equation}
+ D(\varepsilon)-3\times10^{-14}\leq G(\varepsilon)\leq D(\varepsilon).
+ \label{eq:gridbound}
+\end{equation}
+\end{theorem}
+
+\begin{table}[!htbp]\centering\small
+\caption{Half-duty rules on the clock. Use $\widehat H=\alpha R+\beta X'-\chi Y'$ with step readings $X',Y'$ taken at the indicated ticks. Each row guarantees normalized error at most $U+(\beta+\chi)\varepsilon$. All digits are part of the rule.}
+\label{tab:clock}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+&$(i,j)$&$\alpha$&$\beta$&$\chi$&$U$\\
+\midrule
+I   &$(11,12)$&0.501300252271053&3.721260309381841&3.222066573829994&0.00130025227107\\
+II  &$(10,14)$&0.501698030039475&1.191223316729724&0.693081456145978&0.00169803003949\\
+III &$(9,17)$ &0.501915973739085&0.794211030137063&0.294045488104059&0.00208151577210\\
+IV  &$(8,20)$ &0.494971241136315&0.636934115760746&0.126876598033376&0.00502875886370\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The switch locations concern exact minimax risks. The four affine bounds certify an implementable rule even inside the small isolating intervals, where rounding can change which line is smallest. The proof in Appendix~\ref{app:clock} combines rational two-mode examples, uniform polynomial inequalities and concavity of the true risk curves. It does not require those curves to be affine.
+
+
+
+The error gain $\beta+\chi$ falls from about 6.94 to 0.764 as the chosen gap grows from one to twelve ticks. At $\varepsilon=0$ the clock guarantee is $0.00130025227107$, below half the best error with a fixed terminal reading. At $\varepsilon=0.01$ it is about $0.01266687$, above the fixed-end guarantee of $0.011665701342$. Neither design class contains the other. For a fixed clock row with additional offsets, Eq.~\eqref{eq:errors} applies by replacing $p,1$ by $i/20,j/20$ in the timing terms. The optimality statement in Theorem~\ref{th:clock} requires exact ticks and a common readout allowance.
+
+
+\appendix
+\section{Curvature and the sign restriction}\label{app:curv}
+Throughout the proofs $0<p,d<1$. On the open unit interval define
+\begin{align*}
+ A_d&=2d(2-d)(1-d),\\
+ N(x)&=2[x^{2-d}-1-(2-d)(x-1)]-(2-d)(1-d)(x-1)^2,\\
+ G(x)&=x[(1-x)N'(x)+3N(x)]+(d-p)(1-x)N(x).
+\end{align*}
+Direct differentiation gives
+\begin{align}
+ Q(x)&=x^{2-p}K_d''(x)=\frac{x^{d-p}N(x)}{(1-x)^3},
+ &
+ Q'(x)&=\frac{x^{d-p-1}G(x)}{(1-x)^4},\label{eq:q}\\
+ G^{(4)}(x)&=A_d x^{-d-2}
+ \big[(d+1)(2-p)(1-x)+(3d-1-4p)x\big].\nonumber
+\end{align}
+Here $N(1)=N'(1)=N''(1)=0$, and $N'''(x)=-A_dx^{-d-1}<0$. Consequently $N>0$. The first four endpoint values $G^{(j)}(1)$ vanish for $0\leq j\leq3$, and $G(0)=(d-p)d(1-d)$.
+
+The bracket in $G^{(4)}$ has slope $-(3-d)(1+p)<0$. Thus a nonpositive value of $G^{(4)}$ cannot precede a nonnegative one. If $g(1)=0$ and $g'$ has this property, $g$ cannot have a nonnegative value followed by a nonpositive one. Otherwise the mean value theorem on the interval between those sites and then up to 1 gives the prohibited pair for $g'$. The reversed statement follows by negation. Applying this observation four times shows that $G$ cannot take values $\leq0$ then $\geq0$ at distinct ordered interior sites. Continuity at zero permits the first site of this last argument to be 0.
+
+For $d\leq p$ this proves $G<0$ in the interior. For $3d\geq1+4p$ the bracket is positive there, hence $G>0$ by the four endpoint conditions. In all remaining cases $G(0)>0$ and the fourth derivative is negative just to the left of 1. The vanishing derivatives imply $G<0$ near 1, so there is exactly one interior zero with a positive-to-negative change of sign. In particular,
+\begin{equation}
+ \min\{Q(a),Q(c)\}<Q(b)\quad (0<a<b<c<1).
+ \label{eq:qmiddle}
+\end{equation}
+For $D(x)=K_d(x)-(A+Bx+Cx^p)$ we have $D''=x^{p-2}[Q-Cp(p-1)]$. A pattern of the form in Eq.~\eqref{eq:shape} gives derivative signs $-,+,-,+$ at ordered interior points, with zero permitted. A second use of the mean value theorem gives signs $+,-,+$ for $D''$, again allowing zero. Equation~\eqref{eq:qmiddle} precludes this.
+
+\section{Verifying numerical certificates}\label{app:gaps}
+\subsection{Continuous enclosure from finite tests}
+Take a residual $D(x)=K_d(x)-A-Bx-Cx^p$ with $B\geq0,C\leq0$ and a trial bound $U$. Use an increasing coordinate $z$ on $[0,1]$, such as $z=x$. Consider three narrow intervals $[l,r]$, $[s,t]$, $[u,v]$ with centres $a,b,c$, ordered as $0<l<a<r<s<b<t<u<c<v<1$. Require both outer centres to dominate their two neighbours and the middle centre, and the middle centre to be no higher than its two neighbours. Here comparisons refer to the residual. Check the band $[-U,U]$ at 0, 1 and throughout each interval. The latter check uses monotonicity. On $x\in[x_0,x_1]$ the residual is between
+\[
+ K_d(x_1)-A-Bx_1-Cx_0^p\quad\text{and}\quad K_d(x_0)-A-Bx_0-Cx_1^p .
+\]
+Any value outside the band in a remaining gap would give five sites violating Eq.~\eqref{eq:shape}. In order of the four gaps $(0,l),(r,s),(t,u),(v,1)$, the respective sites for a violation above $U$ or below $-U$ are
+\begin{align*}
+ \text{above}\quad &(z,l,a,b,c),\quad (a,r,z,b,c),\quad (a,b,z,u,c),\quad(a,b,c,v,z),\\
+ \text{below}\quad &(0,z,a,b,c),\quad (a,z,s,b,c),\quad (a,b,t,z,c),\quad(a,b,c,z,1).
+\end{align*}
+
+\subsection{All-duty table}
+We used $s=-d\log x$ and $k=p/d$ to solve for candidate parameters. In this coordinate the gap equals
+\[
+ c e^{-ks}+(1-d-c)e^{-s/d}
+ +\frac{e^{-s/d}-e^{-s}}{1-e^{-s/d}} .
+\]
+A scalar search for the ratio maximum and two searches for the gap maxima initialize 30 bisections on $k\in(2/3,1)$. A 100-digit solve then imposes equality of outer heights, zero gap at the pivot and three zero derivatives. This computation only proposes numbers.
+
+The Lean certificate for each row uses the common integer denominator $S=3\cdot10^{80}$ for model parameters, interval endpoints and sites in $-\log x$. For $0\leq y<N=2^{406}$,
+\[
+ (1-y/N)^N\leq\exp(-y)\leq(1+y/N)^{-N}.
+\]
+We round the two initial bases outward on the mesh $2^{-870}$ and perform 406 squarings, rounding outward after each. The lower rounding uses the floor and the upper rounding adds one bin after flooring. This encloses $x,x^d,x^p$ at the test sites. Positive denominators and all remaining comparisons are reduced to integer arithmetic. Three test boxes have relative radii approximately $10^{-28}$ in $-\log x$. Equation~\eqref{eq:test} is applied at the trial exponent and two flanking exponents. Rounded-down trial ratios are checked by requiring a nonpositive gap at the pivot. Their gap values at the outer sites are lower bounds for the tests. The file \code{results/lean_rows.csv} lists all input integers. The proof uses kernel reduction of the comparisons.
+
+For the displayed rules, the first fraction changes by at most $5\times10^{-13}$ and each coefficient by at most $5\times10^{-11}$. Both fractions exceed $0.0009$ and the early coefficient is at most one. Equation~\eqref{eq:clock} gives a normalized timing allowance of $3\times10^{-10}$ using $\exp(1)\geq2$. Each step is between 0 and $R$. We add $5\times10^{-10}$ in total to the verified upper radius and round up to nine decimal places. Lean checks every printed rule separately.
+
+\subsection{Independent rational half-duty certificate}
+For $p=3/7$, put $z=x^{1/14}$. The residual of Eq.~\eqref{eq:rule} is
+\[
+ D(z^{14})=\frac{1}{1+z^7}-A-Bz^{14}-Cz^6,\qquad
+ (A,B,C)=(1.002714058,0.197583837,-0.697587551).
+\]
+Use intervals of radius $10^{-10}$ about $0.6392203452$, $0.8422504278$ and $0.9598799343$. Direct rational comparisons verify the conditions of the preceding interval test at $U=0.002714060$. Some differences between centres and neighbouring values are below double-precision roundoff. The pointwise comparison extends to convergent sums of nonnegative modes by summation.
+
+For a lower certificate take $(A,B,C)=(1.0027151726,0.1975930378,-0.6975947905)$ and evaluate at
+\[
+ z=0.01,\quad 0.63922,\quad 0.84225,\quad 0.95988,\quad 0.9999999999 .
+\]
+With $E_-=0.002713419$, the residuals are at most $-E_-$ at odd sites and at least $E_-$ at even sites. The interpolation and intersecting-chord argument of Theorem~\ref{th:opt} applies without an endpoint limit since all five sites are interior. One of the two physical pairs has error at least $E_-$, proving Corollary~\ref{th:design}. The associated time constants can be far apart.
+
+\section{Sharpness for finite positive time constants}\label{app:physical}
+Let a compact law have moments $(m,n)$ satisfying Eq.~\eqref{eq:m}. Move each site to $(1-s)x+sm$, with $0<s<1$. This preserves the mean and moves all sites into the interior. Its fractional moment $n_s$ is at least $n$ by concavity. A second, fixed physical law of mean $m$ and fractional moment $n_0<n$ is obtained by slightly shrinking the endpoint mixture of mean $m$, whose original fractional moment is $m<n$. Mix this second law into the first with weight $(n_s-n)/(n_s-n_0)$. The result has both moments exactly right. This correcting weight tends to zero as $s\downarrow0$. Every continuous kernel average tends to its original value, proving sharpness as an infimum and a supremum. Conversely a compact feasible law exists by the law on $\{0,(m/n)^{1/(1-p)}\}$ with mean $m$. The construction proves physical feasibility. Each interior site gives $\tau=-T/\log(x)$.
+
+\section{Free sampling times and the small-noise rate}\label{app:free}
+\subsection{An affine rule suffices, and positive noise gives a minimum}
+
+Fix $0<u<v<\infty$. A guarantee $\rho$ for some estimator in Eq.~\eqref{eq:phi} is equivalent to the existence of $a,b,c\in\R$ such that
+\begin{equation}
+ \left\|K_d(x)-a-bx^u-cx^v\right\|_{\infty,[0,1]}
+       +\varepsilon(|b|+|c|)\leq\rho .
+ \label{eq:affine}
+\end{equation}
+Sufficiency follows by averaging and applying the coefficients to the measured moments $1-\widetilde S_u,1-\widetilde S_v$. For necessity, form the set of differences $(X,Y,Z)$ between two experiments, taking the two measured moments and the true peak in that order. The set is symmetric and convex by exchange and mixing of finite laws. The available offsets in each of the first two coordinates fill $[-2\varepsilon,2\varepsilon]$ independently. At $X=Y=0$ the estimates coincide, so $Z\leq2\rho$.
+
+On the slice $X=0$ choose $c$ with $Z\leq2\rho+cY$. Indeed, every ratio $(Z-2\rho)/Y$ for $Y>0$ is at most every such ratio for $Y<0$, by mixing to $Y=0$. Symmetry supplies both signs unless $Y$ vanishes on the slice, in which case take $c=0$. Repeat with $Z-cY$ and $X$ on the full set to obtain $Z\leq2\rho+bX+cY$. Choose the offsets to minimize the right hand side. Taking two single-mode laws shows that the range of $K_d-bx^u-cx^v$ has width at most $2[\rho-\varepsilon(|b|+|c|)]$. Its midrange gives $a$. Continuity extends the bound to both endpoints. This argument uses neither regularity of the estimator nor a compactness assumption on the physical laws.
+
+For $\varepsilon>0$ we can impose $\rho\leq1$ by comparison with the zero rule. Equation~\eqref{eq:affine} then gives $|b|,|c|\leq1/\varepsilon$ and $0\leq a\leq2$ by setting $x=0$. Write $U=\exp(-u)$ and $V=\exp(-v)$. On $0<x<1$ replace $x^u$ by $U^{-\log x}$ and similarly for $v$. Relax $U,V$ to the entire closed unit square. At each interior $x$ the constraint in Eq.~\eqref{eq:affine} is closed in all six parameters, including $\rho\in[0,1]$. The intersection in the compact box has a point of minimum $\rho$. A base of zero contributes nothing, a base of one contributes a constant, and equal bases can be merged. None of these operations increases the penalty. Include arbitrary unused positive finite times with zero weights if necessary, order the times and extend by continuity. This proves attainment for every duty.
+
+\subsection{A limiting exponential polynomial at half duty}
+
+For the rest of this appendix write $K(z)=1/(1+\exp(-z/2))$ for $K_{1/2}(e^{-z})$ and abbreviate $p=p_\circ$, $E=E_\circ$. We first construct $p,E$ without assuming optimality. Let $D=K-L$ with $L$ from Eq.~\eqref{eq:limit}. We require $D(0)=-E$ and four increasing positive sites $z_i$ with $D(z_i)=\sigma_i E$ and $D'(z_i)=0$, where $\sigma_i=(-1)^{i+1}$. Put $y_i=e^{-z_i/2}$, $H_i=e^{-p z_i}$, $M_i=B+Cz_i$. The equations $F(\theta)=0$ for $\theta=(A,B,C,p,E,z_1,\ldots,z_4)$ are
+\begin{align*}
+ F_0&=1/2-A+B+E,\\
+ F_i&=1+(M_iH_i-A-\sigma_i E)(1+y_i),\\
+ F_{i+4}&=y_i/2+(C-pM_i)H_i(1+y_i)^2,\qquad 1\leq i\leq4 .
+\end{align*}
+The following are lower endpoints of intervals of width $10^{-15}$ for one solution. The full enclosures in \code{results/free_limit.csv} have width $10^{-26}$.
+\begin{center}\small
+\begin{tabular}{@{}lr@{\hspace{2.8em}}lr@{\hspace{2.8em}}lr@{}}
+\toprule
+$A$ & 1.001189471686892 & $p$ & 0.570607307097265 & $z_2$ & 2.230875803915656\\
+$B$ & 0.499997950706778 & $E$ & 0.001191520980114 & $z_3$ & 5.518555442940311\\
+$C$ & 0.171063721780844 & $z_1$ & 0.547313678895184 & $z_4$ & 20.291564869040350\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For reproducibility, \code{scripts/free_root.py} proposes a centre $\theta_0$ rounded to 60 decimal places and an approximate inverse Jacobian $P$ rounded to 20. The checked map is $J(t)=t-F(\theta_0+Pt)$ on $\|t\|_\infty\leq10^{-40}$. Interval operations on the grid with denominator $3\times10^{80}$ bound $|J_i(0)|$ by $5\times10^{-41}$, and each coefficient $d_{ij}$ in
+\[
+ J_i(t)-J_i(s)=\sum_{j=1}^9 d_{ij}(t,s)(t_j-s_j)
+\]
+by $1/20$ in magnitude (indices relabelled from 1). The coefficients follow by expanding product differences one factor at a time and applying the mean value theorem to exponentials. All exponential enclosures use the verified arithmetic of Appendix~\ref{app:gaps}. Thus $J$ maps the cube into itself with Lipschitz constant at most $9/20$. A minimizer of $\|J(t)-t\|_\infty$ on the cube must be fixed, since otherwise its image has smaller displacement. This certifies a root without assuming that $P$ is invertible or relying on the stopping criterion of the numerical solver.
+
+To control the whole half-line, $K'=K(1-K)/2$ and, with $W=e^{pz}K'$,
+\[
+ g=e^{pz}D'=W+C-p(B+Cz),\qquad
+ g''=W\big[(p+1/2-K)^2-K(1-K)/2\big].
+\]
+Since $W>0$ and $K$ is strictly increasing, the quadratic gives at most two zeros of $g''$. Rolle's theorem permits at most four distinct zeros of $g$. The four certified sites exhaust them. Between successive sites $D$ is monotone and $|1-A|<E$ at infinity. Consequently $|D|\leq E$ everywhere.
+
+\subsection{Restrictions on every accurate two-time rule}
+
+Set $F_{uv}(z)=a+b e^{-uz}+c e^{-vz}$ and let $r$ be its uniform error for $K$. Suppose $r\leq0.0013$. We show
+\begin{equation}
+ 1/4\leq u<v\leq4,\qquad -b(v-u)\geq0.005,\qquad c(v-u)\geq0.005 .
+ \label{eq:screen}
+\end{equation}
+Here use $U=9^{-u}$, $V=9^{-v}$ and $Y_i=a-F_{uv}(i\log9)=-bU^i-cV^i$. The four kernel values for $0\leq i\leq3$ are $k_i=1/2,3/4,9/10,27/28$, respectively. Thus $Y_i=a-k_i+e_i$ with $|e_i|\leq r$, $|1-a|\leq r$. For $s=0.45$ let $\Delta Y_i=Y_{i+1}-sY_i$. Direct substitution, retaining the shared $a$, gives
+\[
+ Y_0>0,\qquad \Delta Y_0>0,\qquad \Delta^2Y_0<0,\qquad \Delta^3Y_0>0.
+\]
+For example, the uncertainty in $\Delta^jY_0$ about its value at $a=1$, $e_i=0$ is bounded by $r[(1-s)^j+(1+s)^j]$. If $b\geq0$, the identity $\Delta Y_0=(V-s)Y_0-b(U-V)$ gives $V>s$. But then
+$\Delta^3Y_0-(V-s)\Delta^2Y_0=-b(U-V)(U-s)^2\leq0$, a contradiction.
+
+The bounds $Y_0\leq0.503$, $0.247\leq Y_1\leq0.253$ and $0<Y_2\leq0.11$ give $bc(U-V)^2=Y_0Y_2-Y_1^2<0$, so $c>0$. Substitution also gives $Y_2-0.388Y_1\geq0.0004$ and $Y_3-0.388Y_2<0$. Since $Y_3-UY_2=cV^2(U-V)>0$, we have $U\leq0.388$. Therefore
+\[
+ 0.05\leq Y_1-UY_0=c(U-V)\leq0.253,\qquad
+ 0.05\leq Y_1-VY_0=-b(U-V).
+\]
+Also $Vc(U-V)=Y_2-UY_1\geq0.0004$, hence $V\geq0.001$. The power bounds imply $1/4\leq u<v\leq4$. Using $U-V\leq(\log9)(v-u)\leq8(v-u)$ yields Eq.~\eqref{eq:screen}.
+
+\subsection{A quadratic cost of separating the times}
+
+Let $\delta\geq0$ with $r\leq E+\delta$. Use the quartic
+\[
+ P_4(z)=(z-1/4)(z-1)(z-4)(z-10).
+\]
+On $0,[0.5,0.6],[2,3],[5,6],[20,21]$ its signs are $+,-,+,-,+$ with absolute value at least one. These sets contain the five alternating sites. It follows that $Q=F_{uv}-L-\delta P_4$ has successive weak signs $-,+,-,+,-$ at the sites. Put $\mathcal D_j f=f'+jf$. Between opposite weak signs the mean value theorem applied to $e^{jz}f(z)$ gives a point where $\mathcal D_j f$ has the weak sign of the right value. Four applications give, for each $0\leq q\leq4$, a point in $(0,21)$ where $\mathcal D_q\mathcal D_p^2\mathcal D_0 Q\leq0$. The point may depend on $q$.
+
+The operator annihilates $L$ and the constant term. At the resulting point,
+\begin{align*}
+ &-bu(p-u)^2(q-u)e^{-uz}-cv(p-v)^2(q-v)e^{-vz}\\
+ &\quad\leq \delta\big[P_4''''+(2p+q)P_4'''+(p^2+2pq)P_4''+p^2qP_4'\big]\leq10^6\delta .
+\end{align*}
+For the last inequality use $P_4'\leq42000$, $P_4''\leq5500$, $P_4'''\leq504$ and $0<p<1$. Set $q=v$ and $q=u$ in turn. By Eq.~\eqref{eq:screen} the surviving prefactor is at least $0.005/4$ before the squared factor and exponential. The exponential is at least $e^{-84}$. Thus with $m_0=e^{-84}/10^9$,
+\begin{equation}
+ \delta\geq m_0\max\{(p-u)^2,(p-v)^2\}\geq (m_0/4)(v-u)^2 .
+ \label{eq:grow}
+\end{equation}
+In particular $r\leq E$ is impossible by taking $\delta=0$. Taking $\delta=r-E$ and using Eq.~\eqref{eq:affine} with Eq.~\eqref{eq:screen} proves Eq.~\eqref{eq:penalty} for all estimators with $\rho\leq0.0013$.
+
+\subsection{A matching construction in order}
+
+Take $h=w/2$ and $t=hz$ in Eq.~\eqref{eq:central}. With exact readings its single-mode prediction $F_w$ satisfies
+\[
+ L-F_w=e^{-pz}\left[\frac B2(e^t+e^{-t}-2)+
+           \frac{C}{2h}(e^t-e^{-t}-2t)\right].
+\]
+The first parenthesis is $e^t(1-e^{-t})^2\in[0,t^2e^t]$. The second is its integral from 0 to $t$ and is at most $t^3e^t/3$. Since $p-h\geq0.52$, maximizing $z^j e^{-(p-h)z}$ for $j=2,3$ gives upper bounds $2.2,11$, respectively. Together with $B\leq0.5$, $C\leq0.18$, this yields $|L-F_w|\leq0.9h^2=0.225w^2$. The readout penalty is $2C\varepsilon/w$. For exact data let $w\downarrow0$ to prove that $E$ is the infimum even with both times in $(1/2,1)$. Equation~\eqref{eq:grow} excludes its attainment.
+
+For $\varepsilon=w^3$ the construction proves the upper bound in Eq.~\eqref{eq:rate}. In Eq.~\eqref{eq:penalty} use the quadratic term when $v-u\geq w$ and the readout term otherwise. A radius above $0.0013$ already exceeds $E+\kappa w^2$ on the stated range. For $w\leq0.01$ every optimum is below $0.0013$, so Eqs.~\eqref{eq:penalty} and \eqref{eq:grow} imply
+\[
+ \frac{w}{60}\leq v-u\leq\sqrt{0.6/\kappa}\,w,\qquad
+ \max\{|p-u|,|p-v|\}\leq\sqrt{0.6/m_0}\,w .
+\]
+This completes the proof of Theorem~\ref{th:free}.
+
+\section{Exact comparison of the 190 clock pairs}\label{app:clock}
+
+\subsection{Concavity and lower bounds}
+For fixed ticks $i<j$, set $y=x^{1/20}$, $k(y)=1/(1+y^{10})$, and let $g_{ij}$ denote the minimax risk. Its value is
+\begin{equation}
+ g_{ij}(\varepsilon)=\frac12\sup_{\mu,\nu}
+ \left\{\E_\mu k-\E_\nu k\ \bigg|\ 
+  |\E_\mu y^n-\E_\nu y^n|\leq2\varepsilon\ \ (n=i,j)\right\}.
+ \label{eq:diameter}
+\end{equation}
+The laws are physical. Each pair in Eq.~\eqref{eq:diameter} can produce the same observations by taking the midpoint of the two moment vectors. Conversely, at every feasible observation, the range of compatible peaks has diameter at most twice the right hand side. Its midrange gives an estimator. The supremum makes $g_{ij}$ nondecreasing in the allowance. Mixing two pairs of laws in the same proportions at two allowances gives an admissible pair at the interpolated allowance, with the same interpolation of peak differences. Taking suprema proves concavity, hence continuity on the positive half-line.
+
+For a lower certificate use two laws supported on $(y_1,y_2)$ and $(y_3,y_4)$ with weights $(1-P/D,P/D)$ and $(1-Q/D,Q/D)$. All four sites lie strictly inside $(0,1)$ on the mesh $10^{-18}$. The script \code{scripts/clock_data.py} proposes weights by solving the two linear equations for signed moment differences of magnitude $2\varepsilon'$ with $\varepsilon'\leq\varepsilon$. The proof checks the sites, nonnegative masses, moment inequalities and half peak difference by clearing positive denominators. The 261 comparisons in \code{ClockScreen.lean} give the following exclusions.
+\begin{itemize}
+ \item For 119 pairs the lower bound at zero is $0.012946$, above $D(0.01)$ in Theorem~\ref{th:clock}.
+ \item For 31 pairs the chord between certified values at $0$ and $0.01$ gives $0.0018+1.77\varepsilon$. This exceeds the row II bound up to $0.0005$ and the row III bound thereafter.
+ \item For 36 pairs the analogous chord gives $0.00245+1.0496\varepsilon$. Compare with row III up to $0.0091$ and row IV thereafter.
+\end{itemize}
+For the four remaining pairs let $\ell$ denote the corresponding printed line in Table~\ref{tab:clock}. The last eight comparisons, at $0$ and $q$, give $g_{ij}\geq\ell-3\times10^{-14}$ on $[0,q]$ by concavity. Take $q=0.004$ for I and $0.01$ otherwise. Above $0.004$ the lower bound for I at $0.004$ already exceeds the row II upper bound at $0.01$.
+
+\subsection{Upper bounds and uniqueness of the switches}
+For each row let $F(y)=\alpha+\beta(1-y^i)-\chi(1-y^j)$. Both sides of $|k-F|\leq U$ become polynomial inequalities of degree at most 30 after multiplication by $1+y^{10}$. Collect the positive terms on each side to write $P(y)\leq Q(y)$ with nonnegative coefficients. On $[a,b]\subset(0,1]$ let $L_n$ be the chord for $y^n$. For $n$ a nonnegative integer,
+\[
+ 0\leq L_n(y)-y^n\leq (b-a)n(b^n-a^n)/(4a).
+\]
+Indeed, at $y=(1-t)a+tb$ let $e_n=L_n(y)-y^n$. Starting at $e_0=0$, use $e_{n+1}=y e_n+t(1-t)(b-a)(b^n-a^n)$, $4t(1-t)\leq1$ and $b(b^n-a^n)\leq b^{n+1}-a^{n+1}$ for the induction step. Replace $P$ by the sum of its chords and $Q$ by the sum of its chords minus the corresponding bounds. It suffices to check the resulting linear inequality at both ends. On the first panel check $P(b)\leq Q(0)$ directly. All 2,772 panels for the eight inequalities are verified by integer comparisons. Adding the readout penalty gives $g_{ij}\leq\ell$ and completes Eq.~\eqref{eq:gridbound}.
+
+Write $f,g$ for two adjacent exact risk curves in the order of Table~\ref{tab:clock}. The two line enclosures give strict ordering on either side of each proposed switch interval, including the endpoints. For $x<y$ within the interval, concavity gives
+\[
+ \frac{g(y)-g(x)}{y-x}\leq\frac{g(x)-g(0)}{x}
+ < M < \frac{f(q)-f(y)}{q-y}\leq\frac{f(y)-f(x)}{y-x}.
+\]
+For the strict inequalities substitute the upper lines at $x,y$ and the lower lines at $0,q$, with $q$ for $f$. The choices $M=4,1.5,0.9$ work in the three intervals, respectively. Thus $f-g$ is strictly increasing there. Continuity gives one crossing in each interval. The ordered disjoint intervals and the exclusions above prove Theorem~\ref{th:clock}.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt plus 0.3pt}
+\setlength{\parskip}{0pt}
+\setlength{\baselineskip}{11.3pt}
+\bibitem{manual}
+A.~Wintrich, U.~Nicolai, A.~Gie{\ss}mann and S.~Berberich.
+\href{https://assets.danfoss.com/documents/latest/530447/AB509142199100en-000205.pdf}{\emph{Application Manual Power Semiconductors}}.
+Semikron Danfoss International, 3rd revised ed., 2025, pp.~198--199.
+
+\bibitem{dynex}
+Dynex Semiconductor.
+\href{https://www.dynexsemi.com/Portals/0/assets/downloads/dnx_an4506.pdf}{Calculation of Junction Temperature}.
+Application note AN4506-3.0, January 2000, p.~2, Eqs.~1--4.
+
+\bibitem{onsemi}
+ON Semiconductor.
+\href{https://www.newark.com/pdfs/techarticles/onSemi/CASERM-D.pdf}{\emph{Semiconductor Packages and Case Outlines Reference Manual}}.
+CASERM/D, Rev.~3, April 2008, Appendix A, pp.~294--295.
+
+\bibitem{bencic}
+Z.~Ben\v{c}i\'{c} and D.~Ili\'{c}.
+Calculation method for estimating thermal impedance for pulse current of power semiconductor devices.
+\emph{Archiv f\"ur Elektrotechnik} 73 (1990) 173--180. \DOI{10.1007/BF01574024}.
+
+\bibitem{szalai}
+A.~Szalai and V.~Sz\'ekely.
+Distributed RC one-ports: Characteristic functions and their relations.
+\emph{Periodica Polytechnica Electrical Engineering and Computer Science} 60 (2016) 178--186. \DOI{10.3311/PPEe.7160}.
+
+\bibitem{codecasa}
+L.~Codecasa, D.~D'Amore and P.~Maffezzoni.
+Multipoint moment matching reduction from port responses of dynamic thermal networks.
+\emph{IEEE Transactions on Components and Packaging Technologies} 28 (2005) 605--614. \DOI{10.1109/TCAPT.2005.859741}.
+
+\bibitem{ziegeler}
+N.~J.~Ziegeler, P.~W.~Nolte and S.~Schweizer.
+Optimization-based network identification for thermal transient measurements.
+\emph{Energies} 14 (2021) 7648. \DOI{10.3390/en14227648}.
+
+\bibitem{zhang19}
+Y.~Zhang, H.~Wang, Z.~Wang and F.~Blaabjerg.
+Computational-efficient thermal estimation for IGBT modules under periodic power loss profiles in modular multilevel converters.
+\emph{IEEE Transactions on Industry Applications} 55 (2019) 4984--4992.
+\DOI{10.1109/TIA.2019.2925590}.
+
+\bibitem{zhang21}
+Y.~Zhang, X.~Ge, Y.~Zhang, D.~Xie, B.~Yao and H.~Wang.
+A novel three-pulse equivalent power loss profile for simplified thermal estimation.
+\emph{IEEE Journal of Emerging and Selected Topics in Power Electronics} 9 (2021) 6875--6885.
+\DOI{10.1109/JESTPE.2021.3070994}.
+
+\bibitem{zhangerror}
+Y.~Zhang, H.~Wang, Z.~Wang, Y.~Yang and F.~Blaabjerg.
+A simplification method for power device thermal modeling with quantitative error analysis.
+\emph{IEEE Journal of Emerging and Selected Topics in Power Electronics} 7 (2019) 1649--1658.
+\DOI{10.1109/JESTPE.2019.2916575}.
+
+\bibitem{evdokimov}
+S.~E.~Evdokimov, T.~Y.~Zhoraev and N.~N.~Novikov.
+Approximation of dynamic thermal resistance of power devices.
+In \emph{IEEE EDM}, 2023, pp.~1030--1033. \DOI{10.1109/EDM58354.2023.10225112}.
+
+\bibitem{sukharev}
+A.~G.~Sukharev.
+On the existence of optimal affine methods for approximating linear functionals.
+\emph{Journal of Complexity} 2 (1986) 317--322. \DOI{10.1016/0885-064X(86)90009-9}.
+
+\bibitem{ettehad}
+M.~Ettehad and S.~Foucart.
+Instances of computational optimal recovery: Dealing with observation errors.
+\emph{SIAM/ASA Journal on Uncertainty Quantification} 9 (2021) 1438--1456.
+\DOI{10.1137/20M1328476}.
+
+\bibitem{bertsimas}
+D.~Bertsimas and I.~Popescu.
+Optimal inequalities in probability theory: A convex optimization approach.
+\emph{SIAM Journal on Optimization} 15 (2005) 780--804. \DOI{10.1137/S1052623401399903}.
+
+\bibitem{pinelis}
+I.~Pinelis.
+Tchebycheff systems and extremal problems for generalized moments: A brief survey.
+\href{https://arxiv.org/abs/1107.3493}{arXiv:1107.3493}, 2011.
+
+\bibitem{dette}
+H.~Dette and K.~Schorning.
+Complete classes of designs for nonlinear regression models and principal representations of moment spaces.
+\emph{Annals of Statistics} 41 (2013) 1260--1267. \DOI{10.1214/13-AOS1108}.
+
+\bibitem{rice60}
+J.~R.~Rice.
+Criteria for the existence and equioscillation of best Tchebycheff approximations.
+\emph{Journal of Research of the National Bureau of Standards B} 64B (1960) 91--93.
+\DOI{10.6028/jres.064B.011}.
+
+\bibitem{rice62}
+J.~R.~Rice.
+Chebyshev approximation by exponentials.
+\emph{Journal of the Society for Industrial and Applied Mathematics} 10 (1962) 149--161.
+\DOI{10.1137/0110013}.
+
+\bibitem{kammler}
+D.~W.~Kammler.
+Existence of best approximations by sums of exponentials.
+\emph{Journal of Approximation Theory} 9 (1973) 78--90. \DOI{10.1016/0021-9045(73)90113-5}.
+
+\bibitem{dunham}
+C.~B.~Dunham.
+Chebyshev approximation by exponential-polynomial sums.
+\emph{Journal of Computational and Applied Mathematics} 5 (1979) 53--57. \DOI{10.1016/0771-050X(79)90027-5}.
+
+\bibitem{clemente}
+S.~Clemente.
+Transient thermal response of power semiconductors to short power pulses.
+\emph{IEEE Transactions on Power Electronics} 8 (1993) 337--341. \DOI{10.1109/63.261001}.
+
+\bibitem{kraus}
+J.~K.~Kraus, P.~S.~Vassilevski and L.~T.~Zikatanov.
+Polynomial of best uniform approximation to $1/x$ and smoothing in two-level methods.
+\emph{Computational Methods in Applied Mathematics} 12 (2012) 448--468. \DOI{10.2478/cmam-2012-0026}.
+
+\bibitem{shi}
+H.-J.~M.~Shi, Y.~Xie, M.~Q.~Xuan and J.~Nocedal.
+Adaptive finite-difference interval estimation for noisy derivative-free optimization.
+\emph{SIAM Journal on Scientific Computing} 44 (2022) A2302--A2321. \DOI{10.1137/21M1452470}.
+
+\bibitem{lean}
+L.~de Moura and S.~Ullrich.
+The Lean 4 theorem prover and programming language.
+In \emph{Automated Deduction -- CADE 28}, Springer, 2021, pp.~625--635.
+\DOI{10.1007/978-3-030-79876-5_37}.
+
+\bibitem{dlmf}
+F.~W.~J.~Olver et al., eds.
+\emph{NIST Digital Library of Mathematical Functions}, Eq.~4.36.2.
+\href{https://dlmf.nist.gov/4.36.E2}{Infinite product for the hyperbolic cosine}.
+
+\bibitem{st}
+STMicroelectronics.
+\href{https://www.st.com/resource/en/application_note/an5244-sllimmnano-mosfet-small-lowloss-intelligent-molded-modules-stmicroelectronics.pdf}{SLLIMM-nano MOSFET small low-loss intelligent molded modules}.
+AN5244, Rev.~1, 2018, Table~11.
+
+\bibitem{if1}
+Infineon Technologies.
+\href{https://www.infineon.com/assets/row/public/documents/non-assigned/49/infineon-ff450r12me4-b11-datasheet-en.pdf}{FF450R12ME4\_B11 data sheet}.
+Rev.~1.10, 2025, p.~8.
+
+\bibitem{if2}
+Infineon Technologies.
+\href{https://www.infineon.com/assets/row/public/documents/non-assigned/49/infineon-ff1200r12ke3-ds-en-jp.pdf}{FF1200R12KE3 preliminary data sheet}.
+Rev.~2.1, 2013, p.~6.
+
+\bibitem{shen}
+J.~Shen, L.~Zhang, C.~Wang, S.~Sun and D.~Zhao.
+Dynamic thermal network parameter updating strategy for IGBT full-bridge modules in digital twin applications.
+\emph{Energies} 19 (2026) 2999. Tables~1--2. \DOI{10.3390/en19132999}.
+
+\bibitem{si7872}
+Vishay Siliconix. \href{https://www.vishay.com/docs/72035/si7872dp.pdf}{Si7872DP}.
+Document 72035, Rev.~C, 2008, pp.~5 and 8.
+
+\bibitem{si5913}
+Vishay Siliconix. \href{https://www.vishay.com/docs/68920/si5913dc.pdf}{Si5913DC}.
+Document 68920, Rev.~B, 2010, pp.~7 and 9.
+
+\bibitem{si1563}
+Vishay Siliconix. \href{https://www.vishay.com/docs/71963/si1563dh.pdf}{Si1563DH}.
+Document 71963, Rev.~B, 2010, pp.~5 and 8.
+
+\bibitem{lago26}
+J.~C.~Lago, V.~Gonzalez Fernandez, A.~Hoe, M.~Barako and P.~J.~Shamberger.
+Thermal impedance in pulsed energy storage systems with phase change materials.
+\emph{Journal of Applied Physics} 139 (2026) 015106. \DOI{10.1063/5.0304273}.
+
+\bibitem{si26}
+J.~Lago, V.~Gonzalez Fernandez, A.~Hoe, M.~Barako and P.~Shamberger.
+Supplement Number 1 to Ref.~\cite{lago26}.
+AIP Publishing, Figshare, version 1 (2026). Figs.~SI-4, SI-5 and SI-6a.
+\DOI{10.60893/figshare.jap.30875030.v1}. CC BY 4.0.
+\end{thebibliography}
+\endgroup
+\end{document}

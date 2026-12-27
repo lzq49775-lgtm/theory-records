@@ -1,0 +1,42 @@
+support 2 15 0 cycle 0 path 18 P 28053/5000
+certified n, radial tolerance, exterior norm: 2 2/25 2/25 boxes 1 0 0 0
+support 3 15 0 cycle 4 path 18 P 30693/5000
+certified n, radial tolerance, exterior norm: 3 2/25 2/25 boxes 1 0 0 0
+support 4 15 0 cycle 14 path 16 P 14097/2500
+certified n, radial tolerance, exterior norm: 4 2/25 2/25 boxes 1 0 0 0
+support 5 17 0 cycle 73 path 13 P 322623/100000
+support 5 27 0 cycle 68 path 13 P 636141/125000
+support 5 10 1 cycle 98 path 13 P 2468783/1000000
+certified n, radial tolerance, exterior norm: 5 1/25 1/25 boxes 8 0 3 2
+support 6 16 0 cycle 113 path 25 P 1212359/1000000
+support 6 25 0 cycle 101 path 26 P 92071/50000
+support 6 35 0 cycle 98 path 27 P 647401/250000
+support 6 7 1 cycle 153 path 22 P 917777/1000000
+support 6 13 1 cycle 165 path 24 P 384937/250000
+certified n, radial tolerance, exterior norm: 6 2/125 2/125 boxes 57 0 15 30
+support 7 15 0 cycle 200 path 46 P 65143/100000
+support 7 20 0 cycle 178 path 28 P 212737/250000
+support 7 26 0 cycle 163 path 27 P 68923/62500
+support 7 32 0 cycle 152 path 28 P 1367049/1000000
+support 7 4 1 cycle 246 path 20 P 109461/250000
+support 7 7 1 cycle 259 path 23 P 685547/1000000
+support 7 12 1 cycle 260 path 23 P 533961/500000
+certified n, radial tolerance, exterior norm: 7 1/100 1/100 boxes 1241 0 15 1136
+support 8 14 0 cycle 527 path 26 P 95707/200000
+support 8 18 0 cycle 390 path 26 P 290509/500000
+support 8 24 0 cycle 297 path 28 P 92423/125000
+support 8 3 1 cycle 442 path 20 P 37677/125000
+support 8 5 1 cycle 487 path 20 P 56203/125000
+support 8 8 1 cycle 506 path 21 P 653443/1000000
+certified n, radial tolerance, exterior norm: 8 1/100 1/100 boxes 292 0 3 241
+support 9 12 0 cycle mass path 29 P 102111/200000
+support 9 17 0 cycle mass path 30 P 320429/500000
+support 9 24 0 cycle mass path 30 P 812851/1000000
+support 9 2 1 cycle 2102 path 13 P 34043/125000
+support 9 4 1 cycle 1930 path 12 P 484047/1000000
+certified n, radial tolerance, exterior norm: 9 1/40 1/40 boxes 33 0 5 10
+support 10 15 0 cycle mass path 23 P 4671/5000
+certified n, radial tolerance, exterior norm: 10 3/50 2/25 boxes 1 0 0 0
+support 11 15 0 cycle mass path 20 P 189/200
+certified n, radial tolerance, exterior norm: 11 1/10 0 boxes 1 0 0 0
+PASS unequal amplitudes

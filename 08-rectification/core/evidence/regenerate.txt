@@ -1,0 +1,12 @@
+$ python -S -B tools/regenerate.py
+Critical 97 82
+CriticalCubic.lean 5641335 67 blocks 1955 named arcs
+CriticalTable.lean 51f4d0194619bd93094b17ac6201b927760075b5fa4d51696a5ca79036a282bd identical
+CriticalLadder.lean 9a5ba2b679f8560285cc3f02b1c297dff2bb20f0692cf4e1cca1afe2b9826282 identical
+CriticalCubic.lean a5d33c5f5b8567eb9ec30c6dba925843f8477d06d97d837156bf03d6cbc0bffd identical
+Equal 88 82
+EqualCubic.lean 4738170 58 blocks 1864 named arcs
+EqualTable.lean 39c2fad30a7d490674689e2c03b96c7665785e63f705018ae4b4999bd2496d41 identical
+EqualLadder.lean f5c158bae7895dfab4495571f70635b31dea69627a757c6edcdc0991d843b3cb identical
+EqualCubic.lean 6e00a137edb8d4db04efdb9d434378238afe6a2e8e7b2c108425f84507469d44 identical
+PASS regenerated all six files

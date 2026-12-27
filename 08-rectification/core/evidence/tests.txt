@@ -1,0 +1,50 @@
+$ python -S -B -m unittest -v test_certificates test_designs
+test_bad_degree (test_certificates.CertificateTests.test_bad_degree) ... ok
+test_boundary_damage (test_certificates.CertificateTests.test_boundary_damage) ... ok
+test_broken_forward_law (test_certificates.CertificateTests.test_broken_forward_law) ... ok
+test_broken_reverse_law (test_certificates.CertificateTests.test_broken_reverse_law) ... ok
+test_changed_library (test_certificates.CertificateTests.test_changed_library) ... ok
+test_disrupted_controls (test_certificates.CertificateTests.test_disrupted_controls) ... ok
+test_duplicate_control (test_certificates.CertificateTests.test_duplicate_control) ... ok
+test_extra_vertex (test_certificates.CertificateTests.test_extra_vertex) ... ok
+test_missing_face (test_certificates.CertificateTests.test_missing_face) ... ok
+test_reverse_terminal (test_certificates.CertificateTests.test_reverse_terminal) ... ok
+test_reversed_face (test_certificates.CertificateTests.test_reversed_face) ... ok
+test_smooth_transition (test_certificates.CertificateTests.test_smooth_transition) ... ok
+test_two_laws (test_certificates.CertificateTests.test_two_laws) ... ok
+test_wrong_balance_with_exact_law (test_certificates.CertificateTests.test_wrong_balance_with_exact_law) ... ok
+test_wrong_material (test_certificates.CertificateTests.test_wrong_material) ... ok
+test_wrong_temperature (test_certificates.CertificateTests.test_wrong_temperature) ... ok
+test_bad_budgets (test_designs.AllGraphTests.test_bad_budgets) ... ok
+test_bad_witness (test_designs.AllGraphTests.test_bad_witness) ... ok
+test_band_by_band_integration (test_designs.AllGraphTests.test_band_by_band_integration) ... ok
+test_every_label_count (test_designs.AllGraphTests.test_every_label_count) ... ok
+test_exact_values (test_designs.AllGraphTests.test_exact_values) ... ok
+test_smooth_interior (test_designs.AllGraphTests.test_smooth_interior) ... ok
+test_smooth_values_and_designs (test_designs.AllGraphTests.test_smooth_values_and_designs) ... ok
+test_convergence (test_designs.CascadeTests.test_convergence) ... ok
+test_negative_controls (test_designs.CascadeTests.test_negative_controls) ... ok
+test_two_ways_to_get_optimum (test_designs.CascadeTests.test_two_ways_to_get_optimum) ... ok
+test_grouped_and_splittable_cells (test_designs.IntegralProfileTests.test_grouped_and_splittable_cells) ... ok
+test_independent_step_curves (test_designs.IntegralProfileTests.test_independent_step_curves) ... ok
+test_invalid_conductivity_and_width_conditions (test_designs.IntegralProfileTests.test_invalid_conductivity_and_width_conditions) ... ok
+test_linear_corruption (test_designs.IntegralProfileTests.test_linear_corruption) ... ok
+test_linear_knots_and_witnesses (test_designs.IntegralProfileTests.test_linear_knots_and_witnesses) ... ok
+test_random_unequal_widths (test_designs.IntegralProfileTests.test_random_unequal_widths) ... ok
+test_bad_laws (test_designs.SeriesTests.test_bad_laws) ... ok
+test_budget_curve (test_designs.SeriesTests.test_budget_curve) ... ok
+test_budget_outside_range (test_designs.SeriesTests.test_budget_outside_range) ... ok
+test_corrupt_witness (test_designs.SeriesTests.test_corrupt_witness) ... ok
+test_general_family (test_designs.SeriesTests.test_general_family) ... ok
+test_minimum_rod_count (test_designs.SeriesTests.test_minimum_rod_count) ... ok
+test_published_cases (test_designs.SeriesTests.test_published_cases) ... ok
+test_random_tables (test_designs.SeriesTests.test_random_tables) ... ok
+test_two_bands (test_designs.SeriesTests.test_two_bands) ... ok
+test_every_step (test_designs.StaircaseTests.test_every_step) ... ok
+test_five_bands (test_designs.StaircaseTests.test_five_bands) ... ok
+test_reject (test_designs.StaircaseTests.test_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 7.517s
+
+OK

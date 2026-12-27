@@ -1,0 +1,108 @@
+\section{Why the bounds are sharp}
+\label{sec:proof}
+
+\subsection{A response band for any admissible shape}
+For the polynomial in \eqref{eq:noise}, \eqref{eq:moment} gives the exact thermal contribution $\sum_i w_i[C-p(-u_i)]$. Offset cancels. The slope contributes $s\sum_k(-1)^{k-1}p_k=s(b-c)$. The weights of $\xi_0,\ldots,\xi_n$ alternate in sign and have absolute sum $2\sum_k p_k=2(C-b)$. In particular alternating errors can attain the bound even though the increments share temperatures. Hence
+\begin{equation}
+ (C-1)W-H\le S\le(C+1)W+H .
+ \label{eq:rawband}
+\end{equation}
+The lower endpoint gives $F_p\ge(1-r_p)W$. The upper endpoint and $H L\le H W$ give $F_p\le(1+r_p)W$. The same argument proves \eqref{eq:band}. For $P_n$ all nonconstant coefficients are positive by the shifted Chebyshev recurrence. Its endpoint values are $1$ and $(-1)^n$. This proves the upper half of Theorem~\ref{th:even} for constant offset and even lengths.
+
+For $n=1$, the only offset-free observation differs from $D_1$ by at most $2\delta+M$. Every such discrepancy is possible, by clipping to the slope interval and sharing the remainder between the endpoints. This gives exactly the same records as zero slope and tolerance $\delta+M/2$. With no slope bound one record can represent every positive swing. A constant zero answer is then minimax.
+
+\subsection{Interpolation at the alternating extrema}
+Set $\phi=\pi/n$. For odd $n\ge3$, \eqref{eq:shape} maps $[-1,0]$ to $[-B,A]\subset[-1,1]$. It has endpoint values $p(0)=b$ and $p(-1)=c$. Also $2A+B\ge3\cos\phi>1$, so $C>1$. Call the pair regular when $b>-1$ and $c<1$. Introduce the decreasing knots
+\begin{equation}
+ x_0=0,\quad x_i=\frac{\cos(i\phi)-A}{A+B}\ (0<i<n),
+ \quad x_n=-1.
+ \label{eq:knots}
+\end{equation}
+For a regular pair the interior knots are strictly inside the physical interval, and $p(x_i)=(-1)^i$ there. Let $\lambda_i(z)$ be the Lagrange cardinal polynomial at $x_i$, and write $\ell_i=\lambda_i(1)$. The sign of $\ell_i$ is $(-1)^i$.
+
+\begin{lemma}
+\label{lem:support}
+At every regular pair the nonconstant coefficients of $p$ are nonnegative. If $(b',c')$ is any other point of the triangle with gain $C'$, then
+\begin{equation}
+ C'-C\le\ell_0(b'-b)+\ell_n(c'-c).
+ \label{eq:support}
+\end{equation}
+\end{lemma}
+\begin{IEEEproof}
+Interpolate $p-b$. In each term the basis numerator $\prod_{j\ne i}(z-x_j)$ has nonnegative coefficients. The sign of its denominator agrees with $(-1)^i$. The factor $p(x_i)-b$ has this sign or vanishes, including at $i=n$ since $c\le b$. This proves the coefficient assertion. At $z=1$ the contribution of the interior knots to $C$ equals $\sum_{i=1}^{n-1}|\ell_i|$. Interpolating the other polynomial at these same knots contributes at most this amount, proving \eqref{eq:support}.
+\end{IEEEproof}
+
+\subsection{Finding the active constraints}
+A minimum of \eqref{eq:J} exists by compactness. At a regular design, put $G(z)=\prod_{i=1}^{n-1}(z-x_i)$. The two endpoint multipliers are
+\begin{equation}
+ \ell_0=2G(1)/G(0),\qquad \ell_n=-G(1)/G(-1).
+ \label{eq:mult}
+\end{equation}
+Both denominators are positive because $n-1$ is even.
+
+\begin{lemma}
+\label{lem:conditions}
+For finite $M$ any minimizer is regular. A regular point with $j=J(b,c)$ is optimal if and only if some $m\in[0,M]$ satisfies
+\begin{align}
+ f&=j\ell_0+2\delta-m\ge0,\quad
+ g=-j\ell_n-m\ge0,\nonumber\\
+ f(1-b)&=g(1+c)=(M-m)(b-c)=0 .
+ \label{eq:conditions}
+\end{align}
+\end{lemma}
+\begin{IEEEproof}
+Write $z=(b,c)$ for a minimizer and $y$ for any regular trial point. Minimality gives $j(C_y-1)\le L+2\delta(1-y_1)+M(y_1-y_2)$, with equality at $z$. Use \eqref{eq:support} based at $y$ to obtain
+\begin{equation}
+ (j\ell_0(y)+2\delta-M)(y_1-b)
+ -(-j\ell_n(y)-M)(y_2-c)\le0.
+ \label{eq:dir}
+\end{equation}
+At $b=-1$ the constraint forces $c=-1$. Increase $b$ alone by a small amount. Divide out this change and multiply by $G_y(0)>0$. In the limit $G_z(0)=0$ because the first interior knot merges with zero. This would give $2jG_z(1)\le0$, impossible. At $c=1$, decrease $c$ alone and multiply by $G_y(-1)$ instead. The last interior knot merges with $-1$, leading to $jG_z(1)\le0$. This excludes both singular points.
+
+When $c<b$, take $m=M$. Decreasing $b$ or increasing $c$ separately in \eqref{eq:dir}, and taking limits, gives $f,g\ge0$. The opposite changes give equality unless the corresponding endpoint is saturated. When $b=c$, move both coordinates equally in either direction. This gives $j\ell_0+2\delta=-j\ell_n$. Increasing $b$ alone shows the common value is at most $M$. Choose that value for $m$. Conversely, \eqref{eq:support} and \eqref{eq:conditions} imply for every competitor
+\[
+ j(C'-1)\le L+2\delta(1-b')+M(b'-c').
+\]
+Indeed the difference between the right and left sides is at least $f(1-b')+g(1+c')+(M-m)(b'-c')$. This proves sufficiency.
+\end{IEEEproof}
+
+\subsection{Two different networks with one observed record}
+The key step is to turn \eqref{eq:conditions} into physical indistinguishability. This also shows why optimizing within the two-coordinate family suffices for \emph{all} estimators.
+
+\begin{lemma}
+\label{lem:pair}
+At an optimal odd design there are pairs of admissible finite networks with a common record and swings tending to $L+2j+4\delta$ and $L$, respectively.
+\end{lemma}
+\begin{IEEEproof}
+For $0<h<1/2$ shrink the knots to $z_i=(1-2h)x_i-h$ and put $u_i=-z_i\in(0,1)$. Write $e_h(t)=(t+h)/(1-2h)$. The signed swing weights
+\begin{align}
+ v_i(h)={}&2j\lambda_i(e_h(1))+(4\delta-2m)\lambda_i(e_h(0))
+ \nonumber\\
+ &+2m\lambda_i(e_h(-1))
+ \label{eq:transport}
+\end{align}
+realize the linear combination $2j\,a(1)+(4\delta-2m)a(0)+2m\,a(-1)$ on every polynomial $a$ of degree at most $n$ by summing $v_i(h)a(z_i)$. Apply this identity first to $1$ and then to $1-z^k$ to obtain
+\begin{align}
+ \sum_i v_i(h)&=2j+4\delta,\nonumber\\
+ \sum_i v_i(h)(1-z_i^k)&=4\delta+2m(-1)^{k-1},\quad 1\le k\le n.
+ \label{eq:identical}
+\end{align}
+Assign positive and negative parts to networks $+$ and $-$ as physical swing weights. If the smaller swing $W_-(h)$ falls below $L$, add a common mode with $u=1/2$ and swing $L-W_-(h)$ to both. This leaves the two identities unchanged.
+
+At $h=0$, $v_0=2f$, $v_n=-2g$ and $v_i=2j\ell_i$ at interior knots. Thus $|v_i(0)|=v_i(0)p(x_i)$ by \eqref{eq:conditions}. Interpolating $p$ and using $j(C-1)=L+2\delta(1-b)+M(b-c)$ gives
+\begin{align*}
+ \sum_i |v_i(0)|&=2jC+(4\delta-2m)b+2mc\\
+ &=2L+2j+4\delta .
+\end{align*}
+The negative mass is $L$ in the limit. Continuity of the finite sum of negative parts proves the swing limits even if signs change for $h>0$.
+
+Summing the signed temperature changes in \eqref{eq:identical} gives $\theta^+_k-\theta^-_k=2\delta(1-(-1)^k)+2mk$. Assign offset and slope $(-2\delta,-m)$ to the larger network and $(0,m)$ to the smaller. The single record
+\[
+ t_k=\theta^-_k+mk-\delta(-1)^k
+\]
+has residuals of opposite sign and magnitude $\delta$ at every endpoint. All poles used for each positive $h$ are strictly physical. The boundary poles enter only in evaluating the limit.
+\end{IEEEproof}
+
+If a single output is within relative error $r$ of both positive swings, then $W_+-W_-\le r(W_++W_-)$. Lemma~\ref{lem:pair} gives $r\ge(j+2\delta)/(L+j+2\delta)$. Substitution of \eqref{eq:J} identifies this ratio with \eqref{eq:estimator}, completing the proof of Theorem~\ref{th:odd}. No continuity of the algorithm is invoked when taking the limit.
+
+For the missing lower bound in Theorem~\ref{th:even}, take the extrema $x_i=(\cos(i\pi/n)-1)/2$ of $P_n$, $m=0$ and $j=L/(C_n-1)$. Then $v_i(0)=2j\ell_i+4\delta{\bf 1}_{i=0}$ has the sign of $P_n(x_i)$ for every $i$. The argument of Lemma~\ref{lem:pair} applies verbatim, at any length with zero slope. Such pairs are allowed under every larger slope budget. This proves \eqref{eq:ordinary} whenever its upper rule cancels the trend or the trend is absent.

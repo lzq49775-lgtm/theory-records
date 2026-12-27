@@ -1,0 +1,85 @@
+{
+  "rational_certificates": [
+    {
+      "m": 1,
+      "degree": 2,
+      "omega": "123533/500000",
+      "amplitude": "1201/1000",
+      "signed_polynomials": 4,
+      "subintervals": 12,
+      "max_depth": 8
+    },
+    {
+      "m": 2,
+      "degree": 3,
+      "omega": "6649/100000",
+      "amplitude": "393/250",
+      "signed_polynomials": 6,
+      "subintervals": 13,
+      "max_depth": 7
+    },
+    {
+      "m": 3,
+      "degree": 4,
+      "omega": "11917/1000000",
+      "amplitude": "46/25",
+      "signed_polynomials": 10,
+      "subintervals": 28,
+      "max_depth": 8
+    }
+  ],
+  "extrema_pairs": 913276,
+  "moment_verification": {
+    "multisets": 19440,
+    "max_scaled_moment_error": 6.252776074688882e-14
+  },
+  "synthetic_stress": [
+    {
+      "tolerance": 0.0005,
+      "windows": 12607,
+      "E_values": 82,
+      "max_relative_error": 0.0004764853915580902,
+      "largest_floating_point_miss": 1.2212453270876722e-15,
+      "byte_roundtrips": 185
+    },
+    {
+      "tolerance": 0.001,
+      "windows": 12607,
+      "E_values": 82,
+      "max_relative_error": 0.0009294693292838385,
+      "largest_floating_point_miss": 1.2212453270876722e-15,
+      "byte_roundtrips": 185
+    },
+    {
+      "tolerance": 0.01,
+      "windows": 12607,
+      "E_values": 82,
+      "max_relative_error": 0.009980357348852165,
+      "largest_floating_point_miss": 1.2212453270876722e-15,
+      "byte_roundtrips": 185
+    },
+    {
+      "tolerance": 0.05,
+      "windows": 12607,
+      "E_values": 82,
+      "max_relative_error": 0.04991361700491659,
+      "largest_floating_point_miss": 1.2212453270876722e-15,
+      "byte_roundtrips": 185
+    }
+  ],
+  "modes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    14,
+    15
+  ],
+  "seed": 996117
+}

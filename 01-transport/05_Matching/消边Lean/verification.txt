@@ -1,0 +1,132 @@
+Mathlib manifest c44e0c8ee63ca166450922a373c7409c5d26b00b
+Mathlib checkout c44e0c8ee63ca166450922a373c7409c5d26b00b
+check.py SHA-256 bda014c7e9c82176643618c04d5ee76be4b4a918b5bcb690daa5cbf2fa937f63
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Cold rebuild from local Lean sources with an appended #print axioms per theorem.
+Flags -j2 -DwarningAsError=true. No project-local olean used as initial input.
+
+PeelCore.lean SHA-256 2d07f9e7b14b481188a8a7fa9f0bf1a2dda2dd47c25d6491a02290017d7d1160
+'Peel.sum_mon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.mem_star' depends on axioms: [propext, Quot.sound]
+'Peel.star_mon' depends on axioms: [propext, Quot.sound]
+'Peel.mem_hood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.hood_mon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.mem_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.Feas.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.Feas.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.union_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.closed_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.mem_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.step_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.low_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.batch_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PeelDegree.lean SHA-256 7a925e6f0c08ae25b17eba4b45e6fbe86fa4cb4758ea498fbb2b6b5ce294ce43
+'Peel.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.incidence_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.tight_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.trim_sub' depends on axioms: [propext, Quot.sound]
+'Peel.trim_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.trim_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.high_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.spoil_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.clean_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.clean_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PeelRun.lean SHA-256 29102e2e4bf2e0af052ef52aa8b3742da5099b7bbe333ff6c0c647ec79e0606c
+'Peel.OrderOK.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.OrderOK.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.OrderOK.discard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.one_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.stop_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.run_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.run_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.two_rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PeelChance.lean SHA-256 092130c344fff3b37635e41087a79c92a62e24efeaecf822132f30ad429c1b0e
+'Peel.Assigned.le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.Assigned.union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.Assigned.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.coin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.toss_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.toss_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.toss_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PeelRank.lean SHA-256 ef510c64e416a267891328a157a60d15c392b3a9fecf1d7c2215893938c2a03e
+'Peel.Full.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.Full.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.Full.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.support_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.row_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PeelNet.lean SHA-256 772cac2d195b70d28a83f8c0e3d6d9516c46afc308b857bccca7b9b9454c4dfa
+'Peel.ball_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.ball_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.center_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.closed_or_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.ClosedIn.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.back_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.back_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.residual_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PeelExtend.lean SHA-256 483591aa1f060f0f63bd82fc154fe88f60bc7df5e5cb9da71bc458c5ce76bf3b
+'Peel.Matching.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.Assigned.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.batch_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.OrderOK.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PeelCompress.lean SHA-256 86b80c3b7e9b9aa5e3aa6fc31e7dd4efe05da0e7aaf157a5ef26873c34428268
+'Peel.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.delete_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.basis_compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PeelBound.lean SHA-256 4280bf54e5cf3e3abf3277607d689737b2d5a8fd37f1270137d2c25d38d2c0c3
+'Peel.high_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.spoiled_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.mass_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.union_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.layered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.from_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PeelSlack.lean SHA-256 f0eab1fa9ed49f68001c2dd3b92f4bbe7c2aa383de80fd150beff96e4a81b847
+'Peel.aug_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.aug_stat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.start_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.start_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.aug_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.rebuilt_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.rebuilt_stat' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PeelMain.lean SHA-256 3e8b73c901b3d4a44d4c1c25527a0822d3a69521cf36b0a82f2e7911e5fdf9c7
+'Peel.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.moment_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.structural' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PeelJoin.lean SHA-256 d5fb915a9ea432a5a5170135e159f456fbc40cb11082671c2342f62f37e5190c
+'Peel.join_mass_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.join_mass_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.HasHalf.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.SmallCore.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.SmallCore.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.from_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PeelColor.lean SHA-256 0a06416e7829d30379caab8de07eee434510cbe6a45a8d459b0ba5cc0408f742
+'Peel.Degree.sub' depends on axioms: [propext, Quot.sound]
+'Peel.Degree.hood_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.Degree.color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.OrderOK.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PeelLocal.lean SHA-256 961af4d951e14804f6dda224ad8883837e6514f6f7edde7a6537127c5196357a
+'Peel.Degree.ball_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.ball_mon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.ball_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.Uses.bidirectional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.times_and_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS. 95 theorem declarations in 14 Lean sources.
+Only propext, Classical.choice, Quot.sound allowed.
