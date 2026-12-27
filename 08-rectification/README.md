@@ -2,22 +2,52 @@
 
 **How much can network topology improve thermal rectification?**
 
-[英文稿](core/output/pdf/thermal-rectification.pdf) · [中文导读](core/output/pdf/reading-guide-zh.pdf) · [证明入口](core/README.md) · [误差与反转点](perturbations/README.md)
+[英文稿](core/output/pdf/thermal-rectification.pdf) · [中文导读](core/output/pdf/reading-guide-zh.pdf) · [原始证明](core/README.md) · [三温区定理](three-bands/proof.md) · [独立复核](three-bands/review/) · [误差与反转点](perturbations/README.md)
 
 在两端稳态傅里叶网络中，每根理想导热杆只使用一种材料，换向前后保持相同的正几何系数。整流比为两次端流绝对值中较大者与较小者之比。固定材料表，记最优串并联整流比为 $S$，任意有限网络的整流比上确界为 $G$。允许材料在共同的 $m$ 个温区内分别为正常数。
 
 ## 结果和证据
 
-1. 当 $m$ 是正偶数时，保持同一张表比较两类网络，再跨表取上确界，[最佳倍数](core/Sharp.lean)为 $\sup G/S=m-1$。仅两种材料、等宽温区即可逼近。奇数温区的一般最优倍数仍待确定。逼近极限的构造允许导热率跨度很大。
+1. 当 $m$ 是正偶数时，保持同一张表比较两类网络，再跨表取上确界，[最佳倍数](core/Sharp.lean)为 $\sup G/S=m-1$。仅两种材料、等宽温区即可逼近。三温区的[最佳倍数](three-bands/ThreeSup.lean)为 $3$。原稿所列的奇数温区未定问题中，本次补充解决了 $m=3$，奇数 $m\ge 5$ 仍未定。
 2. 当 $m\ge 2$ 时，[至多 $2m-2$ 根串联杆](core/RodSharp.lean)可以达到 $S$。即使材料对比度任意接近 1，也有表需要这么多根。
 3. 在温区宽度为 16、1、4 的三材料基准上，$S=4$，[六杆桥](core/data/bridge.json)的整流比为 $2888623/643129$，而 [任意有限网络](core/Results.lean)满足 $4.5061974<G\le 4.512316$。因此从该桥出发，整流比再提高的相对空间小于 0.464%。这组无量纲比值不说明绝对热流或制造可行性。
 4. 在另一张等宽表上，[扰动补充](perturbations/README.md)分析一个六杆桥的六个独立几何误差及一个材料参数误差，给出整个参数盒上相对于重新优化的串并联网络的最小优势约 0.04035%。[固定 852 杆网络](perturbations/反转点.md)有两个不同的比较阈值，取决于对手是否重选几何。
 
 沿用 [Lv 预印本 v1 附录 C](https://doi.org/10.21203/rs.3.rs-11058050/v1) 的材料表、早期界和双温度矩阵检验。温度坐标重标度，网络和证书另行构造。该来源采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。详见[参考文献](core/paper/references.tex)。上游材料的许可保持不变。
 
-## 如何复核
+## 三温区的同表增益
 
-在本目录运行下列命令。使用 Python 3.10 或更新版本。主稿有独立的原始文件清单。Lean 4.19.0 的重放与书面证明边界见[复现说明](core/REPRODUCING.md)。新补充使用解析论证与有理数核验，无完整 Lean 证明。
+**先在每张表上求 $G/S$，再跨表取上确界，得到 $C_3=3$。** 这里比较任意有限接法与同一材料表上最好的串并联接法。对任意 $\varepsilon>0$，三种材料、三个等宽温区便可构造一张表和一个有限连通无自环的网络，使其整流比 $\mathcal R$ 满足
+
+$$
+1\le S<1+\varepsilon,\qquad 3-\varepsilon<\mathcal R/S<3.
+$$
+
+[原有上界](core/NetworkLimit.lean)给出 $G/S\le 3$。[新增下界](three-bands/proof.md)用有限二叉树逐层分离正反向流量，再以镜像网络闭合。叶节点的正反向流量记作 $f,r$。当 $f\ge r$ 时经 $J$ 送往热端（等号也走 $J$），当 $f<r$ 时接入 $M$。每个有限网络的所有杆在换向前后共用各自的正几何系数。逼近过程允许杆数、几何系数跨度和材料对比度增长。证明没有给出恰好达到三倍的单表或装置，也未验证实验性能或制造可行性。
+
+[主证明的审核记录](three-bands/audit.md)将连通性和双杆比较曲线列为书面论证。[独立复核](three-bands/review/README.md)又给出了两份 Lean 证明。
+
+- [ThreeFinite.lean](three-bands/review/ThreeFinite.lean) 允许原模型从无限集合中选取节点名，证明任意有效解都可化为有限连通无自环的网络，正反端流都保持不变。
+- [ThreeOpt.lean](three-bands/review/ThreeOpt.lean) 对等宽三温区材料 $(t,z,1)$、$(1,z,t)$、$(z,1,z)$，在 $t>1$、$0<z\le 1$ 下显式构造双杆与比较曲线，独立验证 $S=(2t+z)/(2+z)$。
+
+### 复跑三温区补充
+
+从本章目录执行以下命令。两个数值程序只需 Python 3.10 或更新版本。两个 Lean 重编程序另需 Lean 4.19.0 和配套的 Mathlib 缓存，详见[环境说明](three-bands/README.md)。本仓库中原工程名为 `core`，故主程序需指定 `--base ../core`。复核程序会自动识别上级目录的主证明和 `../../core`。如果缓存位于其他位置，可给两个重编程序加上 `--packages` 并指定 `.lake/packages` 目录。
+
+~~~sh
+cd three-bands
+python -B -S independent.py
+python -B -S replay.py --base ../core
+cd review
+python -B -S check_witness.py
+python -B -S verify_review.py
+~~~
+
+[主证明日志](three-bands/lean.log)记录 23 个模块与 17 项声明，[联合复核日志](three-bands/review/combined.log)记录 25 个模块与 21 项声明。所查声明只依赖 Lean 的三个标准公理。[整数算例](three-bands/check.log)和[有理数算例](three-bands/review/witness.log)分别检验两个独立构造的有限网络族，任意逼近性由[构造证明](three-bands/ThreeAssembly.lean)给出。
+
+## 复核原稿与扰动补充
+
+在本章目录运行下列命令。使用 Python 3.10 或更新版本。主稿有独立的原始文件清单。Lean 4.19.0 的重放与书面证明边界见[复现说明](core/REPRODUCING.md)。扰动补充使用解析论证与有理数核验，无完整 Lean 证明。
 
 ~~~sh
 python -S -B core/tools/integrity.py

@@ -1,0 +1,14 @@
+Depths 1..7: full expansion agrees with multiplicity compression (including ties).
+Rejected zero / invalid table
+Rejected mirror / wrong actual rod currents
+Rejected sign / wrong actual rod currents
+Rejected geometry / wrong actual rod currents
+Rejected omit / nodal balance
+Out-of-range z=2 rejected / bilayer not optimal
+depth=4 nodes=34 rods=117 z=2^-38 path=[(0, 2), (0, 1), (1, 1), (2, 1), (2, 0)]
+9256515751/10^10 < gain < 9256515752/10^10  digest=11ada9ad7f62a2f99dd54cc4ccba74203b8f0b99fe239262f7e24ba87a68249d
+depth=31 nodes=1060 rods=4165 z=2^-227 path=[(0, 2), (0, 1), (1, 1), (2, 1), (2, 0)]
+13758889115/10^10 < gain < 13758889116/10^10  digest=81895c1e2b4fc5ffa2d265a0e32cbe843cd8fa3aee35f02e35be7b4c5a108308
+depth=183 nodes=34044 rods=135797 z=2^-1291 path=[(0, 2), (0, 1), (1, 1), (2, 1), (2, 0)]
+20554320914/10^10 < gain < 20554320915/10^10  digest=3aa936fc5aded6620c9ad813e59be2b5450adbb61cf7a41055a79e7da943efdb
+PASS

@@ -2,11 +2,13 @@
 
 **Theory records in thermal transport, stochastic thermodynamics and optimization**
 
-[贡献与公开记录](PRIORITY.md) · [引用格式](CITATION.cff) · [权利与署名](RIGHTS.md) · [v1.0.0 发布页](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.0.0)
+[贡献与公开记录](PRIORITY.md) · [v1.0.0 引用格式](CITATION.cff) · [权利与署名](RIGHTS.md) · [v1.0.0 发布页](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.0.0)
 
 This collection publishes research drafts, mathematical arguments, Lean sources and computational certificates. Each chapter states its assumptions, relation to earlier work and verification limits. The collection is maintained by [lzq49775-lgtm](https://github.com/lzq49775-lgtm). The drafts used AI assistance and have not undergone external peer review.
 
 ## 研究目录
+
+**第 08 章新增三温区定理。** 同一材料表上，先将任意有限网络的整流比上确界与串并联最优值相比，再跨表取上确界，得到 $C_3=3$。三种材料和三个等宽温区即可任意逼近这个值。[证明](08-rectification/three-bands/proof.md)与[独立复核](08-rectification/three-bands/review/)均在 v1.0.0 之后加入。引用此项请注明第 08 章、`three-bands` 目录和所用提交的完整 SHA。
 
 各章给出命题、推导、先例和复核入口。下表中的最优值只在相应模型和目标下成立。标题链接通往各章，最右列可直接查看关键证据。
 
@@ -19,7 +21,7 @@ This collection publishes research drafts, mathematical arguments, Lean sources 
 | [05　热脉冲测量](05-pulses/) | 两次读数的峰温估计，以及有偏置和漂移时恢复周期峰谷温差的极小极大界 | [峰温](05-pulses/peak/Article.tex) · [峰谷温差](05-pulses/cycle/paper/Swing.tex) |
 | [06　换热分流](06-heat-split/) | 公开温度递推判据的四台反例、修正边际、损失上界和等出口问题 | [论文](06-heat-split/output/pdf/Allocation.pdf) · [等出口论文](06-heat-split/output/pdf/EqualOutlets.pdf) |
 | [07　蒸发喷雾](07-sprays/) | 粒径矩与剩余液量的交叉、移动前沿误差阶、带噪观测的可辨识性 | [交叉证明](07-sprays/theory.md) · [噪声界](07-sprays/noise/定理与证明.md) |
-| [08　被动热整流](08-rectification/) | 偶数温区下的最佳拓扑倍数、杆数下界与扰动下的比较 | [中文导读](08-rectification/core/output/pdf/reading-guide-zh.pdf) · [英文稿](08-rectification/core/output/pdf/thermal-rectification.pdf) · [新补充](08-rectification/perturbations/) |
+| [08　被动热整流](08-rectification/) | 三温区与偶数温区的最佳拓扑倍数、杆数下界与扰动下的比较 | [三温区定理](08-rectification/three-bands/) · [中文导读](08-rectification/core/output/pdf/reading-guide-zh.pdf) · [英文稿](08-rectification/core/output/pdf/thermal-rectification.pdf) · [扰动](08-rectification/perturbations/) |
 | [09　光伏热暴露](09-exposure/) | Arrhenius 连续能量查询的误差保证、编码和反例 | [理论推导](09-exposure/theory.md) · [记录格式](09-exposure/packet.md) |
 | [10　多孔芯压力约束](10-wick/) | 不确定热载荷下的供液、排汽和相对损失界 | [连续模型](10-wick/output/pdf/Bounds.pdf) · [离散模型](10-wick/discrete.md) |
 
@@ -35,6 +37,6 @@ This collection publishes research drafts, mathematical arguments, Lean sources 
 1. 先阅读对应章节的模型与证据边界。论文中的文献、字母、公式和编号以各篇为单位。部分内容只抽取了理论章节，沿用原稿编号。
 2. 在各章指定目录运行示例，保留 Python 断言。Lean 源码以各章配置为准，使用独立模块搜索路径。书面推导、有限算例、区间证书和 Lean 的覆盖范围各不相同。没有对全库作一次统一的从零形式验证。
 3. [SHA256SUMS](SHA256SUMS) 记录本版本内除清单自身外的文件。解压发布包后可在根目录运行 `python -B verify_manifest.py`。该命令只核对文件内容。
-4. 引用时请列出具体章节、版本、提交和相关原始文献。举例可写为 “lzq49775-lgtm (maintainer), Theory records in thermal transport, stochastic thermodynamics and optimization, §08, v1.0.0, 2026, [versioned source](https://github.com/lzq49775-lgtm/theory-records/tree/v1.0.0/08-rectification)”。
+4. 引用时请列出具体章节、版本、提交和相关原始文献。以下示例仅用于第 08 章首版内容 “lzq49775-lgtm (maintainer), Theory records in thermal transport, stochastic thermodynamics and optimization, §08, v1.0.0, 2026, [versioned source](https://github.com/lzq49775-lgtm/theory-records/tree/v1.0.0/08-rectification)”。
 
 公开版包含数学构造及可检验的理论算例。实测原始数据、制造文件和内部审阅材料不在本次发布范围。**新增原创内容保留权利。** 已有许可单独适用。详见[权利声明](RIGHTS.md)。

@@ -1,0 +1,72 @@
+Original AuditThree.lean SHA-256 34bfa40f8520fa148180cde76ad0f0e26031afaa8ccedfb90d8429b456b42e0d
+Temporary audit adds the two independent proof modules and four axiom checks.
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib target v4.19.0 (c44e0c8ee63ca166450922a373c7409c5d26b00b)
+01 Series babceb8dfe30563ce474b4972c87174ee723b8578a34f282ca8cf7c5ba86d67f
+02 Partition 5ef0ba85881b788a98cffb862306db9fb40ed332011ff0876ec0095582caf19d
+03 Shooting e1d86a36fdd6fce5ccf6abcecd182164887741630edecff70e64b7444f0e1508
+04 Network d3e1b67167e21a4fb707a79e1237bc6986edd2cedf6de7815a3dbf03f37edc84
+05 Barrier 48265197e16d42980fdab8b0d38e01164f1ebc34c9be8e00cd12941d3f6a6588
+06 Family 69f22613ea3d19ebd1f5701136b80722ee9f4c219c1960197c80c40530d23c6b
+07 Pairs 28930bcb65a01d06807af117024d6e89f9afe1e83eb7e432231aef4b7bc445a9
+08 Symmetry 604ed218bb75185ac1dfd2250a5b0d5051387a78ac68eeb1f9b8ab57f50f2373
+09 Optimiser 2392f5697db227bc08bd2cf42edf873c9d5f74b7b3a74d24ece40796882a799b
+10 Secants fe27fe22f31ad4f1f24ca091b5f1c52eb220d0c9579f03095eb51d6282e96a12
+11 Patch 32fb1d62f070e98c37b2580996e7ca35025145c3ab3745f967a325c7c68d33f2
+12 Layers 6a195dc763638b58c157a3b37f665549ed019bc50f4eb915a8d3b9bf706a0b4d
+13 CountBands eba29789971cff79a453ed4e1ff800813f64cb9f0743292df14e3e7e04408cad
+14 NetworkLimit 157f9fe7588ad2ccbbf81fe29b408ac6c75c63d5e62d8d39a9ffe5fb64b5b4e9
+15 ThreeLaw feb16f2063b468f8a0e21242a11f71fc1a4488c21d5e64eb613092d0291b2d3c
+16 ThreeOpt 0322a30ba2bb7b9784568bb3ca25bbe7ba2a3a7e1e47ae33feccd531403536ef
+'Diode.Three.Exact.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+17 ThreePorts 55cbc0c9de9c7f78ca5c9dc1c4064ff28f0254e441bf9d4abe31cc6f8d9c94f5
+18 ThreeLinks a696f713af3a9366cb03362af32a5d487eeabe3b0266089ddf2c08ee2a2dab6f
+19 ThreeTree d29e59c7c6750f06f45f600088d1b7e4a7347bea6cc2dd8123106eaf4e21219c
+20 ThreeSP de046964ec61f70a1d6ef8227633ed2c0d757d9eaa6ae8d3e7e30ee231fb5841
+21 ThreeAssembly fc544cd3d769be2358c7178d20ffc8e48d19486c946e3261732d20456848a8e0
+22 ThreeSup 4367430cadf660e0411f03b2697b58687669c7ca47fc6bcab8d07dc361e5b71b
+23 ThreeFinite 97d21ed09477b7db2b66ae3e5142c608cc1d8cb8af650327f5ab5094620dcb5a
+'Diode.Three.FiniteCore.network_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Three.FiniteCore.rates_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Three.FiniteCore.connected_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+24 ThreeExact a742002060576543f161e47a82e82640296fef33e40edb1538046c3ea04a8762
+25 AuditThree 5eacc08ba7ecf398e30940cee3ac65aa7c94c625814119402b3b60f268c7de2c
+def Diode.Three.gains : Set ℝ :=
+{x | ∃ ι x_1, ∃ (_ : Nonempty ι), ∃ d S, d.N = 3 ∧ d.Optimal S ∧ x = Diode.Three.G d / S}
+def Diode.Three.G : {ι : Type} → Diode.Bands.Table ι → ℝ :=
+fun {ι} d => sSup (Diode.Three.rates d)
+def Diode.Three.C₃ : ℝ :=
+sSup Diode.Three.gains
+Diode.Three.witness (ε : ℝ) (he : 0 < ε) :
+  ∃ d S f r,
+    d.N = 3 ∧
+      (∀ (i : ℕ), d.T i = ↑i) ∧
+        d.Optimal S ∧ 1 ≤ S ∧ S < 1 + ε ∧ d.Network f r ∧ 3 - ε < Diode.ratio f r / S ∧ Diode.ratio f r / S < 3
+Diode.Three.graph_bounds {ι : Type} {d : Diode.Bands.Table ι} {S : ℝ} [Fintype ι] [Nonempty ι] (n : d.N = 3)
+  (s : d.Optimal S) : IsLUB (Diode.Three.rates d) (Diode.Three.G d) ∧ Diode.Three.G d / S ≤ 3
+Diode.Three.exact_sp {t z S : ℝ} (ht : 1 < t) (hz : 0 < z) (hz' : z ≤ 1) (s : (Diode.Three.table ht hz).Optimal S) :
+  S = (2 * t + z) / (2 + z)
+Diode.Three.value : Diode.Three.C₃ = 3
+'Diode.Bands.Table.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Three.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Three.optimal_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Three.Port.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Three.Port.network' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Three.Branch.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Three.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Three.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Three.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Three.near_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Three.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Three.optimum_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Three.nonempty_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Three.graph_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Three.sharp_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Three.exact_sp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Three.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Three.Exact.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Three.FiniteCore.network_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Three.FiniteCore.rates_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diode.Three.FiniteCore.connected_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit OK (21 declarations)
+PASS 25 modules in 422.7 s

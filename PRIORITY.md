@@ -1,10 +1,18 @@
 # 研究贡献与公开版本记录
 
-**Research disclosures and provenance** · [v1.0.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.0.0) · 2026-12-27 · [lzq49775-lgtm](https://github.com/lzq49775-lgtm)
+**Research disclosures and provenance** · [lzq49775-lgtm](https://github.com/lzq49775-lgtm) · [首版 v1.0.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.0.0) · 2026-12-27
 
-本表记录本合集公开了哪些可检验的研究主张。公开时间以 [GitHub 发布记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/releases/tags/v1.0.0) 的 `published_at` 为准。它记录这次发布，无法据此排除他人先例。各项研究的实际贡献以原文给定的假设、目标和证明为准。部分稿件提出的是待复核命题。记录维护者不据此代替论文作者署名。
+本表记录本合集公开了哪些可检验的研究主张。[GitHub 首版发布记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/releases/tags/v1.0.0) 的 `published_at` 仅适用于 v1.0.0。后续补充另列，引用时请注明具体提交。各项研究的贡献以原文给定的假设、目标和证明为准。部分稿件提出的是待复核命题。记录维护者不据此代替论文作者署名。
 
-## 可检验的主张与先例
+## 首版之后的补充
+
+**2026-12-27 · 第 08 章 · [三温区同表拓扑增益](08-rectification/three-bands/) · [提交历史](https://github.com/lzq49775-lgtm/theory-records/commits/main/08-rectification/three-bands/)**
+
+首版的[统一上界](08-rectification/core/NetworkLimit.lean)在三个温区给出 $G/S\le 3$。[补充证明](08-rectification/three-bands/proof.md)以有限二叉树分流和镜像闭合构造逼近该界的网络，从而确定跨表上确界 [$C_3=3$](08-rectification/three-bands/ThreeSup.lean)。每次比较都在同一材料表上进行，分母为该表的串并联最优值。[独立复核](08-rectification/three-bands/review/)补证有限连通无自环化保持双向端流，并以显式双杆和比较曲线核对本族分母。
+
+该结果解决原稿所列奇数温区问题中的 $m=3$。奇数 $m\ge 5$ 仍未定。这里未证明单表或单台装置达到三倍。适用范围、已有结果及复核限度见[研究说明](08-rectification/three-bands/audit.md)。本补充沿用[署名、引用与权利声明](RIGHTS.md)，未经外部同行评议或实验验证。
+
+## 首版 v1.0.0 的可检验主张与先例
 
 | 章节 | 本版公开的内容 | 既有基础及适用边界 |
 |---|---|---|
@@ -21,8 +29,8 @@
 
 [已先行发布的时滞换浴证明](https://github.com/lzq49775-lgtm/mpemba-optimality-lean/tree/bffc24bd176b35132fd2c11c43613c6e6e894ac7)与 [Milnor 热核积分证明](https://github.com/lzq49775-lgtm/milnor-heat-lean/tree/76c2c2150bc8d932382a1d75aa6f07e6a1bc760b)沿用原仓库的历史和许可。此合集未重置其首次公开日期。
 
-## 如何定位这个版本
+## 如何定位首版与后续补充
 
-[固定标签](https://github.com/lzq49775-lgtm/theory-records/tree/v1.0.0)对应本版的提交。请同时记录提交全长、[文件清单](SHA256SUMS)及发布页所附清单的 SHA-256。将来出现新证据、先例或勘误时，可以用新的版本标明差异。公开时间、作者归属及专利权是不同问题。本记录没有主张对已知方法、数学概念或独立成果的排他权。
+[首版标签](https://github.com/lzq49775-lgtm/theory-records/tree/v1.0.0)与[首版清单](https://github.com/lzq49775-lgtm/theory-records/blob/v1.0.0/SHA256SUMS)只涵盖首版内容。核对后续补充时，请保留完整提交 SHA 和同一提交下的[文件清单](SHA256SUMS)。公开时间、作者归属及专利权是不同问题。本记录没有主张对已知方法、数学概念或独立成果的排他权。
 
 The release documents specific disclosures and their provenance. It makes no claim to worldwide priority by virtue of the timestamp alone. Please cite the exact commit, the relevant chapter and prior work. See [rights and attribution](RIGHTS.md).
