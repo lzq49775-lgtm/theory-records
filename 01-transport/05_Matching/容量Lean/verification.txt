@@ -1,0 +1,101 @@
+Mathlib manifest c44e0c8ee63ca166450922a373c7409c5d26b00b
+Mathlib checkout c44e0c8ee63ca166450922a373c7409c5d26b00b
+check.py SHA-256 667f3269fda1420a6443653b2ddf05d950c66c80cbfc7532a8d62c5f1e499fe1
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Cold rebuild from local Lean sources with an appended #print axioms per theorem.
+Flags -j2 -DwarningAsError=true. No project-local olean used as initial input.
+
+TiltBase.lean SHA-256 81176c60dfb16116c641f1e9c369ae2e1a615ea08e0b04e2f9da407d29eff043
+'Tilt.mark_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.mark_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.mark_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.choose_knot' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TiltStar.lean SHA-256 12f75a51629e22cac6d84de545f407d7d74a10b38b3ebdf8e5adc85f5c0bb8d3
+'Tilt.dot_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.dot_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.dot_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.dot_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.total_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.total_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.mem_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.mem_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.slope_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.mark_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TiltLoss.lean SHA-256 de4f4e20ace59366888ba2032df72cea72ad5f3a4498663983ee69914ae39a11
+'Tilt.two_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.d_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.z_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.saved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TiltRecover.lean SHA-256 607377debe06ddd99ed59608bd5004367fb6b2bd679041487927fe015640ea33
+'Tilt.one_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.rem_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.rem_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.quota_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.from_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TiltCost.lean SHA-256 48bfa0bf0497cac0ee563da80a4878b87ec3e7aa875dece7fe32b9b241b3ea1f
+'Tilt.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.pay_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.price_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TiltTop.lean SHA-256 edbc1522a6f5fa6025aa0195cb5b5fb8b37478f323e328b54d2cd200aed8fde6
+'Tilt.pref_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.pref_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.pref_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.pref_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.sort_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.sorted_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.top_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.to_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.ceiling_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TiltFlow.lean SHA-256 a343e882c49b0e39d855ec0f0343382607e3ac89b4697e4f1565934b694f552b
+'Tilt.flow_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.col_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.window_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.flow_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.row_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.col_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.prefix_used' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.one_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.extras_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.internal_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.extra_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TiltMain.lean SHA-256 4d6a0ee554a1320eb9641b19170491fa777a2fa3cffcb7abe36c3a51f6e6854a
+'Tilt.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TiltRows.lean SHA-256 aae0e626b4478d706591bb1284602d592e73045649649ad9a8b49dd60f674da8
+'Tilt.difference_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.first_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.actual_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TiltRatio.lean SHA-256 dedb87224ee8c6776c71fa64d9b4f65808768c7dce1ccc17da72581f1e1acadf
+'Tilt.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.explicit_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TiltSigned.lean SHA-256 b439038f1ffc94851fddef49a3cdfef602058df262123055146f020feba81072
+'Tilt.half_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.ind_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS. 70 theorem declarations in 11 Lean sources.
+Only propext, Classical.choice, Quot.sound allowed.

@@ -47,3 +47,11 @@ python -B certificates/三支结构/verify.py
 在 [lean](lean) 目录按 Lean 与 Mathlib 4.19.0 执行 lake exe cache get 和 lake build。形式化覆盖以具体定理的假设为准。有限台数区间搜索、数值示例和部分解析推导单独提供。英文稿为 Typst 源文件，图表使用 PNG。编译附录时从 papers 目录执行 typst compile --root . supplement/en.typ。部分补充程序另需 mpmath 或 SymPy。
 
 维护者为 lzq49775-lgtm。使用 AI 辅助推导和核验。引用时请附本目录、仓库版本与具体提交，并分别注明所用先例。权利范围见[仓库声明](../RIGHTS.md)。
+
+## 两个模型中的结构转折
+
+**串联支路。** 在算术平均温差模型下，[一般长度推导](certificates/取到最优/一般长度/)区分每支台数限制与全网台数限制。前一种限制从 64 台提高到 65 台时，逼近最优增益所需的最短增流支路从 3 台变为 5 台。[长度复核](certificates/取到最优/长度复审/)和[渐近系数](certificates/取到最优/渐近复审/)给出了补充计算。
+
+**每支一台的理想逆流器。** [英文稿 PDF](output/pdf/BranchFrontier.pdf)和[源文件](certificates/branch.typ)讨论逐支最低冷出口温升对增收的限制。可依次阅读[双端结构](certificates/双端结构/)、[直线段](certificates/直线段/)与[临界下限](certificates/临界下限/)。名义温升为 0.99，最低温升在 0.10 至 0.50 之间时，初始直线段在约 0.34999085 处消失。该值针对所给模型和归一化方式。
+
+在本章目录执行 `python -B certificates/临界下限/replay.py` 可重放临界点证书，需支持 C++20 的 g++。两篇新增英文稿的排版检查依赖 Python 的 typst 0.15 系列。

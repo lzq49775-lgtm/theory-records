@@ -1,0 +1,6 @@
+exterior 5b28986608843a15620891db89265a46b1b7063a5f7ba17ea4bba86bf366a7b6
+interval.hpp 56e60259feca8cbbbeb22e13823ad3ae6ab9ebb701eed21a45c4393bcb7752f0
+params.txt 11bc02feb781a0df5c7dbb80577312ddb2007865cbbb2b62d77d704f4ffdfb5d
+n 7 visits 40535 accepted 16444 extended subintervals 69475 margin units 297474
+PASS exterior branch
+PASS exterior 2^-72 units 5111215847357658 {'S': 20267, 'A': 16444, 'plain': 29189, 'X': 3824, 'extended': 69475}

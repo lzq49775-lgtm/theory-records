@@ -4,6 +4,19 @@
 
 本表记录本合集公开了哪些可检验的研究主张。[GitHub 首版发布记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/releases/tags/v1.0.0) 的 `published_at` 仅适用于 v1.0.0。后续补充另列，引用时请注明具体提交。各项研究的贡献以原文给定的假设、目标和证明为准。部分稿件提出的是待复核命题。记录维护者不据此代替论文作者署名。
 
+## v1.1.0 收录范围
+
+[发布记录](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.1.0) · [与首版比较](https://github.com/lzq49775-lgtm/theory-records/compare/v1.0.0...v1.1.0) · [权利与引用](RIGHTS.md)
+
+| 章节 | 增量 | 复核边界 |
+|---|---|---|
+| [01](01-transport/) | 混色六色引理、共同匹配与前缀装填 | 联合重建 48 份 Lean 文件，核对 276 条定理声明及公理依赖。完整算法复杂度仍需书面论证 |
+| [02](02-coherence/) | 十一态任意读数的主导性排除，新增相干比区间 [1.29, 1.35] | 重跑整数区间证书。更高区间与更少状态数使用已有证明 |
+| [06](06-heat-split/) | 串联长度转折、逆流网络的双端结构和最低温升临界值 | 重跑临界点及两种切换形态的分离证书。其余推导与各配套输出单独列示 |
+| [08](08-rectification/three-bands/) | 三温区拓扑增益上确界 | [先前单独提交](https://github.com/lzq49775-lgtm/theory-records/commit/f33a9a7eb1a8be49af07721ebd04984dbf2f514c)原样纳入 |
+
+重建和数值复算均针对表内所列范围。未对全库做统一形式验证。后续引用请同时注明相应章节中列出的原始来源。
+
 ## 首版之后的补充
 
 **2026-12-27 · 第 08 章 · [三温区同表拓扑增益](08-rectification/three-bands/) · [提交历史](https://github.com/lzq49775-lgtm/theory-records/commits/main/08-rectification/three-bands/)**

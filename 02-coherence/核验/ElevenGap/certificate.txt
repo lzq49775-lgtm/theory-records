@@ -1,0 +1,41 @@
+geom.py 11ce172792b8d18ccf512609719da29f55c6cb7d3091129dd090ab1b1f59c0b3
+matrices.py 513609c55dbff9db9b7a5f606816d9d6cb1bcf1719762526c5936de579766032
+transverse.py 72a99a8be8041d896c5c02dd1defe2130fe111c354d904a6439812ab4bb7519a
+paired.cpp fd07ffb7b6150818092bf5e1f6a8eb66b0a4676abb14dbee1b38ae830109e672
+exterior.cpp 5b28986608843a15620891db89265a46b1b7063a5f7ba17ea4bba86bf366a7b6
+../DominanceLower/verify.py d18ea6d445aeea5d6eba5905abda2a3acc814674bd6515c5bffccb73930d30c6
+../TenState/interval.hpp 56e60259feca8cbbbeb22e13823ad3ae6ab9ebb701eed21a45c4393bcb7752f0
+Python 3.13.5
+g++ (Rev5, Built by MSYS2 project) 16.1.0
+Trace 61/5 8023/500 [[1, 0, 0], [2, 0, 0], [4, 0, 0], [6, 0, 0], [9, 0, 0], [19, 0, 0], [46, 0, 0], [46, 0, 0], [49, 0, 0]]
+Angle 3 [1, 0, 0]
+Angle 4 [3, 0, 0]
+Angle 5 [7, 0, 0]
+Angle 6 [16, 756, 0]
+Angle 7 [26, 1236, 0]
+Angle 8 [48, 1947, 0]
+Angle 9 [174, 0, 0]
+Angle 10 [38, 0, 0]
+Angle 11 [30, 0, 13]
+Fourier 6 C^2 upper 22342 sine upper 86603
+Fourier 7 C^2 upper 32924 sine upper 78184
+Fourier 8 C^2 upper 55767 sine upper 70711
+Pair matrices PASS
+PASS transverse 7: edge <= .57, C=.574, A=2.85, q=.9
+params.txt e248c2ad37625f901d229ae28a98c62228bda047c851696eaef59d1faa6452f5
+n=6 band=1290 vclass=0 cumulative nodes=134 accepted=73 min=35684902 depth=5
+ n=6 band=1290 vclass=1 cumulative nodes=420 accepted=222 min=35684902 depth=7
+ n=6 band=1290 vclass=2 cumulative nodes=13680 accepted=6685 min=412721 depth=17
+ n=7 band=1290 vclass=0 cumulative nodes=15006 accepted=7510 min=180967 depth=17
+ n=7 band=1290 vclass=1 cumulative nodes=88810 accepted=44419 min=12223 depth=28
+ n=7 band=1290 vclass=2 cumulative nodes=92402 accepted=46222 min=12223 depth=28
+ n=7 band=1300 vclass=0 cumulative nodes=101196 accepted=50626 min=12223 depth=28
+ n=7 band=1300 vclass=1 cumulative nodes=156788 accepted=78429 min=12223 depth=28
+ n=8 band=1290 vclass=0 cumulative nodes=4706 accepted=2361 min=1474451 depth=17
+ n=8 band=1290 vclass=1 cumulative nodes=81288 accepted=40660 min=40453 depth=22
+ n=8 band=1290 vclass=2 cumulative nodes=158986 accepted=79398 min=40453 depth=23
+PASS signed pairs, including chi=0 and both signs of the target
+For n=7 vclass=2 and negative target, run exterior.cpp.
+n 7 visits 40535 accepted 16444 extended subintervals 69475 margin units 297474
+PASS exterior branch
+PASS 11-state interval certificate for 1.29 <= rho <= 1.35

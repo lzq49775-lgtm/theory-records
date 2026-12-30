@@ -1,0 +1,11 @@
+Reviewed 0 fraction adjacencies.
+PASS branch.typ 946 equations, reviewed: ["max_<h≥0, F'_<h> (1)≥u>", 'min_<G(μ)≥y>']
+Reviewed 1 fraction adjacencies.
+PASS revision.typ 547 equations, reviewed: ['e^<|z_<2>|>']
+Reviewed 9 fraction adjacencies.
+PASS supplement/en.typ 1774 equations, reviewed: ['e^<−α_<i> (z)>', 'e^<−2(n−2)u>', 'q^<−(m−1)>', '∑_<j=0>^<min(k,i)>']
+Reviewed 1 fraction adjacencies.
+PASS outlet.typ 943 equations, reviewed: ['∫_<min(p,g_<i>)>^<max(p,g_<i>)>']
+Reviewed 3 fraction adjacencies.
+PASS ../07_Coherence/note.typ 486 equations, reviewed: []
+Checked 4696 math nodes.

@@ -1,0 +1,2 @@
+N through third order and 4 exponential moments: 41 arguments
+two original tests, value/gradient/Hessian inclusions: 120

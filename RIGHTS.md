@@ -2,13 +2,21 @@
 
 **Academic contribution, citation and reservation of rights**  
 **Record maintainer** · [lzq49775-lgtm](https://github.com/lzq49775-lgtm)  
-**Release** · [v1.0.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.0.0)
+**Release** · [v1.1.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.1.0) · [首版 v1.0.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.0.0)
 
 ## 公开目的与归属
 
 本研究记录公开各章所列的方法、命题、证明、反例及计算证书，以便读者检验、引用和比较。使用本记录中的研究贡献时，请引用具体章节、版本与提交，并按各章注明原始问题、既有方法、数据和先例的来源。欢迎提交可核查的先例、更正和反例。
 
 维护者账号标识本版的整理与发布责任。论文作者、贡献分工、合作方和单位权益须按实际贡献和适用约定确定。推导、编程、核验、整理与写作均使用过 AI 辅助。材料未经外部同行评议。个别文件中提及的复核指研究过程中的检查。
+
+## 学术引用与版本追溯
+
+引用第 01、02、06、08 章的本次补充时，请写明具体定理或算例，并给出 [v1.1.0](https://github.com/lzq49775-lgtm/theory-records/tree/v1.1.0) 对应的文件路径和完整提交号。沿用已有结果、软件或数据时，请同时标明原始出处。引用本合集时可使用以下格式。
+
+> lzq49775-lgtm (maintainer). *Theory records in thermal transport, stochastic thermodynamics and optimization*. Version 1.1.0, 2026. https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.1.0
+
+公开时间以各次实际提交和发布记录为准。第 08 章三温区结果已在本版发布前单独提交。请勿将新版发布日期视为所有结果的首次公开日期。
 
 ## 权利范围
 

@@ -1,0 +1,4 @@
+n=10^9. Donor stages 999999117 receiver stages 883
+Matched receiver s in (0.9999727492,0.9999727494)
+Two-rise donor limit > 579.54, every single-rise donor < 576.17
+PASS. Exact fractions. No claim of optimality for the two-rise example.

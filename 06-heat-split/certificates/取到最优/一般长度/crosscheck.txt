@@ -1,0 +1,19 @@
+PASS. 220 rational recurrence checks for donor, derivatives and receiver.
+PASS. 300 exact hot-inlet vs four-state checks, including donor slope (41).
+n              even j        (ell*n^(1/3)-G_I)/n^(1/6)  (G_I-G_T)*n^(1/3)
+10^6                  88             0.3418832                0.1729865
+10^12               8820             0.2441974                0.1727633
+10^18             882070             0.2337576                0.1728859
+10^24           88206964             0.2327062                0.1728979
+10^30         8820696384             0.2326010                0.1728992
+Predicted trial limits:               0.2325893                0.1728993
+Trial pairs only. These are not certified maxima.
+n              even j        G_trial - ell*n^(1/3) + C*n^(1/6)
+10^6                  86            -0.4491701
+10^12               8800            -0.4228401
+10^18             881860            -0.4201912
+10^24           88204870            -0.4199270
+10^30         8820675452            -0.4199006
+10^36       882069429084            -0.4198980
+Predicted trial limit:              -0.4198977
+Trial pairs only. These are not certified maxima.

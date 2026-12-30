@@ -2,13 +2,20 @@
 
 **Theory records in thermal transport, stochastic thermodynamics and optimization**
 
-[贡献与公开记录](PRIORITY.md) · [v1.0.0 引用格式](CITATION.cff) · [权利与署名](RIGHTS.md) · [v1.0.0 发布页](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.0.0)
+[贡献与公开记录](PRIORITY.md) · [v1.1.0 引用格式](CITATION.cff) · [权利与署名](RIGHTS.md) · [v1.1.0 发布页](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.1.0)
 
 This collection publishes research drafts, mathematical arguments, Lean sources and computational certificates. Each chapter states its assumptions, relation to earlier work and verification limits. The collection is maintained by [lzq49775-lgtm](https://github.com/lzq49775-lgtm). The drafts used AI assistance and have not undergone external peer review.
 
-## 研究目录
+## v1.1.0 新增结果
 
-**第 08 章新增三温区定理。** 同一材料表上，先将任意有限网络的整流比上确界与串并联最优值相比，再跨表取上确界，得到 $C_3=3$。三种材料和三个等宽温区即可任意逼近这个值。[证明](08-rectification/three-bands/proof.md)与[独立复核](08-rectification/three-bands/review/)均在 v1.0.0 之后加入。引用此项请注明第 08 章、`three-bands` 目录和所用提交的完整 SHA。
+- **固定费用运输**　[27 页研究稿](01-transport/05_Matching/output/pdf/TieredTransport.pdf)及[六色引理与装填证明](01-transport/05_Matching/六色Lean/)把混色匹配、统计量控制和容量恢复连在一起。完整算法的复杂度与全局估计仍需结合书面证明阅读。
+- **振荡模态**　[十一态链的排除证书](02-coherence/核验/ElevenGap/)把任意读数下的相干比门槛降至 1.29。结论要求均匀稳态、双向支持和归一化熵产不超过 1。
+- **换热分流**　[串联台数与最优结构](06-heat-split/certificates/取到最优/一般长度/)和[约束冷出口温升的逆流网络](06-heat-split/output/pdf/BranchFrontier.pdf)采用不同的换热模型。后者还给出了[初始直线段消失的临界值](06-heat-split/certificates/临界下限/)。
+- **热整流**　[三温区证明](08-rectification/three-bands/proof.md)首次纳入带版本号的发布包。同一材料表内比较任意有限网络与串并联最优值，再跨表取上确界，得到 $C_3=3$。
+
+[版本与证据范围](PRIORITY.md) · [学术引用与权利声明](RIGHTS.md) · [校验清单](SHA256SUMS)
+
+## 研究目录
 
 各章给出命题、推导、先例和复核入口。下表中的最优值只在相应模型和目标下成立。标题链接通往各章，最右列可直接查看关键证据。
 

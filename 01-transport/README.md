@@ -28,3 +28,17 @@ python -B 05_Matching/局部取整/test_thirds.py
 ~~~
 
 研究稿，未经外部同行评议。引用时请列出题名、所用算法、仓库版本和提交标识，并注明各原始文献。记录维护者为 lzq49775-lgtm。权利范围见[仓库声明](../RIGHTS.md)。
+
+## 从混色匹配到装填矩阵
+
+[英文稿 PDF](05_Matching/output/pdf/TieredTransport.pdf) · [Typst 源码](05_Matching/transport.typ) · [联合证明](05_Matching/六色Lean/TransportLink.lean) · [复算方法](05_Matching/六色Lean/README.md)
+
+[确定化](05_Matching/确定化Lean/)将局部分布接到一个共同的匹配。[六色引理](05_Matching/六色Lean/)给出了这一步需要的图论条件。[容量恢复](05_Matching/容量Lean/)据此前缀条件构造装填矩阵。联合重放覆盖 48 个 Lean 文件中的 276 条定理声明，含依赖和辅助引理。全局费用消元依赖两项估计，形式化覆盖范围见各定理的前提。
+
+在仓库根目录用 Lean 4.19.0 的 Lake 执行以下命令。根目录配置只准备这一组检查所需的 Mathlib 库。其他章节仍使用各章的独立配置。
+
+~~~sh
+lake update
+lake exe cache get
+python -B -X utf8 01-transport/05_Matching/六色Lean/check.py
+~~~

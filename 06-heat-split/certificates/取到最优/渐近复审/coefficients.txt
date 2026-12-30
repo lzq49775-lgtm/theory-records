@@ -1,0 +1,9 @@
+PASS. Physical-parameter gradients and Hessian.
+PASS. Scaled matching equation and secant through second order.
+PASS. f0/f1 derivatives after scaling v=r*x.
+PASS. L(1), L'(1), L''(1): 4594/6885 - 5333*sqrt(2)/6885 5656/11475 - 9779*sqrt(2)/22950 -232217/114750 + 13639*sqrt(2)/8500
+q = -2349/850 + 12797*sqrt(2)/7650 ~ -0.39781817546555590333
+Phi_2 = 8113/6885 - 7781*sqrt(2)/6885 ~ -0.41989770934278178282
+beta = 27*sqrt(920/243 - 640*sqrt(2)/243)/50 ~ 0.13373101397006979443
+c = -25506/2125 + 43931*sqrt(2)/6375 ~ -2.2572837633549115939
+PASS. Continuous crossing offset. Integer rounding needs the analytic proof.

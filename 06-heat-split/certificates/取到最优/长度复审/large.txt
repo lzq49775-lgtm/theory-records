@@ -1,0 +1,4 @@
+Every integer n >= 100000000 both budgets, 3200 rational rectangles.
+Two-rise D witness > 0.57624 n^(1/3) - 0.4
+Every single-rise D < 0.57617 n^(1/3) - 0.4
+PASS. No estimate of the first transition.

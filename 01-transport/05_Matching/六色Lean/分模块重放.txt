@@ -1,0 +1,380 @@
+Mathlib manifest c44e0c8ee63ca166450922a373c7409c5d26b00b
+Mathlib checkout c44e0c8ee63ca166450922a373c7409c5d26b00b
+check.py SHA-256 c28e1f140baa739765424abef70ec8cbd986098a417ee1b58b1bd4ce3044f88f
+SixGraph.lean SHA-256 bd45c5378e8ebba2dfb8202dc25dd5324baaae8be84b58544e723a24745e20d4
+PeelCore.lean SHA-256 2d07f9e7b14b481188a8a7fa9f0bf1a2dda2dd47c25d6491a02290017d7d1160
+PeelChance.lean SHA-256 092130c344fff3b37635e41087a79c92a62e24efeaecf822132f30ad429c1b0e
+SixIncidence.lean SHA-256 2e38aec8406a576735a42f0d08c0a810ba904c2b9e3857a4cad7788e72c8aa66
+SixBrooks.lean SHA-256 7925ae554c551ddd87cb235a95417457a7f6dfe1c5741019cd13030a4d19f385
+SixFano.lean SHA-256 2018e8b7460cfa74b456e439ac4a4eca55069ae1ec9c68f80b30bc29d8392883
+PeelRun.lean SHA-256 29102e2e4bf2e0af052ef52aa8b3742da5099b7bbe333ff6c0c647ec79e0606c
+PeelNet.lean SHA-256 772cac2d195b70d28a83f8c0e3d6d9516c46afc308b857bccca7b9b9454c4dfa
+PeelDegree.lean SHA-256 7a925e6f0c08ae25b17eba4b45e6fbe86fa4cb4758ea498fbb2b6b5ce294ce43
+PeelRank.lean SHA-256 ef510c64e416a267891328a157a60d15c392b3a9fecf1d7c2215893938c2a03e
+PeelBound.lean SHA-256 4280bf54e5cf3e3abf3277607d689737b2d5a8fd37f1270137d2c25d38d2c0c3
+PeelCompress.lean SHA-256 86b80c3b7e9b9aa5e3aa6fc31e7dd4efe05da0e7aaf157a5ef26873c34428268
+PeelSlack.lean SHA-256 f0eab1fa9ed49f68001c2dd3b92f4bbe7c2aa383de80fd150beff96e4a81b847
+PeelMain.lean SHA-256 3e8b73c901b3d4a44d4c1c25527a0822d3a69521cf36b0a82f2e7911e5fdf9c7
+PeelExtend.lean SHA-256 483591aa1f060f0f63bd82fc154fe88f60bc7df5e5cb9da71bc458c5ce76bf3b
+PeelJoin.lean SHA-256 d5fb915a9ea432a5a5170135e159f456fbc40cb11082671c2342f62f37e5190c
+FixRegular.lean SHA-256 f8570defbc1eb393f35a2a9fac016928cab972efc98fa645494b3edea50830d9
+PeelColor.lean SHA-256 0a06416e7829d30379caab8de07eee434510cbe6a45a8d459b0ba5cc0408f742
+FixHalf.lean SHA-256 ed1442c4979e3893cd57fff767154f0b64ea4c7251fa056eb3243b8a96f41e3d
+PeelLocal.lean SHA-256 961af4d951e14804f6dda224ad8883837e6514f6f7edde7a6537127c5196357a
+FixBlocks.lean SHA-256 7c8107cb3a574335c201fbd73dabc86ce05783c5831906ed59a873412a33236f
+FixProduct.lean SHA-256 7f722a0d1178c64dc7cbe583fc7b5cc337579b5397ae4aa25528aae73ab526e9
+FixIndependent.lean SHA-256 9c7b0f5fa37eeef028e6eb8e5b0407e5cacde33fe20a187d1925089efb3b7d6f
+FixSupport.lean SHA-256 1c2c96193f02f7c16ff9ea76b8ab871715f1775fe3d38ebfe85e3a4e905bb48c
+FixAffine.lean SHA-256 81cc1930aecf0df64277e1466f1ad0e5a2bea38db15b04bfa8d57ab30849c584
+FixPalette.lean SHA-256 bd415fc14c94142f6af8c70209d15834957d3420c01f35c694ad9de7e44fe65b
+FixRound.lean SHA-256 ba1b49c9bc8b8d7ac68ef41f99df21219283822316506b193397b447d1a34da5
+FixSeed.lean SHA-256 8f64d878cea439c01868f83fdf52dd56652fc3c9b4792800e1d17c5e213bf2ba
+FixToss.lean SHA-256 06843ce9c62ce807fee5766b28f14cded65ca8fd2678402c9ed2ef3bc39a1129
+FixBuild.lean SHA-256 eea6a4d23e524dfec40d289e6de38f49686912a372fa410cf098ea89851cf190
+FixBridge.lean SHA-256 2ee44ed5b1080bc649852402fa724d82200e23dcf65cd226ff05a8db8e0d345e
+FixCombined.lean SHA-256 53416b5d0582cfcda9273511ed1b01bd4011ff06319fb476c5fac59ebaddf3cf
+FixTight.lean SHA-256 82e8128c060ff0acb1071ebe2b34775cb9661b69cad376b69090e4635c289805
+FixRemainder.lean SHA-256 7ea7b4572b3ae919513fd51a262290f01686ec0e348e9152778af7ad1cfa95bb
+FixSigned.lean SHA-256 5e44ec4b3b2b87ca334f79f0bc7d76371fe0191651921e58f4ee540210a00a05
+TiltBase.lean SHA-256 81176c60dfb16116c641f1e9c369ae2e1a615ea08e0b04e2f9da407d29eff043
+TiltStar.lean SHA-256 12f75a51629e22cac6d84de545f407d7d74a10b38b3ebdf8e5adc85f5c0bb8d3
+TiltLoss.lean SHA-256 de4f4e20ace59366888ba2032df72cea72ad5f3a4498663983ee69914ae39a11
+TiltRecover.lean SHA-256 607377debe06ddd99ed59608bd5004367fb6b2bd679041487927fe015640ea33
+TiltCost.lean SHA-256 48bfa0bf0497cac0ee563da80a4878b87ec3e7aa875dece7fe32b9b241b3ea1f
+TiltTop.lean SHA-256 edbc1522a6f5fa6025aa0195cb5b5fb8b37478f323e328b54d2cd200aed8fde6
+TiltFlow.lean SHA-256 a343e882c49b0e39d855ec0f0343382607e3ac89b4697e4f1565934b694f552b
+TiltMain.lean SHA-256 4d6a0ee554a1320eb9641b19170491fa777a2fa3cffcb7abe36c3a51f6e6854a
+TiltSigned.lean SHA-256 b439038f1ffc94851fddef49a3cdfef602058df262123055146f020feba81072
+TiltRows.lean SHA-256 aae0e626b4478d706591bb1284602d592e73045649649ad9a8b49dd60f674da8
+TiltJoint.lean SHA-256 1068178c467b2d260d0e3b33e287c679e96d8e6e4318b72b3ac8dcb712e55148
+TiltRatio.lean SHA-256 dedb87224ee8c6776c71fa64d9b4f65808768c7dce1ccc17da72581f1e1acadf
+TransportLink.lean SHA-256 374a291ed753af1c8fc78dc35bddf0501960b1d2cfeab0157bebeb291762a335
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Flags -j2 -DwarningAsError=true. No project-local olean used as initial input.
+Cold rebuild, separate modules.
+Audited SixGraph.lean SHA-256 c01a2144b08e854cfc64175d566a18528df5963679801ad52bfa01445283456b
+'Six.mem_nb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.nb_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.Proper.sub' depends on axioms: [propext, Quot.sound]
+'Six.unused' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.recolor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.split_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.join_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.align' depends on axioms: [propext, Quot.sound]
+'Six.paste' depends on axioms: [propext, Quot.sound]
+'Six.force_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited PeelCore.lean SHA-256 58d18f029997f684672c9fb0228352a924bccfaacee26e5f29cc53965ee15eab
+'Peel.sum_mon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.mem_star' depends on axioms: [propext, Quot.sound]
+'Peel.star_mon' depends on axioms: [propext, Quot.sound]
+'Peel.mem_hood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.hood_mon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.mem_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.Feas.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.Feas.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.union_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.closed_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.mem_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.step_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.low_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.batch_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited PeelChance.lean SHA-256 5388f300a06abf8e974cacc65598e27b127a1eaa1ea935f4dbb122f04c469b41
+'Peel.Assigned.le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.Assigned.union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.Assigned.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.coin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.toss_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.toss_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.toss_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited SixIncidence.lean SHA-256 a9117f0cfaa71d77a4cd335d4626c1cc2d12fe73870ef8ca5f28510aa4c6c7de
+'Peel.incidence_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.clash_sym' depends on axioms: [propext, Quot.sound]
+'Peel.clash_no' depends on axioms: [propext, Quot.sound]
+'Peel.star_without' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.few_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.count_others' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.clash_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.Seven.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited SixBrooks.lean SHA-256 05332a89b830e2a061c3cff537fd1369034d36c17d9e5b5bb005486ffbe35702
+'Six.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited SixFano.lean SHA-256 35591386f6e54bb77a5ee6915d05f4b91544abeba0b25236e9cda2a58b155308
+'Peel.Seven.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.cross_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.cross_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.cross_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.Seven.disj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.Seven.no_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.sixGeneral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.sixColor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited PeelRun.lean SHA-256 fcd2dc993692425bb6b24b969dd1845a1d116ce69cdb166edcfadc3bc5ce26f5
+'Peel.OrderOK.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.OrderOK.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.OrderOK.discard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.one_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.stop_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.run_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.run_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.two_rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited PeelNet.lean SHA-256 5a661e83a512af4357edd68b8153d1481564d247a59e245249972311670bbeb5
+'Peel.ball_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.ball_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.center_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.closed_or_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.ClosedIn.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.back_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.back_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.residual_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited PeelDegree.lean SHA-256 d11938a87eb5313d8ab7e25ae5c0031b7a5a770157038668dff02ec03ed2318e
+'Peel.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.incidence_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.tight_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.trim_sub' depends on axioms: [propext, Quot.sound]
+'Peel.trim_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.trim_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.high_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.spoil_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.clean_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.clean_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited PeelRank.lean SHA-256 f564dff11a5527e4deb5bab3a67bd9fa77ed0ecbb8a970c1d8103ad9f28cb1c4
+'Peel.Full.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.Full.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.Full.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.support_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.row_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited PeelBound.lean SHA-256 0dcb54c2be3a16c5e1d73c4cc27250b9525c4eb9db1908d278f22361874bac10
+'Peel.high_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.spoiled_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.mass_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.union_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.layered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.from_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited PeelCompress.lean SHA-256 7f21014d4a1a044c086fe69b50851918ac02cc9c2944c5af2877ed6d528cca67
+'Peel.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.delete_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.basis_compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited PeelSlack.lean SHA-256 b34718425fb090ec698f2c2cc08dddb8ba2f826fb3079824d45a0cbb13079e38
+'Peel.aug_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.aug_stat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.start_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.start_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.aug_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.rebuilt_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.rebuilt_stat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited PeelMain.lean SHA-256 e12f84ac5c66ed5956e26e5c6f6026ec3d794a0550d2706e090d33b727fc02cc
+'Peel.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.moment_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.structural' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited PeelExtend.lean SHA-256 825fab17243f8371a6b73bec776194d21e5baa27a6d3db772e0f17b5b6cfad51
+'Peel.Matching.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.Assigned.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.batch_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.OrderOK.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited PeelJoin.lean SHA-256 ecf82348b1fa33a27dc5564214fa80babe57c6c322aea7e37cfac2ab4d9600d4
+'Peel.join_mass_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.join_mass_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.HasHalf.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.SmallCore.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.SmallCore.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.from_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited FixRegular.lean SHA-256 160a63e9dd0c49fca077629c3a2e86734429760971f58e494a5d181594789336
+'Fixing.mix_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.mix_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.Six.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.Six.uniform_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.residual_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.residual_feas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.flat_of_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited PeelColor.lean SHA-256 6667df6b18c3e1c83f0036b81b5d409c4eef265d0665084815bc6b6406e7dcaa
+'Peel.Degree.sub' depends on axioms: [propext, Quot.sound]
+'Peel.Degree.hood_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.Degree.color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.OrderOK.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited FixHalf.lean SHA-256 e0ba155f5cc2dc12c47464403a421e7f676d41642010806409fa51d1a0195b17
+'Fixing.restore_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.transfer_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.transfer_six' depends on axioms: [propext, Quot.sound]
+'Fixing.Colorable.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.core_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited PeelLocal.lean SHA-256 d18c326505380c940bc58320d74e595ee0075081840b0a7868a018d90f05ea1b
+'Peel.Degree.ball_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.ball_mon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.ball_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.Uses.bidirectional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.times_and_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited FixBlocks.lean SHA-256 df0e924d12ffcf23155ce4725c734dbdb7fc05ea09536a7dcf050a46808bc3af
+'Fixing.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.Partition.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.Partition.fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited FixProduct.lean SHA-256 1ab37804e4750893308e4a9deab56458ff52c1ddbb918c8a0f6a3b29a18b35f7
+'Fixing.Good.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.Good.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.Good.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.swap_twice' depends on axioms: [propext, Quot.sound]
+'Fixing.swap_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.avg_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited FixIndependent.lean SHA-256 65e85cf8b0fa1b16cb8b760bfcbaace887f8b5607dc811800bc83f882f2ac654
+'Fixing.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.good_coin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.coin_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited FixSupport.lean SHA-256 36c76b023ffaeb1b7a15b5c4bdf6c81dede9f047ffdfa4bb3ec196330e7f7e45
+'Fixing.edited_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.mass_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.total_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.sparse_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.single_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited FixAffine.lean SHA-256 96ea376bacdbaa97b19eff5832f5e5fcd7288e3961e3c7c9701047b1dc59d565
+'Fixing.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.linearize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited FixPalette.lean SHA-256 caaf837d21da8a528f9fecadb5bd397e1dfa379390607578f912423af1279391
+'Fixing.neighbors_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.paint_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.paint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.freeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.all_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited FixRound.lean SHA-256 670abc33923275218f15f7f8b5fc3c001a443856fd6d029768a44bd5ec3f1412
+'Fixing.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.supported_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.fixed_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.clean_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.round_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited FixSeed.lean SHA-256 c5a355b6b52bcd22bf8dc9dbd370c1168b7955d20c82e794952aa0918a8d6820
+'Fixing.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.decode_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.decode_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.seed_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited FixToss.lean SHA-256 792fe79f92e186b2e3da02180265622518891c40448e03a533e0ba7940e16203
+'Fixing.Sim.assigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.Sim.unused' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.old' depends on axioms: [propext, Quot.sound]
+'Fixing.fresh' depends on axioms: [propext, Quot.sound]
+'Fixing.tossed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.toss_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.old_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited FixBuild.lean SHA-256 f2a8c206e6f5b11e179e4502ff6d02513672188e143f8e13bf609e011ae28c45
+'Fixing.Sim.vacancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.Sim.insertOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.build_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited FixBridge.lean SHA-256 b4b888c54faba541f07ca876fa312660ceba33910c9e9a197d656d28bb482464
+'Fixing.Sim.read_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.Sim.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.round_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited FixCombined.lean SHA-256 82af40f8da0590d5a0a6ddc0900c25ed802d04adf457dd1ad7037820421e13c9
+'Fixing.add_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.from_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited FixTight.lean SHA-256 7e9920a215e98266ad93be27a4cdedc798466ca37d0084a596292965286ac0c5
+'Fixing.layered3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.simulate3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited FixRemainder.lean SHA-256 3fc3b369c491d77e4ca990502b0d9e7bebebeeebf82a3b8aa8ad7443b1dda7ff
+'Fixing.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.Sim.residual_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited FixSigned.lean SHA-256 713932d484b1526c4b69d9d8abbbb7e08acd4d4d2f8b95555d8b7a2248c3c475
+'Fixing.removed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.removed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixing.from_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited TiltBase.lean SHA-256 86fb965d05c8188bcb8098bb160cd1b4ed6d559d770062af3420bc5278ae1a7d
+'Tilt.mark_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.mark_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.mark_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.choose_knot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited TiltStar.lean SHA-256 01c19b63d6260c8d5ecce35ba54f335f700a11ecbba2257e50b5b72b84f2c344
+'Tilt.dot_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.dot_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.dot_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.dot_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.total_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.total_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.mem_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.mem_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.slope_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.mark_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited TiltLoss.lean SHA-256 dffc040468fc940b0485a47c4582374649fa4ce399a06d6e6d69fdd04983ccdd
+'Tilt.two_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.d_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.z_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.saved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited TiltRecover.lean SHA-256 44590048eb8363106e920fcf97fefc069aa57d32082f9fbfc21b8588e5258fb1
+'Tilt.one_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.rem_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.rem_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.quota_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.from_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited TiltCost.lean SHA-256 213f2463bde82b99d302c46ede07260383eb648cc9824577fa94b0977ee519d7
+'Tilt.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.pay_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.price_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited TiltTop.lean SHA-256 8a5fc8cf73fa4add43a2c9a110f672d52c1bd47d00ea398977bb6b8c0e84314b
+'Tilt.pref_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.pref_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.pref_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.pref_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.sort_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.sorted_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.top_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.to_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.ceiling_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited TiltFlow.lean SHA-256 529131f13434bb02057b60490c2880b1255f93b3d16a2c2249b7ad25aefe3acd
+'Tilt.flow_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.col_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.window_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.flow_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.row_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.col_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.prefix_used' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.one_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.extras_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.internal_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.extra_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited TiltMain.lean SHA-256 6ede7d1c1b62d9af9a2d8600615099ba32e5d2016b72d851f7303b87143b92c1
+'Tilt.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited TiltSigned.lean SHA-256 67d4078affaa6343c512dbd48ec49e19a414418421c6d34bc79c0832dfd64880
+'Tilt.half_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.ind_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited TiltRows.lean SHA-256 08407ddff1931a74b451e0c040c68b06d04d5f9a5610e736c96615a7fd9443dd
+'Tilt.difference_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.first_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.actual_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited TiltJoint.lean SHA-256 f2744cd5b90a00a106e40652e4b8284a92852fe918c355278f53fedd9b15dda4
+'Tilt.graph_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.signed_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited TiltRatio.lean SHA-256 547742008dc26c850b3e92f1c6f2a29432a1b42c42ff5e12e7a9c4b864b79c7f
+'Tilt.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.explicit_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited TransportLink.lean SHA-256 5e804719c0d30331a97ce86ed6dfac619be4908f2cf1ea8bfb6d6ad74e75c676
+'Verified.colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verified.signed_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verified.rounded_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verified.mixed_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. 276 theorem declarations in 48 Lean sources.
+Only propext, Classical.choice, Quot.sound allowed.

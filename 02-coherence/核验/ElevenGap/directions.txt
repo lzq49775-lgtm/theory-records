@@ -1,0 +1,14 @@
+Trace support 17/2 259/20 [[1, 0, 0], [2, 0, 0], [4, 0, 0], [6, 0, 0], [12, 0, 0], [18, 0, 0], [29, 0, 0], [38, 0, 0], [127, 0, 0]]
+rho 1 excess over affine bound 13/3600
+rho 925/774 excess over affine bound 91361/1078336800
+Trace support 61/5 8023/500 [[1, 0, 0], [2, 0, 0], [4, 0, 0], [6, 0, 0], [9, 0, 0], [19, 0, 0], [46, 0, 0], [46, 0, 0], [49, 0, 0]]
+rho 925/774 excess over affine bound 91361/1078336800
+rho 129/100 excess over affine bound 83/200000
+Eleven-state S 10988086755 10988086756 units 1e-9
+All directions, upper envelope 2075160053 2075160054 units 1e-9
+S_9 10681890511 10681890512 units 1e-9
+M_9 3963660160 3963660161 units 1e-9
+S_10 11471459601 11471459602 units 1e-9
+M_10 4422291236 4422291237 units 1e-9
+Two-cycle interpolation, lower bound 2141518075 2141518076 units 1e-9
+PASS low-rho direction bound and obstruction

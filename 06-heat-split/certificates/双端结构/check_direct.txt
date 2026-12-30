@@ -1,0 +1,4 @@
+Two primal optimizations per network. Full cap 899 interior 1957 beats pair 532
+Worst absolute discrepancy 5.6e-17
+K=.44 retention 0.99950576138942 transition candidate 0.40856853317771
+PASS numerical consistency checks. Global claims need separate proofs.

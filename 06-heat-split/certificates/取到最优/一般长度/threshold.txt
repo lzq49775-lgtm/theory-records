@@ -1,0 +1,3 @@
+PASS. Rational inequalities for the two-parameter formula at n >= 10^36.
+Analytic proof required. No claim of a first threshold or of exact rounding at this n.
+PASS. n >= 10^8 witness. Six polynomials, 828 positive Bernstein coefficients.

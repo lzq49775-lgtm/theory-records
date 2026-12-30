@@ -31,3 +31,11 @@ python -B 核验/SmallNetwork/verify_network.py 08_Dominance/witness19.csv
 [Ma、Zhang、Gu](https://arxiv.org/abs/2611.38858)已研究任意振荡模态的非线性熵产界与均匀环取等。[He 的定理 1](https://worldresearchstate.com/research/papers/WRS-P009253/v/1/paper.pdf#page=2)讨论固定平面读数的对偶问题。[Balfagón 的定理 D](https://zenodo.org/records/25583779/files/Markov_rings_complete.pdf#page=3)覆盖特定单环子类。此处重点是允许所有有限网络时的归一化精确值与全部取等网络。未确认全球首创性。
 
 研究稿，未经外部同行评议。引用请列出题名、版本、提交标识和相关先例。记录维护者为 lzq49775-lgtm。见[仓库声明](../RIGHTS.md)。
+
+## 十一态的相干比门槛
+
+在不可约、双向支持、均匀稳态的十一态连续时间链上，取振荡特征值 $-r+\mathrm i\omega$，其中 $r,\omega>0$。若 $\omega/r\ge 1.29$ 且 $\sigma r/\omega^2\le 1$，则存在衰减更慢的非零模态。由此可排除指定振荡在非零谱中并列或严格主导。十一态的一般情形在 $1\le\omega/r<1.29$ 仍未解决。
+
+[新证区间与推导](核验/ElevenGap/) · [交叉核对](核验/Gap129Review/) · [更高相干比区间](核验/ElevenState/High.md)
+
+在本章目录执行 `python -B 核验/ElevenGap/replay.py` 可重放新增区间的证书。环境需提供支持 C++17 的 g++。

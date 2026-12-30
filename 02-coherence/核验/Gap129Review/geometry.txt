@@ -1,0 +1,14 @@
+PASS scalar inequalities
+angles 3 [1, 0, 0] [1, 0, 0]
+angles 4 [2, 0, 0] [3, 0, 0]
+angles 5 [4, 0, 0] [7, 0, 0]
+angles 6 [6, 0, 0] [17, 1561, 0]
+angles 7 [9, 0, 0] [29, 2860, 0]
+angles 8 [19, 0, 0] [52, 3972, 0]
+angles 9 [46, 0, 0] [173, 0, 0]
+angles 10 [46, 0, 0] [38, 0, 0]
+angles 11 [49, 0, 0] [30, 0, 13]
+PASS real Fourier forms 6 positive matrices 12
+PASS real Fourier forms 7 positive matrices 18
+PASS real Fourier forms 8 positive matrices 16
+PASS angular, pair and transverse constants

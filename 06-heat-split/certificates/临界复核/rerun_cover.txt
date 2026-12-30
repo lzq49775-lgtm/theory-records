@@ -1,0 +1,19 @@
+g++.EXE (Rev5, Built by MSYS2 project) 16.1.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+suffix slabs 100
+suffix slabs 200
+suffix slabs 300
+suffix slabs 400
+suffix: slabs 460, splits 191895, leaves 192355, max depth 42
+terminal cap
+terminal inner boxes 4, splits 502, depth 30
+terminal positive price
+terminal inner boxes 43, splits 6564, depth 38
+completed slabs 100
+completed slabs 200
+completed slabs 300
+prefix: slabs 310, splits 858156, leaves 858466, max depth 44
+PASS: modified outer cover with std::nextafter, enlarged rectangle and alternate split order.

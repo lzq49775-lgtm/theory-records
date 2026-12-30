@@ -1,0 +1,7 @@
+Exterior rectangles: 2404 max depth 22 {'decreasing': 305, 'excluded': 582, 'central': 59, 'increasing': 1458}
+Central rectangles: 43756 max depth 20 {'outside': 1206, 'core': 42550}
+J in [3.130,3.250] and [3.130,3.195] for v >= .12.
+J_hh > [0.0041,0.0041] J_hv in [0.18,0.50]
+5.35-18v < q < 6.45-22v; J < 3.195 + 1.8 max(0,.12-v).
+q in [2.75,4.46] q_h in [-0.18,-0.03] q_t > 0, 1 < x < cap.
+PASS. Type localization, strict h-convexity, mixed derivative and elasticity bounds.

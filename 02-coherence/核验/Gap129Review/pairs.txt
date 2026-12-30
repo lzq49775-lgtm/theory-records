@@ -1,0 +1,19 @@
+paired fd07ffb7b6150818092bf5e1f6a8eb66b0a4676abb14dbee1b38ae830109e672
+interval.hpp 56e60259feca8cbbbeb22e13823ad3ae6ab9ebb701eed21a45c4393bcb7752f0
+params.txt 11bc02feb781a0df5c7dbb80577312ddb2007865cbbb2b62d77d704f4ffdfb5d
+ n=6 band=1290 vclass=0 cumulative nodes=134 accepted=73 min=35684902 depth=5
+ n=6 band=1290 vclass=1 cumulative nodes=420 accepted=222 min=35684902 depth=7
+ n=6 band=1290 vclass=2 cumulative nodes=13680 accepted=6685 min=412721 depth=17
+ n=7 band=1290 vclass=0 cumulative nodes=15006 accepted=7510 min=180967 depth=17
+ n=7 band=1290 vclass=1 cumulative nodes=88810 accepted=44419 min=12223 depth=28
+ n=7 band=1290 vclass=2 cumulative nodes=92402 accepted=46222 min=12223 depth=28
+ n=7 band=1300 vclass=0 cumulative nodes=101196 accepted=50626 min=12223 depth=28
+ n=7 band=1300 vclass=1 cumulative nodes=156788 accepted=78429 min=12223 depth=28
+ n=8 band=1290 vclass=0 cumulative nodes=4706 accepted=2361 min=1474451 depth=17
+ n=8 band=1290 vclass=1 cumulative nodes=81288 accepted=40660 min=40453 depth=22
+ n=8 band=1290 vclass=2 cumulative nodes=158986 accepted=79398 min=40453 depth=23
+PASS signed pairs, including chi=0 and both signs of the target
+For n=7 vclass=2 and negative target, run exterior.cpp.
+PASS pairs 6 2^-72 units 28540143511298802902 {'R': 36, 'S': 6822, 'plans': 13370, 'A': 6685, 'X': 173}
+PASS pairs 7 2^-72 units 189296437559933901 {'R': 70, 'S': 78359, 'plans': 155055, 'A': 78429}
+PASS pairs 8 2^-72 units 2426594633687959053 {'R': 48, 'S': 79469, 'plans': 158796, 'A': 79398, 'X': 119}
