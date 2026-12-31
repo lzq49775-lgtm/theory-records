@@ -4,7 +4,7 @@
 
 © 2026 各相应权利人。维护者账号标识记录的整理与发布责任。论文作者、贡献分工、合作方及单位权益按实际贡献和适用约定确定。推导、实现、核验、检索和写作使用了 AI 辅助。新增研究稿未经外部同行评议。
 
-## 新增开放许可的逐文件范围
+## v1.2.0 新增开放许可的逐文件范围
 
 下表仅涵盖相应权利人有权许可的新增原创部分。路径相对于仓库根目录。每行只适用所列许可，两个许可不能任选。路径未列出的既有文件、第三方引文和外部依赖不因本表获得新许可。
 
@@ -30,7 +30,9 @@
 
 ## 学术引用与先例
 
-使用时建议注明版本、完整提交、具体定理或算例以及原始文献。该学术建议不增加许可条件。
+使用时建议注明版本、完整提交、具体定理或算例以及原始文献。该学术建议不增加许可条件。引用本次补充时可在以下记录后注明使用的章节与结果。引用发布包时另列[标签指向的版本提交](https://api.github.com/repos/lzq49775-lgtm/theory-records/git/ref/tags/v1.2.0)。
+
+> lzq49775-lgtm (maintainer). *Theory records in thermal transport, stochastic thermodynamics and optimization*. [v1.2.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.2.0), 2026. First public source for the three additions, [`f5a341fdc660dce70e474655ed535d8ec97fbd1c`](https://github.com/lzq49775-lgtm/theory-records/commit/f5a341fdc660dce70e474655ed535d8ec97fbd1c).
 
 - [第 01 章《两类预留的联合费用不等式》](01-transport/joint-comparison/Transfer.md)请区分联合引理（1）、条件推论（2）以及具体 Lean 声明。分层、双截止等既有来源见[章内说明](01-transport/joint-comparison/)。
 - [第 02 章有序行列式判据](02-coherence/ordered-determinant/)请注明十一态弱主导的假设、所用区间和旧版谱估计来源。

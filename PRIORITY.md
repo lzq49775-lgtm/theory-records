@@ -4,7 +4,13 @@
 
 本表记录本合集公开了哪些可检验的研究主张。[GitHub 首版发布记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/releases/tags/v1.0.0) 的 `published_at` 仅适用于 v1.0.0。后续补充另列，引用时请注明具体提交。各项研究的贡献以原文给定的假设、目标和证明为准。部分稿件提出的是待复核命题。记录维护者不据此代替论文作者署名。
 
-## 新增公开记录
+## v1.2.0 新增公开记录
+
+三项补充在本公开仓库的首次推送时间为 **2026-12-31 05:40:17 UTC**（北京时间 13:40:17）。GitHub 在此次推送后返回的仓库字段 `pushed_at` 与 `main` 分支头对应[成果提交 `f5a341fdc660dce70e474655ed535d8ec97fbd1c`](https://github.com/lzq49775-lgtm/theory-records/commit/f5a341fdc660dce70e474655ed535d8ec97fbd1c)。该时间只记录本仓库的公开行为。各项先例和旧版结果保留原始日期。
+
+[版本树](https://github.com/lzq49775-lgtm/theory-records/tree/v1.2.0) · [版本提交](https://github.com/lzq49775-lgtm/theory-records/commit/v1.2.0) · [相对 v1.1.0 的文件变化](https://github.com/lzq49775-lgtm/theory-records/compare/v1.1.0...v1.2.0) · [发布页](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.2.0)
+
+版本提交补入上述时间、引用元数据和校验清单。发布包的实际上线时间和对应提交分别以 [GitHub Release 记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/releases/tags/v1.2.0)中的 `published_at` 及[标签指向](https://api.github.com/repos/lzq49775-lgtm/theory-records/git/ref/tags/v1.2.0)为准。
 
 | 章节 | 学术增量 | 核验范围 |
 |---|---|---|

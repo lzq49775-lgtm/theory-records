@@ -2,11 +2,11 @@
 
 **Theory records in thermal transport, stochastic thermodynamics and optimization**
 
-[贡献与公开记录](PRIORITY.md) · [v1.1.0 引用格式](CITATION.cff) · [权利与署名](RIGHTS.md) · [v1.1.0 发布页](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.1.0)
+[贡献与公开记录](PRIORITY.md) · [v1.2.0 引用格式](CITATION.cff) · [权利与署名](RIGHTS.md) · [v1.2.0 发布页](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.2.0)
 
 This collection publishes research drafts, mathematical arguments, Lean sources and computational certificates. Each chapter states its assumptions, relation to earlier work and verification limits. The collection is maintained by [lzq49775-lgtm](https://github.com/lzq49775-lgtm). The drafts used AI assistance and have not undergone external peer review.
 
-## 本次新增结果
+## v1.2.0 新增结果
 
 - **奇数温区的同表拓扑增益**　[书面证明](08-rectification/odd-bands/proof.md)给出一般奇数下界。结合既有上界，对奇数 $m\ge3$ 有 $C_m=m$，其中新覆盖的情形为 $m\ge5$。这是先在同表比较、再跨表取的上确界。[五温区有限算例](08-rectification/odd-bands/)的增益约为 3.101135688852。
 - **PFCT-S 联合比较引理**　[联合费用不等式](01-transport/joint-comparison/Transfer.md)适用于允许含环的比较支撑。[枚举与 11 条 Lean 声明](01-transport/joint-comparison/)核对有限实例和部分代数步骤。费用推论有明确前提，完整算法的全局保证仍需另证。
@@ -14,7 +14,7 @@ This collection publishes research drafts, mathematical arguments, Lean sources 
 
 [新增文件与许可](RIGHTS.md) · [贡献记录](PRIORITY.md) · [清单](SHA256SUMS)
 
-## v1.1.0 新增结果
+## [v1.1.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.1.0) 新增结果
 
 - **固定费用运输**　[27 页研究稿](01-transport/05_Matching/output/pdf/TieredTransport.pdf)及[六色引理与装填证明](01-transport/05_Matching/六色Lean/)把混色匹配、统计量控制和容量恢复连在一起。完整算法的复杂度与全局估计仍需结合书面证明阅读。
 - **振荡模态**　[十一态链的排除证书](02-coherence/核验/ElevenGap/)把任意读数下的相干比门槛降至 1.29。结论要求均匀稳态、双向支持和归一化熵产不超过 1。
@@ -51,7 +51,7 @@ This collection publishes research drafts, mathematical arguments, Lean sources 
 
 1. 先阅读对应章节的模型与证据边界。论文中的文献、字母、公式和编号以各篇为单位。部分内容只抽取了理论章节，沿用原稿编号。
 2. 在各章指定目录运行示例，保留 Python 断言。Lean 源码以各章配置为准，使用独立模块搜索路径。书面推导、有限算例、区间证书和 Lean 的覆盖范围各不相同。没有对全库作一次统一的从零形式验证。
-3. [SHA256SUMS](SHA256SUMS) 记录本版本内除清单自身外的文件。解压发布包后可在根目录运行 `python -B verify_manifest.py`。该命令只核对文件内容。
-4. 引用时请列出具体章节、版本、提交和相关原始文献。以下示例仅用于第 08 章首版内容 “lzq49775-lgtm (maintainer), Theory records in thermal transport, stochastic thermodynamics and optimization, §08, v1.0.0, 2026, [versioned source](https://github.com/lzq49775-lgtm/theory-records/tree/v1.0.0/08-rectification)”。
+3. [SHA256SUMS](SHA256SUMS) 记录本版本内除清单自身外的文件。解压发布包后可在根目录运行 `python -B verify_manifest.py`。v1.2.0 清单列出 1,125 个文件。该命令只核对文件内容。
+4. 引用时请列出具体章节、版本、提交和相关原始文献。本次三项补充的[首次公开提交](https://github.com/lzq49775-lgtm/theory-records/commit/f5a341fdc660dce70e474655ed535d8ec97fbd1c)与[版本提交](https://github.com/lzq49775-lgtm/theory-records/tree/v1.2.0)分列于版本记录。以下示例仅用于第 08 章首版内容 “lzq49775-lgtm (maintainer), Theory records in thermal transport, stochastic thermodynamics and optimization, §08, v1.0.0, 2026, [versioned source](https://github.com/lzq49775-lgtm/theory-records/tree/v1.0.0/08-rectification)”。
 
 公开版包含数学构造及可检验的理论算例。实测原始数据、制造文件和内部审阅材料不在本次发布范围。**新增源码、研究文字按清单分别采用 BSD-3-Clause 和 CC BY 4.0。** 旧版与第三方材料保留原有权利边界。详见[权利声明](RIGHTS.md)。
