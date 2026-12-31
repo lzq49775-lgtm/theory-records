@@ -4,6 +4,14 @@
 
 在完全二分图上给定总量相等的正有理供需，允许分流。每条正流量边只收一次费用，取决于供给行，行费为非负有理数。记最优费用为 $O$，输出费用为 $C$。以下比例均假设 $O>0$。全零费用可直接得到零费用解。未包含禁配边、边容量、线性费用或多温区约束。
 
+## 推荐入口 · J1.1
+
+[A deterministic approximation below four thirds for pure fixed-charge transportation with source fees](journal/paper/PFCT-S.pdf) · [中文导读，一页](journal/paper/guide-zh.pdf) · [证明索引与复算](journal/README.md) · [来源与许可](journal/RIGHTS.md)
+
+定理 1 整合 S5 的确定性 $(4/3-10^{-7})$ 保证。先读第 3 页的证明路线和第 19 页的算法 1。第 7 节引理 2 中，配对、混合方案及其可用投影按规定补偿时，每单位质量的利润损失与配额预算增量之和等于首层价格。已有松弛可使所需补偿更小。第 11.3 节给出五列例，树损失另计。
+
+用 [charges.py](journal/checks/charges.py) 比较规定补偿和最小实配额，再用 [recover.py](journal/checks/recover.py) 检查实物表费用。14 条 [Lean 辅助声明](journal/proof/Priced.lean)沿用 S5。算法正确性及固定参数下的复杂度结论依赖书面证明。未运行定理规模的通用求解器。本文使用 AI 辅助，未经外部同行评议。
+
 ## S5 的定量改进
 
 [Priced cancellations in fixed-charge transportation with source fees](quantitative-improvement/paper/PFCTS-S5.pdf) · [Typst 源稿](quantitative-improvement/paper/main.typ) · [复算入口](quantitative-improvement/) · [参数证书](quantitative-improvement/Certificate.md)

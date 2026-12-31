@@ -4,6 +4,27 @@
 
 本表记录本合集公开了哪些可检验的研究主张。[GitHub 首版发布记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/releases/tags/v1.0.0) 的 `published_at` 仅适用于 v1.0.0。后续补充另列，引用时请注明具体提交。各项研究的贡献以原文给定的假设、目标和证明为准。部分稿件提出的是待复核命题。记录维护者不据此代替论文作者署名。
 
+## 本批新增公开记录
+
+### 第 08 章 · 热整流 J1.1
+
+[Thermal rectification beyond series and parallel](08-rectification/journal/paper/article.pdf) · [中文导读](08-rectification/journal/guide.pdf) · [证明与复算](08-rectification/journal/REPRODUCE.md) · [来源](08-rectification/journal/NOTICE.md)
+
+- 新增第 5 节、附录 A.2 的过渡包络、方向割与实际库串并联上界，及第 8 节的稳定性和光滑推论。定理 3 每个内分界两侧在标称温度坐标中各取 $1/2000$（九杆）或 $1/5000$（十二杆）。每个窗口内连续连接相邻实际平台，不得超出其值域，窗口外保持平台。两侧半窗分别随相邻温区宽度缩放。
+- 标称 62 与 2000 的单窗全宽分别约占标称端温差的 0.04559% 与 0.01778%。每根杆截面积与长度之比的相对误差不超过 5%，每个平台导热率及各带宽相对误差各不超过 1%，允许同时发生。保持两向同一几何，每种材料共用同一实际定律。以实际库重新优化分母，最优数值可以保持不变。两例的增益分别严格大于 1.006 和 1.153，实际导热率跨度小于 64 和 2048，几何系数跨度小于 15 和 24。图 1 的标称 64、2048 与摘要所举无扰动例 64、2000 各有其参数。
+- 引理 3 固定一张表，让窗口收窄。任一给定有限图的整流比与全串并联上确界分别收敛。未将一般图上确界与此极限交换。对任意 $M>1$、$\delta>0$，可另选两条正光滑恒积定律与有限图，达到 $g>M$ 和 $1<S<1+\delta$。不同目标可用不同材料和网络，无统一跨度、斜率或最小过渡宽度预算。
+- [r4](08-rectification/odd-bands/)、[TM1](08-rectification/two-materials/)、[U1.1](08-rectification/unified-paper/)和 [FC1](08-rectification/finite-contrast/) 的旧结果及上游 Lean 源码保留原始披露。[75 条模块记录](08-rectification/journal/evidence/modules.tsv)包含共用输入。r4 和 TM1 的审计分别列 29、22 项，均为既有证明。连续过渡、精细间隙、定量误差和稳定性依赖书面证明，有限算例可作有理数复算。没有固定跨度最优或实测性能结论。
+
+### 第 01 章 · PFCT-S J1.1
+
+[A deterministic approximation below four thirds for pure fixed-charge transportation with source fees](01-transport/journal/paper/PFCT-S.pdf) · [中文导读](01-transport/journal/paper/guide-zh.pdf) · [算法与复算](01-transport/journal/README.md) · [来源](01-transport/journal/RIGHTS.md)
+
+- 定理 1、式（47）的理论保证及 14 条 [Lean 辅助声明](01-transport/journal/proof/Priced.lean)均沿用 [S5](01-transport/quantitative-improvement/)。在完整二分图、正有理供需精确平衡、可分流、各正单元仅按行收非负有理固定费时，保证为 $(4/3-10^{-7})\mathrm{OPT}$。此稿补足构造、概率转移、恢复细节及算例，未再降低该常数。
+- 第 7 节引理 2 的配额调整适用配对、混合和可用投影。按所给规则，利润损失和配额预算增量合计为删除质量乘首层价格。第 11.3 节例子的原配额 $(2,4,5)$ 已足够。补偿规则提供充分上界，不表示最小需要。树可能稍后引入新列，损失在第 10–11 节另行处理。第 11.2 节恢复表的费用为 42。
+- 四项新增有限检查与四项既有检查可本地重放。算法、恢复和复杂度的通用论证见正文。固定参数下算术与比较次数强多项式、总位成本多项式，常数极大。没有完整定理规模的求解器实测，不能据此推定实际节省。较早 [S4.1](01-transport/strict-improvement/) 和 [S3](01-transport/joint-comparison/) 的结论和实现各有自身范围。
+
+两稿均使用 AI 辅助，未经外部同行评议。首次公开记录只针对本次新增或修订的内容。请按[分文件权利与引用说明](RIGHTS.md)区分合集维护者与论文贡献者。
+
 ## v1.9.0 新增公开记录
 
 本次增量的[首次公开提交 `3d78ba67895a794f3f6c6c117bdd54c36dc47e90`](https://github.com/lzq49775-lgtm/theory-records/commit/3d78ba67895a794f3f6c6c117bdd54c36dc47e90)对应的 GitHub 仓库 `pushed_at` 为 **2026-12-31 08:23:27 UTC**。时间由公开推送后读取的仓库和分支头确定，仅适用于下列增量。第 02 章早期版本、S3.1 与 S4.1 的公开记录及既有声明沿用原版本。

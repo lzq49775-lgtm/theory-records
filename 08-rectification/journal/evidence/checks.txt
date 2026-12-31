@@ -1,0 +1,38 @@
+checks/cases.py
+span 64 rods 9 W 13.574379 S 10255/2063 g 216084809/162018745 error floor 1.029084635
+span 2048 rods 12 W 30.425613 S 16 g 342598197/170343832 error floor 1.323646205
+span 62 rods 9 W 13.039584 S 9625/1937 g 189219719/142363375 error floor 1.025197059
+span 2000 rods 12 W 20.885261 S 18 g 904146642447488/445902178741645 error floor 1.341827882
+PASS four complete devices, 42 physical rods, all vertex balances, SP chains and reduced cuts
+PASS 98 plotted family samples, not a proof over the continuum
+
+checks/transitions.py
+span 64 tau 1/2000 s 5 remainder 157/16000 failed path test 497/100
+   errors (0, 0, 0) cut sets OP OP F lower 12.411657839696966 R upper 1.968362290211041 gain lower 1.2611151820396065
+   errors (5, 1, 1) cut sets Op Op F lower 11.488186445093596 R upper 2.1865808765493115 gain lower 1.0095865752776019
+   same-sign deviations at half-window offsets 16/25 1/100
+   smoothed bilayer 641095/128967 > nominal S 10255/2063
+span 62 tau 1/2000 s 5 remainder 10171/961000 failed path test 49/10
+   errors (0, 0, 0) cut sets OP OP F lower 12.320388128299456 R upper 1.954988279588989 gain lower 1.2604053187356867
+   errors (5, 1, 1) cut sets Op Op F lower 11.398221290752252 R upper 2.176829283481562 gain lower 1.006167651435988
+   same-sign deviations at half-window offsets 31/50 1/100
+   smoothed bilayer 38509455/7749767 > nominal S 9625/1937
+span 2048 tau 1/5000 s 17 remainder 5168321/87040000 failed path test 33/2
+   errors (0, 0, 0) cut sets OPm MOp F lower 34.66816868595193 R upper 1.2803877493969578 gain lower 1.5927237989512113
+   errors (5, 1, 1) cut sets OPm MOp F lower 30.59923852264642 R upper 1.5833643364192451 gain lower 1.0922158648437041
+span 2000 tau 1/5000 s 75/4 remainder 1000919/25000000 failed path test 37/2
+   errors (0, 0, 0) cut sets OPm MOp F lower 40.17480159398532 R upper 1.2718363018765766 gain lower 1.6846948635222092
+   errors (5, 1, 1) cut sets OPm MOp F lower 35.69283449015176 R upper 1.5852676390247855 gain lower 1.153731668108226
+PASS exact envelope paths in two directions, directional chain bounds and all separating cuts
+
+checks/crosscheck.py
+PASS span 64 path segments 8 reduced chains 5
+PASS span 2048 path segments 13 reduced chains 9
+PASS span 62 path segments 8 reduced chains 5
+PASS span 2000 path segments 13 reduced chains 9
+PASS independent midpoint integrals, equality paths, transition paths and directional cuts
+
+checks/paper_check.py
+PASS 24 pages and bookmarks, 11 references, 20 numbered formulas, 13 unique external targets
+PASS abstract and four vector figures, page bounds, embedded fonts, internal targets
+PASS one-page Chinese guide and all 16 displayed gain thresholds in both documents

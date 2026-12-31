@@ -2,7 +2,17 @@
 
 **How much can network topology improve thermal rectification?**
 
-**推荐从[统一英文稿](unified-paper/paper/article.pdf)读起。** [复算与数据](unified-paper/) · [证明范围](unified-paper/audit/validation.md) · [历史归属](unified-paper/NOTICE.md)
+## 推荐入口 · J1.1
+
+[Thermal rectification beyond series and parallel](journal/paper/article.pdf) · [中文导读，一页](journal/guide.pdf) · [精确下界](journal/evidence/transitions.csv) · [复算和证明索引](journal/REPRODUCE.md) · [来源与许可](journal/NOTICE.md)
+
+定理 1 汇总正阶梯表的锐值。定理 3 在每个内分界的指定窄窗中允许连续无过冲过渡，并同时允许每根杆截面积与长度之比偏离 5% 以内、各平台导热率及各带宽各偏离 1% 以内。每个材料在正反向和所有杆上共用同一实际定律。改变材料库后，按新库重新优化全部串并联接法。
+
+对标称导热率跨度 62 和 2000 的设计，单窗全宽分别约占标称端温差的 0.04559% 和 0.01778%，两侧半窗随相邻温区各自缩放。上述联合条件下，实际跨度分别小于 64 和 2048，增益分别严格大于 1.006 和 1.153。第 8 节的光滑两材料推论允许材料和有限图随目标改变。连续过渡及误差结论使用书面证明和精确计算，未作完整 Lean 形式化。只研究理想稳态热流比。本文使用 AI 辅助，未经外部同行评议。
+
+## 阶梯表的统一证明 · U1.1
+
+[统一英文稿](unified-paper/paper/article.pdf) · [复算与数据](unified-paper/) · [证明范围](unified-paper/audit/validation.md) · [历史归属](unified-paper/NOTICE.md)
 
 统一稿把同表比较、固定表间隙和两材料构造连成一条证明。八杆漏热检验展示了有限例的裕度。在第一层即停的反例只排除给定端点间的直接并联。首次触壁计数复算了三、五温区有限图。下列独立成果保留原文及版本专属的 Lean 证明与算法。
 
@@ -12,7 +22,7 @@
 
 ## 有限跨度下的设计与误差界
 
-**要看具体接法和误差保证，推荐读 [FC1 八页英文稿](finite-contrast/paper/article.pdf)。** [设计表与复算](finite-contrast/) · [接线图](finite-contrast/paper/networks.pdf) · [逐杆数据](finite-contrast/data/rods.csv) · [比较来源](finite-contrast/audit/sources.md)
+[FC1 八页英文稿 · 阶梯表的具体接法和误差保证](finite-contrast/paper/article.pdf) · [设计表与复算](finite-contrast/) · [接线图](finite-contrast/paper/networks.pdf) · [逐杆数据](finite-contrast/data/rods.csv) · [比较来源](finite-contrast/audit/sources.md)
 
 下表中 $g=\mathcal R/S$。每张表的 $S$ 都允许全部材料、任意有限杆数和正几何系数。各杆几何系数、每项导热率和每个温区宽度分别允许同时偏离标称值至多 5%、1%、1%。两次换向使用同一套扰动参数。下界以扰动后的表重新优化串并联分母。
 

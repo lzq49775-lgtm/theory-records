@@ -1,0 +1,8 @@
+version	program	sha256	last_line	source_tag	path	git_blob
+r4	lean/replay.py	54b74b2213437c1a7bf54f7a60bf9cfaf77d69e908534d5401d5aa4876d299f1	PASS 41 modules, 262.90 s	v1.3.0	08-rectification/odd-bands/lean/replay.py	f963863ebd21d7cfc07513d631815c81babe9336
+TM1	lean/replay.py	a9617bd652e1f8ca6b54669be63c9b42adff0a87facc3c47a9c1d13e10a4127d	PASS 34 modules, 211.19 s	v1.4.0	08-rectification/two-materials/lean/replay.py	41abe8c7a4b92ee611d0404c9e80f53fbc91d4e9
+TM1	checks/replay.py	77c7fdba78678dd4d6f136a61c8b0f19633cc1478e03ba1dffed9115ae2c85b8	PASS rational checks. Decimals rounded for display.	v1.4.0	08-rectification/two-materials/checks/replay.py	e21a8168239989800d253a970c03145e118c83dc
+U1.1	checks/exact.py	3752f080feebdbedfb34d8d39d7217dd341b2c38d094c9678732e581a81dc137	PASS. All comparisons use integers and rationals. Decimals are for display.	v1.5.0	08-rectification/unified-paper/checks/exact.py	3da69c387da60e03e1cfe721ea2d042ef574adc9
+FC1	checks/replay.py	0f5fad746581a3becf9586db019eb36c6e825c09f22bb9cb143074dfaa6d80c9	PASS all balances, terminal signs, common geometry, matched denominators and cuts	v1.7.0	08-rectification/finite-contrast/checks/replay.py	a35823092fd9dc40d55532328e2571128eeaaf28
+FC1	checks/eliminate.py	029edf9924fe581d91e5bf0d53cad3a833532811571b9c461c84964f8c8daf64	PASS exact physical balances and reduced rational inequalities	v1.7.0	08-rectification/finite-contrast/checks/eliminate.py	f91eada7c781473cc3ebd425e3244b2d063b264d
+FC1	checks/polynomial.py	0434e8fea355eccdad7762f5085ffdf168b24789be6bfa1ff41c087166c39466	PASS all s>=2, scaled loss tends to 9/2	v1.7.0	08-rectification/finite-contrast/checks/polynomial.py	a536f2fd416e953fd2350362bb34b523def10688

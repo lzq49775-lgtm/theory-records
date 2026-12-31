@@ -1,0 +1,649 @@
+% J1.1, unreviewed journal manuscript. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm,headheight=14pt,headsep=10pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,fontspec}
+\IfFileExists{TeXGyreTermesX-Regular.otf}{\setmainfont{TeXGyreTermesX-Regular.otf}[BoldFont=TeXGyreTermesX-Bold.otf,ItalicFont=TeXGyreTermesX-Italic.otf,BoldItalicFont=TeXGyreTermesX-BoldItalic.otf,Scale=1.09]}{}
+\usepackage{array,hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{ink}{HTML}{132F43}
+\definecolor{accent}{HTML}{00695F}
+\definecolor{grey}{HTML}{455C68}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+pdftitle={Thermal rectification beyond series and parallel},
+pdfauthor={},pdfsubject={Sharp topology gains, finite conductivity spans and continuous transitions}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Thermal rectification beyond series and parallel}
+\fancyhead[R]{\footnotesize\sffamily\color{accent}\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}Research manuscript\quad J1.1\qquad Not peer reviewed}
+\fancyfoot[R]{\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.1pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.21}\raggedbottom
+\newcommand{\topline}[2]{\markboth{#1}{}\pdfbookmark[1]{#2}{item\thepage}\begingroup\sffamily\bfseries\Large\color{ink}#2\par\endgroup\nobreak}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{accent}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\figcap}[2]{\par\vspace{-2pt}{\small\color{grey}\textbf{Figure #1.} #2\par}}
+\newcommand{\draw}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\n}[1]{\mathrm{#1}}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+\markboth{Introduction}{}
+\pdfbookmark[1]{1 Introduction}{intro}
+{\bfseries\color{ink}\raggedright\fontsize{24}{26}\selectfont Thermal rectification\\beyond series and parallel\par}
+\vspace{4pt}
+{\sffamily\normalsize\color{accent}Sharp bounds, finite networks and continuous material transitions\par}
+\vspace{7pt}
+\lead{Abstract}We ask how much the connections alone can improve a passive thermal rectifier when every competing design has the same conductivity laws. In a finite network of steady Fourier rods, divide the ratio of the larger to the smaller terminal heat rate by the supremum of this ratio over all series--parallel networks using the same laws. With $m$ common temperature bands, the supremum over positive tables and finite graphs is the largest odd integer at most $m$. For $m\ge3$ each fixed table falls strictly short, yet two laws suffice to approach the limit with the series--parallel optimum tending to one from above. A separate construction gives a gain above $4/3$ with nine rods and three laws at conductivity span 64, and above two with twelve rods and four laws at span 2000. For nine- and twelve-rod designs at nominal spans 62 and 2000, respectively, we allow arbitrary continuous transitions without overshoot within narrow windows at each internal boundary. Each window spans about 0.04559\% or 0.01778\% of the respective nominal temperature range. Its halves scale with the adjacent bands. Independent tolerances apply simultaneously to each rod's ratio of cross-sectional area to length ($\pm5$\%), each plateau conductivity and each band width (both $\pm1$\%). Against the reoptimized benchmark, gains then exceed 1.006 and 1.153 at actual spans below 64 and 2048, respectively. Separately, two smooth laws can yield arbitrarily large gains across libraries with no common span or slope bound and no minimum transition width. All comparisons concern ideal heat rates.
+
+\sub{1\quad Introduction}
+Suppose a choice of materials, a cold temperature and a hot temperature have been fixed. A designer may cut rods from any of the materials, vary their lengths and areas, and combine them in arbitrarily long series or in parallel. Would a bridge between branches still buy anything? A comparison with a particular bilayer cannot answer this question. Even a long chain may rearrange its materials so that different rods sample different parts of each conductivity curve.
+
+We use the best of \emph{all} series--parallel networks as the reference. A decreasing path in the plane of the two temperatures gives both a certificate for this whole class and a short chain attaining the bound for step laws. It also tells us where a general graph can gain. At a junction, the fractions of current sent along two outgoing rods can be different in the two experiments. A bridge can exploit this difference more than once.
+
+Two scales matter. For a fixed number of temperature bands the supremum of the gain is a question about a sequence of material tables. For a small device with prescribed tolerances one instead needs a single table, the geometry of every rod and a guarantee against all competing designs after perturbation. We give both results, with distinct material requirements. The nine- and twelve-rod designs come first. Sections 6--7 then explain why the unrestricted limit is a staircase and why approaching it with two laws can be costly.
+
+\newpage
+\topline{Model and scope}{2\quad Fixing the comparison}
+\sub{2.1\quad Physical model}
+Let $k_b$ be the conductivity of material $b$ on a temperature interval translated to $[0,L]$. The finite library has at least one row. Each law is bounded above and away from zero. Unless stated otherwise the laws are constant on $m$ common bands of positive widths. Let $K_b(t)=\int_0^t k_b(x)\dd x$. A finite connected loopless multigraph has distinct terminals $\n O,\n H$. Denote the forward and reverse temperatures by $(u,v)$, with $\n O=(0,L)$ and $\n H=(L,0)$. For an oriented rod $e=P Q$ of material $b$ set
+\begin{equation}
+  (f_e,r_e)=w_e\big(K_b(u_Q)-K_b(u_P),\,K_b(v_P)-K_b(v_Q)\big).
+  \label{rod}
+\end{equation}
+The positive multiplier is cross-sectional area divided by length. The rods, their materials and multipliers stay fixed on reversal. Junctions are isothermal. There are no contact drops, sources at internal nodes or lateral losses. Both signed currents balance at every internal node. With this sign convention positive forward heat travels against the arrow.
+
+For either bias, fixing the neighbours gives each node a continuous update by inverting the sum of its incident weighted primitives. It lies between the extreme neighbour temperatures. Brouwer's theorem on the closed cube gives existence. Sum the balance differences of two solutions over nodes where the first temperature is larger. Every crossing term has the same strict sign. Equal boundary data and connectivity exclude such a set, proving uniqueness. The maximum principle gives positive total signed currents $F,R$ out of $\n O$.
+
+\sub{2.2\quad Which designs compete?}
+Let $\mathrm{SP}$ be the class of two-terminal devices built from rods by repeated series and parallel compositions. For a library $\mathcal L$ including the band widths, define
+\begin{align}
+ \R(N)&=\max(F/R,R/F),\qquad
+ S(\mathcal L)=\sup_{N\in\mathrm{SP}}\R(N),\nonumber\\
+ G(\mathcal L)&=\sup_{N\ {\rm finite}}\R(N),\qquad
+ g(N,\mathcal L)=\R(N)/S(\mathcal L),\qquad C_m=\sup_{\mathcal L}G(\mathcal L)/S(\mathcal L).
+ \label{ratios}
+\end{align}
+Both competitors use the entire same library with arbitrary repetition. Neither must use every row. Any rod budget stated for a witness leaves $S$ unrestricted. We use total heat rates in the same reference units throughout. For a table and a device write
+\[
+ \Gamma=\frac{\max_{b,i} k_{bi}}{\min_{b,i} k_{bi}},\qquad
+ W=\frac{\max_e w_e}{\min_e w_e}.
+\]
+For continuous laws use the range over all temperatures. A common rescaling of all widths and temperatures, or of all multipliers, leaves the ratios unchanged. No absolute minimum power, total volume, maximum length or minimum feature size is imposed.
+
+\newpage
+\topline{Results and context}{2.3\quad What topology can and cannot achieve}
+\lead{Theorem 1 (sharp gain)}For $m\ge1$ set $n=\lfloor(m-1)/2\rfloor$ and $p_m=2n+1$. For step laws,
+\begin{equation}
+ C_m=p_m,\qquad
+ \frac{G(\mathcal L)}{S(\mathcal L)}\le p_m-\frac{p_m-1}{2\max(2,\chi)},\qquad
+ \chi=\max_{i,j}\sqrt{A_{ij}A_{ji}},\quad
+ A_{ij}=\max_b\frac{k_{bi}}{k_{bj}} .
+ \label{sharp}
+\end{equation}
+For $m\ge3$ the least number of laws needed to approach the supremum is two. The two rows may have constant product, equal band widths and $S$ tending to one from above. For one or two bands the gain supremum is one and a single law suffices.
+
+Thus $C_3=C_4=3$ and $C_5=C_6=5$. The second inequality gives a strict gap for each fixed positive table when $m\ge3$, regardless of graph size. If $G/S\ge p_m-\varepsilon$ and $0<\varepsilon<(p_m-1)/4$, then $\Gamma\ge\chi\ge(p_m-1)/(2\varepsilon)$. The quantity $\chi^2$ measures the largest change of a ratio of two laws across bands. Independent row rescalings cannot reduce it.
+
+\lead{Finite designs}Sections 4--5 replace the two-law constraint by explicit budgets on $\Gamma$ and $W$. A fixed twelve-rod graph approaches the four-band limit at a quantified rate. For a specified nine-rod graph the corresponding family approaches two, below $C_3$. We also prove guarantees when the laws pass continuously between plateaus. We do not assign the band-count bound \eqref{sharp} to these continuous curves.
+
+\sub{Relation to earlier limits}
+Shih et al.~\cite{shih} obtained the value three for the absolute ratio of an idealized two-segment rectifier with linear conductivities. Du et al.~\cite{du} examined material and geometric asymmetry in multisegment devices. Here even an optimized multisegment chain belongs to the comparison class. The number three in \eqref{sharp} is a factor relative to this class.
+
+Lv~\cite{lv} derived a scaled integral bound and a sufficient condition for a bilayer to optimize the absolute ratio in a continuum model. Proposition 5.1 compares a three-material library with each two-material subset. Theorem 1 here allows a free choice of two laws, with both available to both competitors. Importantly, Lv's Appendix C, Eqs.~(41)--(42), already tests the forward and reverse fields jointly using local matrix inequalities. Section 6 uses finite differences between rod endpoints, constructs tests from the optimal series path and quantifies how much two successive tests can share.
+
+The sharpness results and the discontinuous examples develop the public records \cite{base,odd,tm,unified,fc}. This account brings their proofs under one comparison and adds the continuous transition and combined error certificates in Section 5. We distinguish these claims from first disclosure and experimental validation.
+
+\newpage
+\topline{Exact benchmark}{3\quad Computing the best series--parallel ratio}
+\lead{Lemma 1 (comparison)}Let $\phi:[0,L]\to[0,L]$ be continuous and nonincreasing. If $s>0$ and for every material
+\begin{equation}
+             K_b(x)+sK_b(\phi(x))\quad\text{is nonincreasing in }x ,
+ \label{barrier}
+\end{equation}
+then $S\le s$. The endpoints may satisfy $\phi(0)<L$ or $\phi(L)>0$.
+
+\lead{Proof}Consider a subdevice with $u_P\le u_Q$, $v_P\ge\phi(u_P)$ and $v_Q\le\phi(u_Q)$. For one rod subtraction in \eqref{barrier} gives $f\le sr$. Parallel compositions add these inequalities. At a series junction the forward coordinate lies between those of the endpoints. If the junction is above the curve, use the second subdevice. Otherwise use the first. Both carry the same pair of net currents by conservation. Induction proves the claim for the actual terminals, which meet the inequalities. Exchanging experiments and renaming the terminals proves the reciprocal bound. \done
+
+\sub{An equality chain for step laws}
+Number bands from $0$ to $m-1$. Starting at $\phi(0)=L$, choose the path
+\begin{equation}
+      -s\phi'(x)=A_{ij}\qquad(x\text{ in band }i,\ \phi(x)\text{ in band }j).
+ \label{shoot}
+\end{equation}
+For a precise shooting argument define the increasing continuous primitives $U_j,B_j$ vanishing at zero, with slopes $A_{ij}$ and $1/A_{ji}$ in band $i$. During the traversal of band $i$, $B_i(\phi(x))$ decreases at speed $1/s$. Extend each $B_i$ affinely with positive slopes beyond the endpoints for trials. Each step is continuous, strictly increasing in its initial height and strictly decreasing in $1/s$. Hence the final height decreases continuously from $L$ to negative values as $1/s$ increases from zero, with exactly one zero.
+
+At this zero every row obeys \eqref{barrier}, since $k_{bi}-A_{ij}k_{bj}\le0$. At each crossing of a horizontal or vertical band boundary start a new rod, treating simultaneous crossings as one. Use any maximizing material on that segment, scaled by the reciprocal of its reverse primitive drop. Its pair of currents is exactly $(s,1)$. The segments join in series with both balances, so $S=s$ is attained with at most $2m-1$ rods.
+
+If $S=1$, each comparison function has equal endpoint values and must be constant. Consequently $v=\phi(u)$ satisfies the reverse equations on any graph, with equal heat-rate magnitudes. By uniqueness $G=1$. For a single law the path $K_b^{-1}(K_b(L)-K_b(x))$ already works at $s=1$. This proves the material lower bound in Theorem 1 once gains above one are constructed.
+
+For continuous laws in Section 5 only Lemma 1 is needed. We use it with upper bounds on the slopes in \eqref{shoot}, without assuming that a finite chain attains the new supremum.
+
+
+\newpage
+\topline{Two physical graphs}{4\quad Two small bridges and their optimal chains}
+Use $L=2+c$, $c>0$ and $1<t<\Gamma$. Every row below individually spans $[1,\Gamma]$ in the sense of its extreme values. The band widths in the first line apply to every row of that table.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}[t]{@{}lccc@{}}
+\toprule Width & $1$ & $c$ & $1$\\\midrule
+$\n C$ & $\Gamma$ & $1$ & $\Gamma/t$\\
+$\n D$ & $\Gamma/t$ & $1$ & $\Gamma$\\
+$\n U$ & $1$ & $\Gamma$ & $1$\\\bottomrule
+\end{tabular}\hspace{12mm}
+\begin{tabular}[t]{@{}lcccc@{}}
+\toprule Width & $1$ & $c/2$ & $c/2$ & $1$\\\midrule
+$\n C$ & $\Gamma$ & $1$ & $1$ & $\Gamma/t$\\
+$\n D$ & $\Gamma/t$ & $1$ & $1$ & $\Gamma$\\
+$\n A$ & $1$ & $\Gamma$ & $\Gamma/t$ & $1$\\
+$\n B$ & $1$ & $\Gamma/t$ & $\Gamma$ & $1$\\\bottomrule
+\end{tabular}
+\end{center}
+\draw{devices}
+\figcap{1}{Rods carry the indicated materials. Circles are junctions or terminals. Lowercase vertices reflect the uppercase vertices other than the terminals. The chain beneath each bridge attains the unrestricted series--parallel optimum for the same table. Parameters are given on page 6.}
+
+\lead{Exact benchmark}For these two libraries, respectively,
+\begin{equation}
+      S_3=\frac{\Gamma+c/2}{\Gamma/t+c/2},\qquad S_4=t .
+ \label{den}
+\end{equation}
+For four bands $\phi(x)=L-x$ satisfies \eqref{shoot} with successive maximizers $\n C,\n A,\n B,\n D$. For three use $s=S_3$. On $[0,L/2]$ take $K_{\n C}(\phi(x))=K_{\n C}(L)-K_{\n C}(x)/s$. This gives $\phi(L/2)=L/2$. Since $s<t$, the reverse coordinate has entered the middle interval by $x=1$. The low--high, low--middle and middle--middle cells have maximum quotients $t,\Gamma,1$, all attained by $\n C$. Reflection $\phi(x)=L-\phi(L-x)$ on the remaining half uses $\n D$. Consecutive segments of a single material combine into one rod with the same pair of terminal currents. This proves \eqref{den}. \done
+
+The bridges exploit a short bypass. Its two rods have equal ratios of forward to reverse primitive drops. Their shared junction therefore needs no additional heat source. A central feed in each half of the twelve-rod graph supplies further forward heat at a small reverse cost.
+
+\newpage
+\topline{Bridge construction}{4.1\quad Constructing one set of rod multipliers}
+Prescribe
+\[
+ \n P=(1-x,1+c+y),\qquad \n J=(1,1),\qquad \n M=(1+a,1+c),
+\]
+with $0<y<x<1$ and $0\le a<c/2$. Use $(L-u,L-v)$ for $\n p,\n j,\n m$ and put $\n Z=(L/2,L/2)$ when present. Write $\n V=\n U$ or $\n A$ for three or four bands. The rate of a link is its forward primitive drop divided by the reverse drop in \eqref{rod}. The rates on $\n{JH},\n{OP},\n{PM}$ are respectively
+\begin{align}
+ \beta&=\begin{cases}1+c\Gamma &m=3,\\ 1+c\Gamma(1+1/t)/2 &m=4,\end{cases}
+ &\alpha&=\frac{t(1-x)}{1-y}, &d&=\frac{x+at/\Gamma}{ty}. \label{rates}
+\end{align}
+The drops on $\n{PJ}$ are $(\Gamma x,c+\Gamma y/t)$. Choose $x=\beta(y+ct/\Gamma)/t$ so its rate is $\beta$. For three bands set
+\[
+ a=0,\qquad y=\frac{ct}{\Gamma}\frac{\beta}{t^2-\beta},\qquad b=1,\quad e=0.
+\]
+Then $x=ty$ and $d=1$. For four bands take $a>0$ and set $b=t(1-2a/c)$, $e=(b-d)/(1+\Gamma a-d)$. Require $d<\alpha<\beta$ and in four bands $d<b<1+\Gamma a$. Put $\theta=(1-e)(\alpha-d)/(\beta-\alpha)$. The last row below is used only for four bands.
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}cccc@{}}
+\toprule Link & Law & $(f_e,r_e)$ & $w_e$\\\midrule
+$\n{OP}$ & $\n C$ & $(\beta\theta+d(1-e),\theta+1-e)$ & $(\theta+1-e)t/[\Gamma(1-y)]$\\
+$\n{PJ}$ & $\n C$ & $(\beta\theta,\theta)$ & $\beta\theta/(\Gamma x)$\\
+$\n{JH}$ & $\n V$ & $(\beta\theta,\theta)$ & $\theta$\\
+$\n{PM}$ & $\n D$ & $(d(1-e),1-e)$ & $(1-e)/(\Gamma y)$\\
+$\n{OM}$ & $\n A$ & $((1+\Gamma a)e,e)$ & $e$\\\bottomrule
+\end{tabular}
+\end{center}
+Reflect each link and reverse its arrow, interchange $\n C,\n D$ and $\n A,\n B$, and retain $\n U$. The reflected rows preserve both drops. Join $\n{Mm}$ by $\n U$ of weight $1/(\Gamma c)$ or join $\n{MZ},\n{Zm}$ by $\n A,\n B$ of weight $2t/(\Gamma c)$ each. The central current is $(b,1)$. In four bands the drops on $\n{MZ}$ are $(\Gamma(c/2-a),\Gamma c/(2t))$. The definition of $\theta$ balances $\n P$, the bypass balances $\n J$, and the definition of $e$ balances $\n M$. Every arrow increases $u$ and decreases $v$. Summing at $\n O$ gives
+\begin{equation}
+                  F=b+2\beta\theta,\qquad R=1+2\theta.              \label{flows}
+\end{equation}
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule Figure 1 & $\Gamma$ & $t$ & $c$ & $a$ & $x$ & $y$\\\midrule
+a & 64 & 5 & $3/16$ & 0 & $325/4096$ & $65/4096$\\
+b & 2048 & 16 & $1/4$ & $1/32$ & $273/4096$ & $1/512$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\topline{Resource budgets}{4.2\quad The cost of approaching the ceiling}
+For Figure 1a, $\beta=13$ and $\theta=3706/8387$. The incoming pair at $\n P$, in units of $1/8387$, is $(56565,12093)$. Its outgoing pairs are $(48178,3706)$ and $(8387,8387)$. For Figure 1b, $\beta=273$, $e=631/4023$, $\theta=823143/19646693$ and $b=12$. Equations \eqref{den} and \eqref{flows} yield the exact checks
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule & $(F,R)$ & $S$ & $g$\\\midrule
+Nine rods & $(104743,15799)/8387$ & $10255/2063$ & $216084809/162018745$\\
+Twelve rods & $(685196394,21292979)/19646693$ & 16 & $342598197/170343832$\\\bottomrule
+\end{tabular}
+\end{center}
+Thus the gains exceed $4/3$ and two. These are individual witnesses. Consider next two parameter families. Only the second example above lies on its respective family.
+
+\lead{Theorem 2 (fixed graphs)}For every real $s\ge2$ the following parameters are admissible. In both cases $c=1/(2s)$.
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule Rods & $\Gamma$ & $t$ & $a$ & $y$ & Geometry & Gain\\\midrule
+9 & $s^5$ & $s^2$ & $0$ & Section 4.1 & $W<2s^3$ & $0<2-g<6/s^2$\\
+12 & $8s^8$ & $2s^3$ & $1/(4s^3)$ & $1/(8s^6)$ & $W<4s^3$ & $0<3-g<9/(2s^2)$\\\bottomrule
+\end{tabular}
+\end{center}
+Both gains exceed one. The losses multiplied by $s^2$ tend to $6$ and $9/2$, respectively. Appendix A gives the algebraic proof. For twelve rods $ct/\Gamma=y$, keeping the two contributions to the reverse drop on $\n{PJ}$ equal. Here $\theta\sim s^{-4}$ and $\beta\theta\sim t$, while $b\sim t$. This accounts for all three forward contributions in \eqref{flows}.
+
+\draw{cost}
+\figcap{2}{Solid curves show the device gain. Dashed curves show the guaranteed lower bound for simultaneous errors in the step laws, widths and geometry from Section 5, with no continuous transitions. Dots indicate $s=2,3,4,6,8$. The horizontal dotted line is the sharp supremum three. The horizontal scales differ. Each point uses its own table. A dashed value below one gives no guarantee of improvement.}
+
+\newpage
+\topline{Perturbation theory}{5\quad Comparing perturbed devices and libraries}
+A change in a rod can alter every junction temperature. Increasing all three central-chain weights of Figure 1a by 5\% actually reduces $F$ from $104743/8387$ to $1757935424763/141156992537$ \cite{fc}. A bound based on monotonicity of the full graph would therefore be unsafe. We instead compare each chain at fixed endpoint temperatures and then sum over an appropriate cut.
+
+\sub{5.1\quad A directional cut inequality}
+Consider either experiment on either bridge. Use the increasing coordinate from $\n O$ to $\n H$, namely $u$ in forward bias and $L-v$ in reverse bias, reflecting the primitive in the latter case. If band widths change, first pull temperatures back to the nominal interval by the inverse of the increasing map specified below. Thus terminal coordinates are fixed. All nominal link currents in the chosen orientation are positive.
+
+For each physical rod, let $[L_e,U_e]$ enclose its perturbed current with both endpoints at their nominal coordinates. Contract chains through degree-two internal vertices. For each chain $a$ put
+\[
+                  L_a=\min_{e\in a} L_e,\qquad U_a=\max_{e\in a} U_e .
+\]
+These numbers may differ for the two experiments. For a cut $D$ with $\n O\in D,\n H\notin D$ write $\partial^+D,\partial^-D$ for the links leaving and entering it.
+
+\lead{Lemma 2 (cut bounds)}The new terminal rates satisfy
+\begin{align}
+ F'&\ge\min_D\left(\sum_{\partial^+ D} L_a^{\,F}-\sum_{\partial^-D} U_a^{\,F}\right)=:F_-,\nonumber\\
+ R'&\le\max_D\left(\sum_{\partial^+ D} U_a^{\,R}-\sum_{\partial^-D} L_a^{\,R}\right)=:R_+ .    \label{cut}
+\end{align}
+
+\lead{Proof}At prescribed current $I$, moving along a rod means adding $I/w'$ in the perturbed primitive and inverting. This operation is strictly increasing in the starting coordinate and in $I$. Extend the primitives with positive slopes for trials beyond the interval. Starting from the nominal chain tail with $I=L_a$, the first trial coordinate is no greater than nominal. Iteration gives the same inequality at the head. The trial $U_a$ gives the opposite inequality. Thus the chain current at the nominal endpoints lies between the stated bounds and increases with its head coordinate and decreases with its tail coordinate.
+
+For $F'$ take $\n O$ together with the internal vertices whose actual coordinate is at most nominal. Each leaving current is at least its value at the old endpoints with the new parameters. Each entering current is at most that value. Sum by conservation. For $R'$ take the internal coordinates at least nominal and reverse the inequalities. The cuts need not coincide. No perturbed current sign was assumed. \done
+
+
+\newpage
+\topline{Material uncertainty}{5.2\quad Continuous transitions and simultaneous errors}
+Allow each multiplier, each plateau conductivity and each band width to have an independent relative error of at most $\gamma,\kappa,\xi$, respectively, all less than one. There is one actual law per material, shared by all its rods and both experiments. The increasing map $T$ takes each nominal band affinely onto its new band. The new terminal temperatures are the images of $0,L$. Restricting the widths to preserve their sum is also allowed.
+
+Around each internal boundary $b$ take $[b-\tau,b+\tau]$ in nominal coordinates, with $2\tau$ less than the shortest band. In the image of each window allow \emph{any} continuous transition joining the adjacent actual plateaus, with values between them. There is no common shape or monotonicity requirement. Outside these images retain the actual plateaus. At $\tau=0$ use the discontinuous laws.
+
+For each material let $\underline k,\overline k$ equal its nominal conductivity off the windows and the lesser and greater adjacent nominal values inside each window. Set
+\[
+ l_0=(1-\kappa)(1-\xi),\quad h_0=(1+\kappa)(1+\xi),\quad
+ l=(1-\gamma)l_0,\quad h=(1+\gamma)h_0 .
+\]
+The pulled-back primitive $J(x)=K_{\rm actual}(T(x))$ has derivative between $l_0\underline k$ and $h_0\overline k$ almost everywhere. For a rod of nominal weight $w_e$, with ordered nominal endpoint temperatures $a_e<b_e$ in the given experiment, take
+\begin{equation}
+             L_e=l w_e\int_{a_e}^{b_e}\underline k,\qquad
+             U_e=h w_e\int_{a_e}^{b_e}\overline k .
+ \label{endpoints}
+\end{equation}
+At a nominal downward step the transition window alone lowers $\underline k$ on the left and raises $\overline k$ on the right. These are changes to the envelopes before applying $l,h$. With plateau errors, the actual conductivity can exceed the nominal value on both sides.
+
+\draw{windows}
+\figcap{3}{(a) A continuous transition at a downward jump, shown without plateau errors. The two shaded rectangles bound the possible loss and gain in the primitive. (b) The last part of the upper comparison path for the nine-rod table of span 64. At $s=5$ it reaches the right endpoint with height $157/16000$. At $4.97$ it hits the bottom too soon. This failure concerns the certificate alone.}
+
+\newpage
+\topline{Certified intervals}{5.3\quad Reoptimizing the competitor}
+Form the finer grid of plateaus and windows in nominal coordinates. In a cell $i,j$ put $A^+_{ij}=\max_b\overline k_{bi}/\underline k_{bj}$. Use slope $-A^+_{ij}/s$ from $(0,L)$, with $s>0$. If the path reaches $x=L$ at nonnegative height, then
+\begin{equation}
+       S'\le s h_0/l_0,\qquad
+       g'\ge \frac{F_- l_0}{R_+ s h_0}\quad(F_->0).                 \label{smooth}
+\end{equation}
+Indeed on each segment $J_b(x)+(s h_0/l_0)J_b(\phi(x))$ has derivative at most $h_0(\overline k_{bi}-A^+_{ij}\underline k_{bj})\le0$ almost everywhere. These compositions are absolutely continuous. Lemma 1 applies in the pulled-back coordinate, with no assumption of an optimal chain for continuous laws. Lemma 2 now gives \eqref{smooth}.
+
+\lead{Theorem 3 (finite guarantees)}Use the two designs in Figure 1 and the two additional designs in the table. Take $\tau=1/2000$ for nine rods and $1/5000$ for twelve. In the error columns allow $(\gamma,\kappa,\xi)=(0.05,0.01,0.01)$. Every entry in the last four columns is a strict lower bound on gain, rounded down.
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}rrrrrcccc@{}}
+\toprule
+$\Gamma$ & $t$ & $c$ & $a$ & $y$ & Nominal & Errors & Transition & Both\\\midrule
+64 & 5 & $3/16$ & 0 & $65/4096$ & 1.3337 & 1.029 & 1.261 & 1.009\\
+62 & 5 & $6/31$ & 0 & $65/3844$ & 1.3291 & 1.025 & 1.260 & 1.006\\
+2048 & 16 & $1/4$ & $1/32$ & $1/512$ & 2.0112 & 1.323 & 1.592 & 1.092\\
+2000 & 18 & $1/4$ & $1/25$ & $1/400$ & 2.0276 & 1.341 & 1.684 & 1.153\\\bottomrule
+\end{tabular}
+\end{center}
+\emph{Errors} retains jumps. \emph{Transition} takes $\gamma=\kappa=\xi=0$. \emph{Both} allows both effects simultaneously. The full width of each nominal window is $2\tau$. As a fraction of the nominal terminal range it is $2\tau/(2+c)$, about $0.04571\%$ at span 64, $0.04559\%$ at span 62 and $0.01778\%$ at spans 2048 and 2000. Each half scales with its adjacent band under $T$.
+
+\lead{Proof}Use \eqref{rates}--\eqref{flows}. At $\tau=0$ take $s=S$ in \eqref{smooth}. Otherwise use the following path data. The last two columns enclose the cut extrema in the combined case by rounding outwards. In this case the upper bound on $S'$ is $s(101/99)^2$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule $\Gamma$ & $s$ & End height & $F_-$ exceeds & $R_+$ below\\\midrule
+64 & 5 & $157/16000$ & 11.48818 & 2.18659\\
+62 & 5 & $10171/961000$ & 11.39822 & 2.17683\\
+2048 & 17 & $5168321/87040000$ & 30.59923 & 1.58337\\
+2000 & $75/4$ & $1000919/25000000$ & 35.69283 & 1.58527\\\bottomrule
+\end{tabular}
+\end{center}
+Appendix A specifies the finite rational operations for every entry. The cuts use two internal nodes for nine rods and four for twelve, hence only four or sixteen subsets. \done
+
+\newpage
+\topline{Practical scope}{5.4\quad What the bounds cost}
+\lead{Hard limits after perturbation}The nominal multiplier spans $W$ in Theorem 3, in row order, are approximately $13.5744,13.0396,30.4256,20.8853$. No overshoot gives
+\[
+  \Gamma'\le\Gamma\,(1+\kappa)/(1-\kappa),\qquad
+  W'\le W\,(1+\gamma)/(1-\gamma).
+\]
+At nominal spans 62 and 2000 the actual spans are therefore below 64 and 2048, with $W'$ below 15 and 24, respectively. At nominal 64 and 2048 the same hard caps on $\Gamma'$ are not guaranteed. In particular the twelve-rod design of span 2000 is a separate choice of $t,a,y$ from the parametric design of span 2048.
+
+\lead{Why the denominator must change}On either three-band table let $\n C$ make both linear transitions entirely inside the central band, over the first and last intervals of length $\tau$. Reflect it to obtain $\n D$ and use any admissible continuous $\n U$. With no other errors a bilayer of $\n C,\n D$ with equal weights and both junction temperatures $L/2$ attains
+\[
+ \frac{\Gamma+c/2+(\Gamma-1)\tau/2}{\Gamma/t+c/2+(\Gamma/t-1)\tau/2}
+ >S_3.
+\]
+The integral changes are triangular areas. Cross-multiplication gives a positive difference of products $(\Gamma-\Gamma/t)(1+c/2)\tau/2$. For span 64 the ratio is $641095/128967$. Retaining the nominal step-law denominator would thus underprice a feasible competitor.
+
+\sub{A resource comparison}
+Let $P(C,W_0)$ be the supremum of $g$ over four-band step tables of span at most $C$ and devices of at most twelve rods with $W\le W_0$. Even here the benchmark has no rod or geometry limit. Combining Theorems 1 and 2 gives
+\begin{equation}
+ 3-\frac{9}{2s^2}<P(C,W_0)\le3-\frac1C,\qquad
+ s=\min\big\{(C/8)^{1/8},(W_0/4)^{1/3}\big\}\ge2 .
+ \label{resource}
+\end{equation}
+The necessary and sufficient contrast exponents remain different. On the twelve-rod family the middle bands each shrink as $1/(4s)$ while $S=2s^3$ grows. Figure 2 does not prescribe a fixed absolute tolerance in temperature as the bands narrow.
+
+Nonideal interfaces are a separate physical issue. Interface geometry and contact resistance affect macroscopic thermal diodes \cite{vozel}. In the thin-walled rectifier studied by Guo et al.~\cite{guo}, thermal expansion changes the effective contact area with the bias. Theorems 1--3 assume fixed geometry on reversal. Neither a rectification ratio nor an improvement over a comparator determines energy savings.
+
+
+\newpage
+\topline{The graph bound}{6\quad Why the largest odd number appears}
+We now prove the upper bound in Theorem 1. The rods of the optimal chain and the parts of its path used to test arbitrary graphs have different counts. An optimal chain may turn at every grid crossing. The upper bound needs only portions on which \emph{one of the two temperatures} remains in a chosen band.
+
+\sub{6.1\quad A short partition of the optimal path}
+Let the unique diagonal crossing $x=\phi(x)$ in \eqref{shoot} lie in closed band $a$, with indices starting at zero. If it is a boundary, choose either adjacent band. Up to the crossing cut by the forward bands, then by the reverse bands. Join the two middle pieces of index $a$ and omit zero lengths. There are at most $2a+1$ portions. Cutting first by reverse bands and then by forward bands similarly gives at most $2(m-1-a)+1$. In both cases the common reference band may switch from containing one coordinate to containing the other within a portion. Use the shorter partition, with
+\[
+    k\le 1+2\min(a,m-1-a)\le 1+2\lfloor(m-1)/2\rfloor=p_m .
+\]
+Write $(x_i,y_i)$, $0\le i\le k$, for its successive endpoints and $j_i$ for the reference band of portion $i$. Using the primitives of Section 3 define
+\begin{equation}
+ d_i=U_{j_i}(x_i)-U_{j_i}(x_{i-1})
+    =S[B_{j_i}(y_{i-1})-B_{j_i}(y_i)]>0 .                           \label{mass}
+\end{equation}
+When $y$ lies in the reference band, $B_{j_i}'(y)=1$ and $U_{j_i}'(x)$ equals the required quotient in \eqref{shoot}. When $x$ lies there, $U_{j_i}'(x)=1$ and $B_{j_i}'(y)$ is the reciprocal quotient. Integration proves \eqref{mass} in either case.
+
+\sub{6.2\quad A finite difference test}
+On the temperature square seek functions $D(x,y)$ and $P(y)$ such that for every ordered pair of points and every row $b$,
+\begin{equation}
+      \delta K_b(x)\,\delta D+\delta K_b(y)\,\delta P\le0 .           \label{test}
+\end{equation}
+Here $\delta$ uses the same order in every difference. Apply the test at each rod's endpoints and multiply by its weight. The interior terms cancel separately in the two fields by \eqref{rod}, leaving $F\Delta D\le R\Delta P$, where $\Delta$ is the terminal difference from $\n O$ to $\n H$. The same argument after interchanging experiments and terminal names controls $R/F$. This uses no orientation assumption on individual currents.
+
+We construct a test on each strip between two consecutive $y_i$. Allowing the profile at a previous strip to carry into the next reduces the terminal cost. This reduction gives the strict gap at fixed material contrast.
+
+\newpage
+\topline{Joining the tests}{6.3\quad Saving at the strip boundaries}
+Set $c_1=0$ and for $i>1$ set $c_i=\tfrac12\min(1,d_{i-1}/(A_{j_i j_{i-1}}d_i))$. Let $\omega_i=(1-c_i)d_i$ and $h_i=(1-c_i)S$. Starting with $D(x,L)=P(L)=0$, in $y_i\le y\le y_{i-1}$ abbreviate $U=U_{j_i}, B=B_{j_i}$ and $\ell=B(y_{i-1})-B(y)$. Use
+\begin{align*}
+ T(x,y)&=[c_i d_i+U(x_{i-1})-U(x)+2h_i\ell]/\omega_i,\\
+ D(x,y)&=\max\{D(x,y_{i-1}),\min(1,T(x,y))\},\\
+ P(y)&=P(y_{i-1})+h_i^2\ell/\omega_i .
+\end{align*}
+
+\lead{Inside a strip}Fix a row and put $\xi=\delta K_b(x)/k_{b j_i}$, $\nu=\delta K_b(y)/k_{b j_i}$ and $\rho=\delta B(y)$. By the definitions of $A,U,B$, $\xi\delta U\ge\xi^2$ and $\nu\rho\ge\rho^2$. For $(T,P)$ the left side of \eqref{test} times $\omega_i/k_{b j_i}$ is therefore at most
+\[
+  -\xi\,\delta U-2h_i\xi\rho-h_i^2\nu\rho\le-(\xi+h_i\rho)^2.
+\]
+Any nonincreasing function of $x$ alone works as first component with this $P$. With $P$ fixed, maxima and minima of admissible first components also work. Order the points by increasing $x$. For a maximum bound its difference by that of the winner at the right point, and for a minimum use the winner at the left. Thus the recursion preserves \eqref{test} and keeps horizontal profiles nonincreasing in $[0,1]$.
+
+\lead{Continuity}By \eqref{mass}, $T(x,y_i)=1-[U(x)-U(x_i)]/\omega_i$. The bottom profile equals one up to $x_i$ and dominates $T$ afterwards. The first top has $T\le0$. At later tops only $x>x_{i-1}$ needs checking. Put $u=U(x)-U(x_{i-1})$. If $u\ge c_id_i$ the new $T$ is nonpositive. Otherwise put $A=A_{j_i j_{i-1}}$. The row ratios give $U'_{j_{i-1}}\le A U'$ by multiplication and maximization. Since $Ac_id_i\le d_{i-1}/2\le\omega_{i-1}$,
+\[
+ T(x,y_{i-1})=\frac{c_id_i-u}{\omega_i}
+ \le1-\frac{u}{c_id_i}\le1-\frac{Au}{\omega_{i-1}}\le D(x,y_{i-1}).
+\]
+For points in different strips draw the straight line in $(K_b(x),K_b(y))$ and cut at the intervening boundaries. Each nonzero subdisplacement in these coordinates is a positive fraction of the full displacement. Divide the local inequality by that fraction and sum. Continuity gives \eqref{test} across the square.
+
+\lead{Two orders}Now $\Delta D=1$ and $\Delta P=S\sum_i(1-c_i)$. Reflect all laws about $L/2$, complement both temperatures and exchange terminals. Both optima are preserved. The reflected path $L-\phi(L-x)$ reverses the portions with unchanged $d_i$. At a boundary the two savings have form $\min(1,r)/2,\min(1,q)/2$, where
+\[
+ r=\frac{d_i}{A_{j_{i+1}j_i}d_{i+1}},\qquad
+ q=\frac{d_{i+1}}{A_{j_i j_{i+1}}d_i},\qquad rq\ge\chi^{-2}.
+\]
+Their sum is at least $1/\max(2,\chi)$ by the arithmetic--geometric mean or by saturation of one minimum. After summing, one whole order saves at least $(k-1)/(2\max(2,\chi))$. Increasing $k$ to $p_m$ proves \eqref{sharp}'s upper bound. \done
+
+\newpage
+\topline{Two material laws}{7\quad Reaching the bound in the limit}
+For $m\le2$ the upper bound and a single rod suffice. Let $n\ge1$ and $m=2n+1$ or $2n+2$, with $L=m$ and unit widths. Fix $1<t\le2$ and $0<z<1/4$. The outside columns below apply for $0\le i<n$. Use only the indicated centre for the chosen parity.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}ccccc@{}}
+\toprule Law & Band $i$ & Odd centre & Even centre, in order & Band $m-1-i$\\\midrule
+$I$ & $t z^{n-i}$ & $1$ & $t,\ 1$ & $z^{n-i}$\\
+$D$ & $z^i$ & $t z^n$ & $z^n,\ t z^n$ & $t z^i$\\\bottomrule
+\end{tabular}
+\end{center}
+The product is $tz^n$. The map $\phi(x)=L-x$ satisfies \eqref{barrier} with $s=t$ because reflected conductivities have ratio at most $t$. Thus $S\le t$, with equality for even $m$ by \eqref{shoot}. The odd value is computed in Appendix B. The exact value is unnecessary for sharpness.
+
+\sub{7.1\quad Carrying two currents through a sequence of junctions}
+At positive primitive drops $(X_b,Y_b)$, call $X_b/Y_b$ the rate. If two rates bracket $f/r$, write $f/r=\sum_b\theta_b X_b/Y_b$ as a convex combination. Parallel rods of multipliers $r\theta_b/Y_b$ deliver $(f,r)$. Omit zero shares. This is how a single geometry can meet two requirements.
+
+Build one half in the table as printed and the other in the reversed table, then transform the second back. In either orientation let $+$ be the row with low-to-high ratio $t$ on the outside pairs, and $-$ the other. The signs are $(I,D)$ in the first half and $(D,I)$ in the other. Row $I$ still increases towards the centre from each side and $D$ decreases. The signs dictate local division. The opposite trends make long connections feasible.
+
+\draw{stage}
+\figcap{4}{One stage of a half graph. Each leaf has its own relay $Z$ or $W$. Branches with $f\ge r$ meet at $J_j$ and pass to the terminal. The other branches meet the fresh input at $M_j$. The displayed collected currents are sums over leaves. Lines can represent parallel rods. The next page defines the two residual currents $\sigma,E$.}
+
+\newpage
+\topline{Division and routing}{7.2\quad Separating the currents}
+Choose $1<h<t$, $0<a\le(t-1)/8$, and write
+\[
+ p=h/(1+h),\qquad q=1/(1+h),\qquad
+ \alpha=(t-h)/(t-1),\quad \beta=\alpha/h,\quad \gamma=1-1/t .
+\]
+Use the same finite binary tree at stages $j=1,\ldots,n$ of both halves. Set $M_0=\n O$, $M_j=(j+a_j,L-j)$, $J_j=(j,j)$, where $a_j=a$ except $a_n=2a$ for even $m$. Set $g_j=1$ except $g_n=1-2a$ for both parities. Enter the root $(j-1/2,L-j+1/2)$ from $M_{j-1}$ with currents $(1,1)$. Available rates are $c/t,ct$ where $c=1$ initially and $1-2a$ thereafter. These bracket one since $2at<t-1$.
+
+At a node $(j-x,L-j+y)$ receiving $(f,r)$ maintain $x/y=f/r$, initially one. Give its children the following distances and incoming currents.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule Row to child & Distances & Currents\\\midrule
+$+$ & $(\alpha x,\beta y)$ & $(pf,qr)$\\
+$-$ & $(\beta x,\alpha y)$ & $(qf,pr)$\\\bottomrule
+\end{tabular}
+\end{center}
+Here $\alpha/\beta=p/q=h$. The first rate is $hx/y$ by $t(1-\alpha)/(1-\beta)=h$, the second $x/(hy)$. Scaling by the required reverse current divided by its drop gives the two pairs. Distances decrease strictly, and the pairs add to the received pair.
+
+Route leaves with $f<r$ to $M_j$ and all others to $J_j$. Denote their respective sums in this section by $(\sigma,1-E)$ and $(1-\sigma,E)$. A full tree of depth $d$ gives
+\begin{equation}
+       \sigma+E=\sum_{\rm leaves}\min(f,r)\le\sum_{\rm leaves}\sqrt{fr}
+          =(2\sqrt{pq})^d .                                           \label{split}
+\end{equation}
+The right side tends to zero. For any tree used below require its actual $\sigma+E\le1/4$. Let $d$ bound its depth. The all-first branch gives $E\ge q^d$. Every leaf has $x,y\ge\beta^d/2$. Only now choose one value for both laws, all stages and both halves,
+\begin{equation}
+             0<z\le\frac{a(t-1)}{64}\min(\beta,q)^d .                 \label{zbound}
+\end{equation}
+In particular $4z<\gamma\min(x,y)$ and $a/(tz)>q^{-d}$. For row $b$ denote the outer pair of conductivities at stage $j$ by $l_b,r_b$ (bands $j-1,m-j$). Define $N_b=K_b(L-j)-K_b(j)$ and $e_b=K_b(j+a_j)-K_b(j)$. In either orientation, summing the inner pairs as geometric series gives
+\begin{align}
+ e_D\le N_D &\le(1+t)\sum_{i=j}^n z^i\le4z^j, & l_D,r_D &\ge z^{j-1},\nonumber\\
+ N_I&\ge1,\qquad e_I\ge a z^{n-j}, & l_I,r_I &\le t z^{n-j+1}.          \label{inner}
+\end{align}
+
+
+\newpage
+\topline{Finite realization}{7.3\quad Connecting the leaves and closing the graph}
+A direct link from a leaf to $J_j$ in the original table would have rate $l_b x/(N_b+r_b y)$. For $D$ it is below $x/y$ because $l_D<r_D$, and for $I$ because $l_I y<N_I$. Instead insert a node at a band boundary. The remaining drops after the first rod are
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}ccccc@{}}
+\toprule Target & Intermediate node & First law & $X_b$ remaining & $Y_b$ remaining\\\midrule
+$J_j$ & $Z=(j-\gamma x,L-j)$ & $+$ & $l_b\gamma x$ & $N_b$\\
+$M_j$ & $W=(j,L-j+\gamma y)$ & $-$ & $e_b$ & $r_b\gamma y$\\\bottomrule
+\end{tabular}
+\end{center}
+The first rates are $t(1-\gamma)x/y$ and $x/[t(1-\gamma)y]$, both equal to $x/y$. On the remaining links the two rates strictly bracket $x/y$ since
+\[
+ l_I\gamma y<N_I,\qquad l_D\gamma y>N_D,\qquad
+ e_D<r_D\gamma x,\qquad e_I>r_I\gamma x .
+\]
+The first uses $tz\le1/2$, the middle two follow from \eqref{inner} and $4z<\gamma\min(x,y)$, and the last from $a/(tz)>1$ and $\gamma x<1$.
+
+\lead{The two long links}Send $(1-\sigma,E)$ from $J_j$ to $\n H$ and $(g_j-\sigma,E)$ from $\n O$ to $M_j$. Both rates are in $[3,q^{-d}]$, since $1-\sigma\ge g_j-\sigma\ge1/2+E\ge3E$ and $E\ge q^d$. For $D$ the length-$j$ outside integrals are $\sum_{i<j}z^i$ and $t\sum_{i<j}z^i$ in some order. Either forward drop adds at most $4z^j$ to one of these, giving a rate at most $t+4z<3$. For $I$ the reverse drop is at most $tz^{n-j+1}/(1-z)$ and the forward drop at least $az^{n-j}$. Therefore the rate is at least $a(1-z)/(tz)>q^{-d}$ by \eqref{zbound}. The parallel construction applies. Both currents now balance at $J_j$, and $M_j$ delivers $(g_j,1)$.
+
+\lead{Closure}Compute the second half's multipliers in its own reversed table. Complement both coordinates and reverse every arrow. The primitive of a reversed row is $K_b(L)-K_b(L-x)$, so keeping each new multiplier and label preserves its two drops in the original table. Identify like terminals and leave other vertices distinct. Join the two last $M_n$ nodes by row $I$. Its drops are $(1-2a,1)$ for odd $m$ and $(1+t)(1-2a,1)$ for even $m$. Use weight one or $1/(1+t)$, respectively.
+
+All coordinates lie in $[0,L]$. Every arrow increases $u$ and decreases $v$ strictly. Each vertex connects to a terminal and there is a terminal path. At $\n O$ the first half contributes $(1,1)+\sum_j(g_j-\sigma,E)$ and the transformed half contributes $n(1-\sigma,E)$. The total terminal pair is therefore
+\begin{equation}
+              F_* = 1-2a+2n(1-\sigma),\qquad R_*=1+2nE.                \label{total}
+\end{equation}
+
+\newpage
+\topline{Stopping and cost}{7.4\quad A valid stopping rule and its cost}
+Take $t=1+\eta,\ h=1+\eta/2,\ a=\eta/8$ for $0<\eta\le1/8$. Choose a full finite tree with $\sigma+E\le\eta$ by \eqref{split} and then choose $z$ by \eqref{zbound}. Since $1\le S\le1+\eta$, \eqref{total} implies $g\to2n+1$ as $\eta\downarrow0$. For sufficiently small $\eta$, $g>1$ and Section 3 excludes $S=1$. This proves Theorem 1, including both parities, by finite witnesses. \done
+
+\sub{Pruning changes the current split}
+A smaller tree stops at depth $d$ or on the first visit of the difference of the two branch counts to either $B$ or $-B$, for an integer $B\ge1$. At every leaf $h^{-B}\le f/r\le h^B$. Thus $\min(f,r)\ge(f+r)/(1+h^B)$ with equality on a wall. Interior leaves are a subset of the full final generation, so
+\begin{equation}
+ \frac{2}{1+h^B}\le \sigma+E\le\frac{2}{1+h^B}+(2\sqrt{pq})^d .           \label{stopping}
+\end{equation}
+A fixed wall leaves a positive floor. One must retest $\sigma+E\le1/4$ for the realized tree or impose a sufficient bound. For instance, take $B=1$, $d\ge1$ and retain the small $z$ of \eqref{zbound}. Both branches stop after one division, giving $\sigma=E=q$. The prescribed direct bypass $J_1\to\n H$ then needs rate $h<t$. In the original table at stage one the available rates $t+N_D$ and $(z^n+N_I)/(tz^n)$ both exceed $t$, as $t^2z^n<1$. No parallel mixture can realize that particular link.
+
+\sub{A joint upper budget for the construction}
+For the above $\eta$ choose
+\[
+ B=\lceil3\eta^{-1}\log(4/\eta)\rceil,\qquad
+ d=\lceil50\eta^{-2}\log(2/\eta)\rceil .
+\]
+Indeed $\log h\ge\eta/3$ and $p-q\ge\eta/5$. Both terms of the upper bound in \eqref{stopping} are at most $\eta/2$, using $2\sqrt{pq}=\sqrt{1-(p-q)^2}$. At a given depth the two counts determine the coordinates, currents per path and stopping decision. Merge equal-count nodes, multiplying outgoing weights by the number of paths arriving. Conservation adds and strict coordinate changes exclude loops. Each tree has at most $(d+1)(2B+1)$ states using two child rods or three exit rods each. Three additional links per stage each use at most two rods. Thus
+\[
+  g\ge\frac{p_m-\eta/4-2n\eta}{(1+\eta)(1+2n\eta)},\qquad
+  N_{\rm rods}\le2n[3(d+1)(2B+1)+6]+1 .
+\]
+Taking equality in \eqref{zbound}, $\Gamma=t/z^n$ and $\min(\beta,q)\ge1/3$. For fixed $m$ the logarithm of the sufficient span is $O_m(\eta^{-2}\log(1/\eta))$ and the rod budget is $O_m(\eta^{-3}\log^2(1/\eta))$. These are costs of this construction only.
+
+\newpage
+\topline{Smooth materials}{8\quad What survives smoothing the two laws?}
+The preceding limit uses very large contrasts. A second issue is the idealization of abrupt changes. We now allow continuous transitions as in Section 5.2 with no other errors. We first fix the entire underlying step table. Neither the graph size nor its optimality is used to control the new series--parallel competitor.
+
+\lead{Lemma 3 (stability of the comparison)}As the maximum transition half-width $\tau$ tends to zero, $S_\tau\to S$ uniformly over the allowed transitions of a fixed table. For any fixed finite graph with fixed multipliers, $\R_\tau\to\R$ uniformly as well.
+
+\lead{Proof}At fixed endpoints the change of signed current on rod $e$ carrying row $b$ is bounded in absolute value by $2\tau w_e\sum_{i=1}^{m-1}|k_{bi}-k_{b,i-1}|$. In each experiment orient the rods arbitrarily. Use the two sets of displaced nodes from the proof of Lemma 2 directly on the rods. Their endpoint monotonicity holds for any sign. The change in either terminal rate is bounded by the sum of these absolute errors over all rods. This proves the assertion for any fixed device since the limiting rates are positive. In particular the optimal step-law chain gives $\liminf S_\tau\ge S$.
+
+For the reverse inequality fix $s>S$. The path $\phi_s$ of \eqref{shoot} ends at a strictly positive height. Let $\psi_\tau$ be the upper comparison path of Section 5.3 at the same $s$, extending its lowest vertical cell below zero for trials. Its downward speed lies between $1/(s\Gamma)$ and $\Gamma/s$. The set where $x$ or $\psi_\tau(x)$ belongs to a transition window has length at most $2\tau(m-1)(1+s\Gamma)$. In each original band $i$, outside this set,
+\[
+                  (B_i\circ\psi_\tau)'=-1/s\quad\text{almost everywhere}.
+\]
+Here $B_i$ is from Section 3, extended below zero by its first slope. On the exceptional set the derivative differs from $-1/s$ by at most $(1+\Gamma^2)/s$. Thus over an original band the increments of $B_i\circ\psi_\tau$ and $B_i\circ\phi_s$ differ by $O(\tau)$ uniformly. Both $B_i$ and its inverse are $\Gamma$-Lipschitz. Induction over the fixed number of original bands gives $\psi_\tau(L)\to\phi_s(L)>0$. By \eqref{smooth}, $S_\tau\le s$ for all sufficiently small widths. Let $s\downarrow S$. \done
+
+\lead{Corollary}For any $M>1$ and $\delta>0$ there are two strictly positive $C^\infty$ laws on $[0,1]$ of constant product and a finite graph with $g>M$ and $1<S<1+\delta$.
+
+Choose an odd $m>M$ and first obtain both strict inequalities by Section 7. Interpolate the logarithm of the first law across each window with the smooth step $h(q)/(h(q)+h(1-q))$ on $[0,1]$, where $h(q)=\exp(-1/q)$ for $q>0$ and zero otherwise. Divide the original product by the resulting law for the second. Both transitions stay between the adjacent plateaus. Lemma 3 preserves the strict inequalities for sufficiently narrow windows. Finally rescale temperature affinely. There is no uniform contrast, slope or transition-width budget in this corollary. \done
+
+
+\newpage
+\topline{Discussion}{9\quad Discussion}
+\sub{Which comparison answers which question?}
+The result for many bands and the small bridges illustrate two ways to obtain a large quotient. The splitter family approaches $p_m$ while deliberately keeping the series--parallel optimum close to one. Each stage takes nearly a unit of forward flow to the terminal for little reverse flow and restores the through current. The four-band bridge does not need a growing number of junctions. Its two side paths operate at rates much larger than those of the inlet rods. The central path carries a third forward contribution. The ratio of the bridge grows along with the chain optimum.
+
+The material count is a minimum only for the first question. Neither bridge proves a minimum number of rods or materials at a prescribed finite span. The three-band example uses a different library from Lv's Eq.~(43) \cite{lv}. There the widths are proportional to $16,1,4$ and the rows are $(1,1,1),(1,64,1),(1,64,64)$. Appendix C of that work gives an absolute bound below 6.5 and a bilayer attaining four. Our absolute ratio $104743/15799$ above 6.5 at the same span concerns other rows and widths. There is no contradiction and no assumption of equivalence between finite graphs and general conducting domains.
+
+\sub{Where the two-law construction lies relative to bilayer matching}
+Let $\tau_*$ satisfy $K_I(\tau_*)/K_I(L)+K_D(\tau_*)/K_D(L)=1$ in Section 7. Lv's Theorem 4.1 gives a sufficient condition when one threshold separates the values of $k_I/k_D$ below and above $\tau_*$, possibly after exchanging rows. At $1$ the sum is at most $tz^n+1/(1+t)<1$ under \eqref{zbound}. At $L-1$ it is at least $1-z^n+1/4>1$, since $K_I(L)\ge1$ and $K_D(L)\le(1+t)\sum_{i=0}^n z^i<4$. Thus $1<\tau_*<L-1$. The ratio in the first band is $tz^n$. Beyond $\tau_*$ the last band has a smaller value and the penultimate band a larger one. Neither order separates them. Failure of a sufficient condition does not prove a gain. The finite networks of Section 7 supply that proof.
+
+\sub{What would an experiment still need?}
+Swoboda et al.~\cite{swoboda} used interpolated material conductivities and interlayer temperature drops to arrange phase changes in a multilayer design. The network problem here fixes the constitutive law independently of the direction of approach to a transition. Hysteresis, heat losses, imperfect joints, parasitic paths and a constraint on useful power would all require further modelling. Even when a smooth design exists, Lemma 3 supplies no universal minimum manufacturable transition width. In particular it makes no assertion that the unrestricted graph optimum $G$ commutes with smoothing.
+
+\newpage
+\topline{Algebraic verification}{Appendix A\quad Reconstructing the small designs}
+\sub{A.1\quad Finite arithmetic for the parameter families}
+Here is a reproducible polynomial proof of Theorem 2. For nine rods $\beta=1+s^4/2>t$ and $y=(s^4+2)/[2s^4(s^4-2)]\le9/(14s^4)$. Thus $x=ty<1$ and $(t+1)y<1$, giving $1=d<\alpha<t$. For twelve rods $\beta=1+2s^7+s^4$ and $x=\beta/(8s^9)<1/(3s^2)$. Also $x>y$, $d/t=2(x+1/(16s^8))<1/s^2$, $\alpha/t>1-x$, $\beta>t>\alpha$, $b/t=1-1/s^2$ and $1+\Gamma a=1+2s^5>b$. All required strict inequalities hold from $s=2$ onwards.
+
+For the remaining algebra substitute the parameters into \eqref{rates}, \eqref{flows} and \eqref{den} and use $g=F/(SR)$ provisionally. The following instructions specify a finite sign check, independent of a numerical sweep. Represent each rational function by its reduced polynomial numerator and denominator in $z=s-2$ with positive leading denominator. Call the test positive if both lists of coefficients have positive constant and no negative entries. For $m=3,4$, put $D_m=m-1-g$ and $k_3=6,k_4=9/2$. The following are the degrees after reduction.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule & $g-1$ & $D_m$ & $k_m-s^2D_m$ & $g'$ (derivative)\\\midrule
+Nine rods & 18/18 & 16/18 & 16/18 & 33/36\\
+Twelve rods & 27/27 & 25/27 & 23/25 & 49/52\\\bottomrule
+\end{tabular}
+\end{center}
+All tests are positive. The leading coefficient ratios of $D_m$ are $k_m$, giving the stated limits. For each distinct weight formula $w$ in Section 4.1, with $w_*$ the central weight for nine rods or the $\n{OP}$ weight for twelve rods, test $w-w_*$ unless identical and $j s^3w_*-w$ for $j=2,4$ respectively. All tests are positive. Thus $F>R$ and the claims for $W$ and $g$ follow. \done
+
+\sub{How to verify the sign test}
+For example, let $P/Q$ be the reduced expression for $g$ in the shifted variable. Start the loss test with $H=(m-1)Q-P$. For the margin use $(k_mQ-(z+2)^2 H)/Q$ and for the derivative use $(P'Q-PQ')/Q^2$. Divide out the polynomial gcd before reading the degree pairs. The positivity test is sufficient on $z\ge0$ because each monomial has nonnegative value and the constants are strictly positive. The check uses no assumption on the locations of complex roots.
+
+These operations can be checked by polynomial multiplication and division alone. An alternative elimination starts directly from the two primitive drops per rod. First scale the central link to reverse flow one. Solve the two balances at $\n M$ for $w_{\n{OM}},w_{\n{PM}}$ when both occur, then those at $\n P$ for $w_{\n{OP}},w_{\n{PJ}}$, and finally match $\n{JH}$ at $\n J$. This gives the reduced rational tests above in \cite{fc}, \texttt{checks/eliminate.py}. The independent integer convolution check in \texttt{checks/polynomial.py} does not require cancellation.
+
+\newpage
+\topline{Finite certificates}{A.2\quad Checking the cut and path certificates}
+For step errors alone, $L_e=lI_e,\ U_e=hI_e$ for each nominal positive current $I_e$. In either bias let $C$ be the largest total nominal inward current over all terminal cuts after contraction. Then \eqref{cut} gives $F_-=lF-(h-l)C_F$ and $R_+=hR+(h-l)C_R$. For nine rods the only remaining internal link is $\n{Pp}$ and $C_F=C_R=1$. For twelve rods the internal path is $\n P,\n M,\n m,\n p$. A cut may receive both outside links or the middle one but cannot receive adjacent links. Hence
+\[
+ C_F=\max(b,2d(1-e)),\qquad C_R=\max(1,2(1-e)).
+\]
+These expressions and \eqref{smooth} with $s=S$ produce the error column of Theorem 3 and the dashed curves in Figure 2.
+
+For transitions let $x_i$ denote the ordered edges of all windows together with $0,L$. Begin at $(u,v)=(0,L)$. In the current cell $[x_i,x_{i+1}]\times[x_j,x_{j+1}]$, using the next cell along the direction of travel at a tie, update by
+\[
+  \Delta=\min\{x_{i+1}-u,\,(v-x_j)s/A^+_{ij}\},\qquad
+  (u,v)\longleftarrow(u+\Delta,v-A^+_{ij}\Delta/s).
+\]
+Advance both indices on ties. At span 64 the successive $A^+_{ij}$ are $5,64,64,1,64,64,64,5$. The first step ends at $(1999/2000,297/250)$ and the last at $(35/16,157/16000)$. The independent reverse calculation integrates $A^+_{ij}$ in $u$ for fixed $j$, subtracting $s$ times a vertical interval before inversion.
+
+For \eqref{endpoints} sum the lengths of intersections of each nominal rod interval with $[x_i,x_{i+1}]$, multiplied by the lower or upper conductivity of that cell. For example, for span 64 in forward bias, the rod $\n{PJ}$ traverses a length $x$ in the low band, the last $\tau$ of which is inside a window. Its two bounds are $l w_{\n{PJ}}(64x-63\tau)$ and $h w_{\n{PJ}}64x$. Use the chain minima and maxima of Lemma 2 and enumerate all subsets of the remaining internal vertices. For the combined box at span 64 both extremal cuts contain only $\n O,\n p$. The resulting exact lower bound is
+\[
+        \frac{34101176222631375}{33777366951670009}>1.009 .
+\]
+At span 2000 the two extrema instead occur at $\{\n O,\n P,\n m\}$ and $\{\n O,\n M,\n p\}$. The cut sets are only witnesses to extrema of the estimates. They do not identify a worst physical perturbation.
+
+All four instances have rational coordinates. The files give every rod, both node temperatures, each comparison segment and each chain interval. On the three-band grid the middle--middle cell is a tie. The supplied maximizing path uses $\n C$ throughout this cell, whereas Figure 1a switches to $\n D$ at its midpoint. Both give the same $S$. Testing an underestimated trial price that runs into the bottom boundary checks the direction of the comparison. Such a path cannot be used as an upper certificate.
+
+
+\newpage
+\topline{The two-law denominator}{Appendix B\quad Checking the odd-band witnesses}
+For odd $m=2n+1$ the two rows of Section 7 have
+\begin{equation}
+  S=\frac{1+t(U+V)}{1+U+V},\qquad
+  U=\sum_{j=1}^n(t^2z)^{-j},\qquad V=\frac1t\sum_{j=1}^n z^{-j}.       \label{oddS}
+\end{equation}
+To prove this set $s$ to the proposed value, $a_0=t-s$ and $y=L-\phi(x)$. Write $e_i=s(y(i)-i)$. In the cell where $x$ is in band $i$ and $y$ in band $k$, $sy'=A_{i,m-1-k}$. It equals $t$ on the diagonal except in the central cell, where it is one.
+
+Start with $e_0=0$. In a column $i<n$ the diagonal reaches $y=i+1$ after distance $(s-e_i)/t$. The rest has length $(a_0+e_i)/t$ and $sy'=1/(tz)$ from the two rows, including the step into the centre. Hence $e_{i+1}=(a_0+e_i)/(t^2z)$ and $e_n=a_0 U$.
+
+Work back from $e_m=0$. For $i>n$ the cell just below the diagonal has $sy'=R_i$ where $R_{n+1}=1/z$ and $R_i=t/z$ thereafter. It takes horizontal length $-e_i/R_i$ to reach $y=i$. The diagonal then gives $e_{i+1}=a_0+t e_i/R_i$, whence $e_{n+1}=-a_0 V$.
+
+Both sets of offsets grow in magnitude towards the centre, since $t^2z<1$. Their magnitudes are bounded by $a_0(U+V)=s-1<1$. The crossing lengths are in $[0,1]$ with no other grid crossing. The central step adds $1-s$ to the offset, joining these two solutions inside the central cell. This realizes \eqref{shoot} and proves \eqref{oddS}. \done
+
+\sub{One scale check}
+Take $t=7/5$, $h=11/8$, $a=1/256$, $d=201$, $B=19$ and $z=1/(40960\cdot22^{201})$ in Section 7. The wall test is evaluated on the actual pruned tree. Beginning with count one at difference zero, pass the count of each nonterminal state to its two successors. At depth $j$ and difference $x$, the current pair per path is $(h^{(j+x)/2},h^{(j-x)/2})/(1+h)^j$. Sum at stopped states with multiplicities. One obtains $0.02532<\sigma+E<0.02533$ and 3,557 branching and 202 terminal states per tree. Each stage adds a relay per leaf and $M_j,J_j$. The exact comparisons in \cite{tm,unified} are
+\begin{center}
+\begin{tabular}{@{}rrrrc@{}}
+\toprule Bands & Nodes & Rods & Span & Device gain\\\midrule
+3 & 7,928 & 15,453 & $>10^{274}$ & $(2.066,2.067)$\\
+5 & 15,854 & 30,905 & $>10^{549}$ & $(3.359,3.360)$\\\bottomrule
+\end{tabular}
+\end{center}
+These extreme spans illustrate why two-law sharpness and finite-span design are different tasks.
+
+\newpage
+\begingroup\linespread{1.11}\selectfont
+\topline{Research record}{Evidence and disclosure}
+\sub{Versions and scope}
+These dates refer to releases in this repository alone. Earlier public commits retain their original dates.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{86mm}@{}}
+\toprule Release date & Record & Results used here\\\midrule
+27 Dec 2026 & v1.0.0 \cite{base} & Model, series comparison, graph ceiling, original even-band witnesses and small examples.\\
+30 Dec 2026 & v1.1.0 \cite{base} & Three-band theorem and finite realization.\\
+31 Dec 2026 & v1.2.0, v1.3.0 \cite{odd} & General odd construction with three rows, stopping conditions and fixed-table refinement.\\
+31 Dec 2026 & v1.4.0 \cite{tm} & Two-row construction, minimum law count and exact odd denominator.\\
+31 Dec 2026 & v1.5.0 \cite{unified} & Unified parity proof and independent count of stopped paths.\\
+31 Dec 2026 & v1.7.0 \cite{fc} & Small bridges, parameter budgets and a cut estimate for plateau, width and geometry errors.\\\bottomrule
+\end{tabular}
+\end{center}
+This manuscript uses separate lower and upper primitive integrals on each rod, propagates them through chains and compares against a reoptimized library across continuous transitions. The combined guarantees, the convergence argument in Lemma 3 and its smooth two-law consequence are additional results. They do not require an equivalence between a continuum domain and a rod graph.
+
+\sub{What has been checked}
+The baseline includes Lean proofs of the graph ceiling and even sharpness. In the three-law record the overlap module checks local identities. The global fixed-table refinement here is a written argument. For odd $m\ge3$, the declarations \texttt{Diode.Dual.witness} and \texttt{Diode.Dual.sharp} in \cite{tm} give a finite two-law construction and its restricted supremum. The formal table scales the two rows by $1-z$, absorbed by reciprocal scaling of the multipliers. It uses sufficiently small $z$ and does not rely on \eqref{oddS}. The single-row result is also formalized. The explicit estimates in this paper, the continuous extension and the interpretation of the physical model rely on the proofs given here.
+
+The accompanying index maps each claim to immutable sources and replay commands. The new scripts use rational arithmetic for the bridge calculations and all transition certificates. Decimals are for display. No measured data enter these comparisons.
+
+\sub{Disclosure}
+AI tools assisted derivation, literature checking, coding, numerical verification, figure preparation and writing. This manuscript has not been peer reviewed. There is no claim of experimental validation.
+
+\newpage
+\endgroup
+\topline{Sources}{References}
+\renewcommand{\refname}{\vspace{-2em}}
+\renewcommand{\markboth}[2]{}
+\begin{thebibliography}{11}
+\raggedright
+\setlength{\itemsep}{5pt}
+\bibitem{shih}T.-M. Shih, Z. Gao, Z. Guo, H. Merlitz, P. J. Pagni and Z. Chen.
+Maximal rectification ratios for idealized bi-segment thermal rectifiers.
+\emph{Scientific Reports} \textbf{5}, 12677 (2015). \doi{10.1038/srep12677}.
+\bibitem{du}F.-Y. Du, W. Zhang, H.-Q. Wang and J.-C. Zheng.
+Enhancement of thermal rectification by asymmetry engineering of thermal conductivity and geometric structure for multi-segment thermal rectifier.
+\emph{Chinese Physics B} \textbf{32}, 064402 (2023). \doi{10.1088/1674-1056/acc78c}.
+\bibitem{lv}C. Lv. Geometry-independent limits of passive thermal rectification: optimal bilayers and gains from material diversity. \emph{Research Square}, preprint v1 (17 September 2026). \doi{10.21203/rs.3.rs-11058050/v1}. Theorems 3.1 and 4.1, Proposition 5.1 and Appendix C.
+\bibitem{base}lzq49775-lgtm (maintainer). \emph{Theory records in thermal transport, stochastic thermodynamics and optimization}, Chapter 08 (2026). \href{https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.0.0}{Initial release} and \href{https://github.com/lzq49775-lgtm/theory-records/tree/583dacc6e8848dacb10fdeb5f1a47c3d7dd364b9/08-rectification}{v1.1.0, core and three bands}.
+\bibitem{odd}Same repository. \emph{Sharp topology gains in passive thermal rectification}. \href{https://github.com/lzq49775-lgtm/theory-records/tree/82b39240521d205ebbff53000c3c5897f2cd084a/08-rectification/odd-bands}{Odd bands, v1.2.0} and \href{https://github.com/lzq49775-lgtm/theory-records/tree/347499b15b14dd1dad15261b35f61180f64f5195/08-rectification/odd-bands}{r4, v1.3.0} (2026).
+\bibitem{tm}Same repository. \emph{Two conductivity laws suffice for sharp topology gains}. \href{https://github.com/lzq49775-lgtm/theory-records/tree/72baeb98084f04a41f289d63fdb94929bc20a517/08-rectification/two-materials}{TM1, v1.4.0} (2026). Section 7 and the accompanying Lean sources.
+\bibitem{unified}Same repository. \emph{Sharp topology gains for thermal rectification with two conductivity laws}. \href{https://github.com/lzq49775-lgtm/theory-records/tree/91940915ac8cdf5bd70bc0b935a6e1d21913baaf/08-rectification/unified-paper}{U1.1, v1.5.0} (2026). Sections 4--8.
+\bibitem{fc}Same repository. \emph{Topology gains at finite conductivity contrast in thermal rectification}. \href{https://github.com/lzq49775-lgtm/theory-records/tree/02c11acc275466e8d134b2ad53d225d44ec67f2e/08-rectification/finite-contrast}{FC1, v1.7.0} (2026). Theorems 1--2 and the exact arithmetic scripts.
+\bibitem{vozel}K. Vozel and A. Kitanovski. Numerical study of macroscopic thermal diodes: Influence of interface topography and contact resistance. \emph{iScience} \textbf{28}, 113724 (2025). \doi{10.1016/j.isci.2025.113724}.
+\bibitem{guo}G. Guo, C. Liu, Y. Yang, S. Yin, H. Gao and H. Ma.
+Macroscopic thin-walled thermal rectifier with variable contact area.
+\emph{Int. J. Heat Mass Transfer} \textbf{268}, 129075 (2026). \doi{10.1016/j.ijheatmasstransfer.2026.129075}.
+\bibitem{swoboda}T. Swoboda, K. Klinar, S. Abbasi, G. Brem, A. Kitanovski and M. Mu\~noz Rojo.
+Thermal rectification in multilayer phase change material structures for energy storage applications.
+\emph{iScience} \textbf{24}, 102843 (2021). \doi{10.1016/j.isci.2021.102843}.
+\end{thebibliography}
+\end{document}

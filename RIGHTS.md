@@ -4,6 +4,73 @@
 
 © 2026 各相应权利人。维护者账号标识记录的整理与发布责任。论文作者、贡献分工、合作方及单位权益按实际贡献和适用约定确定。推导、实现、核验、检索和写作使用了 AI 辅助。新增研究稿未经外部同行评议。
 
+## 本批开放许可的逐文件范围
+
+© 2026 各相应权利人。下表落实第 08 章 J1.1 来源说明中的许可范围，列明第 01 章 J1.1 的原件、改编与新增内容。只对有权许可的原创部分授权。所有既有材料保留原署名及原条款。数学事实、算法思想和数值不主张排他权。第三方作品、工具、依赖与嵌入字体仍适用其原条件。
+
+The following grants apply to the listed contributions to the extent the contributors hold the relevant rights. Earlier licenses and attributions remain in effect. The thermal manuscript’s licensing proposal is implemented here. See the [thermal sources](08-rectification/journal/NOTICE.md) and [transport changes](01-transport/journal/RIGHTS.md). Font subsets and third-party materials retain their own terms.
+
+| 文件 | 适用范围或来源 | 许可 |
+|---|---|---|
+| [01-transport/README.md](01-transport/README.md) | 新增导航或修订说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [01-transport/journal/README.md](01-transport/journal/README.md) | 自有文字及说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [01-transport/journal/RIGHTS.md](01-transport/journal/RIGHTS.md) | 自有文字及说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [01-transport/journal/checks/boundaries.py](01-transport/journal/checks/boundaries.py) | 原创程序 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [01-transport/journal/checks/charges.py](01-transport/journal/checks/charges.py) | 原创程序 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [01-transport/journal/checks/cores.py](01-transport/journal/checks/cores.py) | S5 原件，沿用原许可 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [01-transport/journal/checks/hits.py](01-transport/journal/checks/hits.py) | 原创程序 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [01-transport/journal/checks/law.py](01-transport/journal/checks/law.py) | S5 原件，沿用原许可 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [01-transport/journal/checks/parameters.py](01-transport/journal/checks/parameters.py) | S5 原件，沿用原许可 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [01-transport/journal/checks/recover.py](01-transport/journal/checks/recover.py) | 原创程序 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [01-transport/journal/checks/reference.py](01-transport/journal/checks/reference.py) | S5 原件，沿用原许可 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [01-transport/journal/paper/PFCT-S.pdf](01-transport/journal/paper/PFCT-S.pdf) | S5 改编文字、内嵌图和编排 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [01-transport/journal/paper/build.py](01-transport/journal/paper/build.py) | 改编 S5 脚本，保留原许可 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [01-transport/journal/paper/guide-zh.pdf](01-transport/journal/paper/guide-zh.pdf) | 自有文字、图形或编排 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [01-transport/journal/paper/guide-zh.typ](01-transport/journal/paper/guide-zh.typ) | 自有文字及说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [01-transport/journal/paper/main.typ](01-transport/journal/paper/main.typ) | S5 改编文字、内嵌图和编排 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [01-transport/journal/proof/Priced.lean](01-transport/journal/proof/Priced.lean) | S5 原件，沿用原许可 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [01-transport/journal/replay.py](01-transport/journal/replay.py) | 改编 S5 脚本，保留原许可 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/README.md](08-rectification/README.md) | 新增导航或修订说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/journal/NOTICE.md](08-rectification/journal/NOTICE.md) | 自有文字及说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/journal/README.md](08-rectification/journal/README.md) | 自有文字及说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/journal/REPRODUCE.md](08-rectification/journal/REPRODUCE.md) | 自有文字及说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/journal/abstract.md](08-rectification/journal/abstract.md) | 自有文字及说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/journal/checks/cases.py](08-rectification/journal/checks/cases.py) | 原创程序 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/journal/checks/crosscheck.py](08-rectification/journal/checks/crosscheck.py) | 原创程序 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/journal/checks/figures.py](08-rectification/journal/checks/figures.py) | 绘图程序，输出图形另列 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/journal/checks/guide.py](08-rectification/journal/checks/guide.py) | 生成导读的程序，输出文字另列 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/journal/checks/paper_check.py](08-rectification/journal/checks/paper_check.py) | 原创程序 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/journal/checks/transitions.py](08-rectification/journal/checks/transitions.py) | 原创程序 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/journal/evidence/cases.csv](08-rectification/journal/evidence/cases.csv) | 可保护的原创编排，不含数值本身 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/journal/evidence/chains.csv](08-rectification/journal/evidence/chains.csv) | 可保护的原创编排，不含数值本身 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/journal/evidence/links.csv](08-rectification/journal/evidence/links.csv) | 可保护的原创编排，不含数值本身 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/journal/evidence/paths.csv](08-rectification/journal/evidence/paths.csv) | 可保护的原创编排，不含数值本身 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/journal/evidence/rods.csv](08-rectification/journal/evidence/rods.csv) | 可保护的原创编排，不含数值本身 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/journal/evidence/sources.md](08-rectification/journal/evidence/sources.md) | 自有文字及说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/journal/evidence/states.csv](08-rectification/journal/evidence/states.csv) | 可保护的原创编排，不含数值本身 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/journal/evidence/transitions.csv](08-rectification/journal/evidence/transitions.csv) | 可保护的原创编排，不含数值本身 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/journal/guide.pdf](08-rectification/journal/guide.pdf) | 自有文字、图形或编排 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/journal/paper/article.pdf](08-rectification/journal/paper/article.pdf) | 新推导的表达、改编文字、自制图与编排 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/journal/paper/article.tex](08-rectification/journal/paper/article.tex) | 新推导的表达、改编文字、自制图与编排 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/journal/paper/cost.pdf](08-rectification/journal/paper/cost.pdf) | 自有文字、图形或编排 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/journal/paper/devices.pdf](08-rectification/journal/paper/devices.pdf) | 自有文字、图形或编排 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/journal/paper/stage.pdf](08-rectification/journal/paper/stage.pdf) | 自有文字、图形或编排 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/journal/paper/windows.pdf](08-rectification/journal/paper/windows.pdf) | 自有文字、图形或编排 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [CITATION.cff](CITATION.cff) | 新增导航或修订说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [LICENSE.md](LICENSE.md) | 新增导航或修订说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [PRIORITY.md](PRIORITY.md) | 新增导航或修订说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [READING.md](READING.md) | 新增导航或修订说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [README.md](README.md) | 新增导航或修订说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [RIGHTS.md](RIGHTS.md) | 新增导航或修订说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+
+**随附记录。** 下列数值记录与校验信息不另主张排他权。热整流的[包内散列](08-rectification/journal/SHA256SUMS.txt)、[历史模块](08-rectification/journal/evidence/modules.tsv)、[声明与依赖](08-rectification/journal/evidence/axioms.tsv)、[复算入口索引](08-rectification/journal/evidence/programs.tsv)和[算例输出](08-rectification/journal/evidence/checks.txt)用于定位证据。运输的[包内散列](01-transport/journal/sha256.json)列出其他 19 件文件，随附的 [BSD 文本](01-transport/journal/LICENSES/BSD-3-Clause.txt)与 [CC 文本](01-transport/journal/LICENSES/CC-BY-4.0.txt)按原文保留。根 [SHA256SUMS](SHA256SUMS) 覆盖两个目录。
+
+## 本批学术贡献与引用
+
+- **第 08 章。** 引用 [*Thermal rectification beyond series and parallel*](08-rectification/journal/paper/article.pdf)，请写明 J1.1、定理 3 或引理 3 与推论、具体设计和误差条件、版本及提交。阶梯表锐值和早期设计应同时标明 [U1.1](08-rectification/unified-paper/NOTICE.md)、[FC1](08-rectification/finite-contrast/NOTICE.md) 和实际采用的证明来源。保留[文献与先例](08-rectification/journal/evidence/sources.md)中列明的归属，包括 Lv 附录 C 的既有联合检验。
+- **第 01 章。** 引用 [*A deterministic approximation below four thirds for pure fixed-charge transportation with source fees*](01-transport/journal/paper/PFCT-S.pdf)，请写明 J1.1、定理 1、所用引理、程序或例子、版本及提交。保证沿用 [S5](01-transport/quantitative-improvement/)。注明 [Liang 等的模型](https://doi.org/10.1016/j.jcss.2026.103830)及实际引用的早期成果。第 7 节计费规则与最小需求有别，见第 11.3 节。
+- **许可与学术归属。** 原文、证明、代码和引用保留原贡献者与来源。账号仅代表合集维护者。学术引用建议不增加标准许可条件。两稿使用 AI 辅助，未经外部同行评议。本项目披露记录不保证全球首创或录用。
+
 ## v1.9.0 开放许可的逐文件范围
 
 下表仅涉及 L1 和配套导航中有权授权的新增部分。既有文稿和源码沿用各自原许可。引文、第三方程序、库和嵌入字体保留原有权利。数学事实、数值和散列本身不主张排他权。

@@ -6,7 +6,21 @@
 
 This collection publishes research drafts, mathematical arguments, Lean sources and computational certificates. Each chapter states its assumptions, relation to earlier work and verification limits. The collection is maintained by [lzq49775-lgtm](https://github.com/lzq49775-lgtm). The drafts used AI assistance and have not undergone external peer review.
 
-## v1.9.0 新增结果
+## 本次新增结果
+
+| 推荐入口 · Start here | 英文论文 · Paper | 中文导读与核验 · Reproduce |
+|---|---|---|
+| 08　热整流 J1.1 | [Thermal rectification beyond series and parallel](08-rectification/journal/paper/article.pdf) | [一页导读](08-rectification/journal/guide.pdf) · [证书与复算](08-rectification/journal/REPRODUCE.md) |
+| 01　运输 J1.1 | [A deterministic approximation below four thirds for pure fixed-charge transportation with source fees](01-transport/journal/paper/PFCT-S.pdf) | [一页导读](01-transport/journal/paper/guide-zh.pdf) · [算法与复算](01-transport/journal/README.md) |
+| 02　十八态局部补充 L1 · v1.9.0 | [An 18-state Markov oscillator at a strict local minimum of dissipation cost](02-coherence/local-minimum/paper/main.pdf) | [说明与复算](02-coherence/local-minimum/README.md) · [区间证书](02-coherence/local-minimum/proof/enclosures.json) |
+
+**热整流的新增结论。** 在每个内分界的指定窄窗内允许任意连续无过冲过渡。每根杆截面积与长度之比允许偏离 5% 以内，平台导热率和各温区宽度各允许偏离 1% 以内。以同一实际材料库重新优化串并联分母后，标称跨度 62 和 2000 的两个设计在联合扰动下，增益仍分别严格大于 1.006 和 1.153，实际导热率跨度分别小于 64 和 2048。定理 3 与[有理数证书](08-rectification/journal/evidence/transitions.csv)给出条件和估计。第 8 节另证固定表的窄窗极限及跨材料库的光滑两材料推论。这里研究理想稳态热流比，未测量节能率。
+
+**运输的合稿与补证。** 定理 1 沿用 [S5](01-transport/quantitative-improvement/) 的确定性费用上界 $(4/3-10^{-7})\mathrm{OPT}$。适用完全二分图上的平衡可分流运输，供需为正有理数，每个正单元只付所属行的非负有理固定费。新稿集中给出算法和中间证明，新增[配额计费](01-transport/journal/checks/charges.py)、[联合命中](01-transport/journal/checks/hits.py)、[实物恢复](01-transport/journal/checks/recover.py)和[边界测试](01-transport/journal/checks/boundaries.py)。固定参数下的复杂度保证不代表实际可部署速度。14 条 Lean 声明沿用 S5，覆盖局部和条件结论。
+
+**Reading the two manuscripts.** The heat paper adds continuous transition bounds and a stability argument. The transport paper assembles the earlier S5 guarantee with detailed constructions and new finite checks. The L1 local minimum remains above one. See the [bilingual guide](READING.md) for hypotheses, proof coverage and reproducible commands.
+
+## [v1.9.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.9.0) 新增结果
 
 **十八态马尔可夫振荡的严格局部极小。** [第 02 章 L1 · 英文稿定理 1](02-coherence/local-minimum/paper/main.pdf)在均匀稳态、双向支持的不可约链中，固定所选振荡模态的衰减率 $r=1$。相干比 $\rho\ge1$ 且允许并列主导时，存在耗散代价 $1.01713290820<Y_*<1.01713290821$ 的严格局部极小点。证明给出的充分半径为 $10^{-40}$，按全部 306 个有向速率的欧氏距离计算。允许全部 123 对缺边一起开启。
 
@@ -81,14 +95,14 @@ This collection publishes research drafts, mathematical arguments, Lean sources 
 
 | 研究问题 | 本版收录的主要结果 | 证据入口 |
 |---|---|---|
-| [01　固定费用运输](01-transport/) | [S5 定量改进](01-transport/quantitative-improvement/)、[S4.1 严格界](01-transport/strict-improvement/)、[S3 全局估计](01-transport/joint-comparison/)和早期算法 | [S5 英文稿](01-transport/quantitative-improvement/paper/PFCTS-S5.pdf) · [S4.1 英文稿](01-transport/strict-improvement/paper/PFCTS-S4.1.pdf) · [S3 英文稿](01-transport/joint-comparison/paper/PFCTS.pdf) · [旧联合证明](01-transport/05_Matching/independent/proof.md) · [候选定理](01-transport/05_Matching/局部取整/三分之四.md) |
+| [01　固定费用运输](01-transport/) | [S5 定量改进](01-transport/quantitative-improvement/)、[S4.1 严格界](01-transport/strict-improvement/)、[S3 全局估计](01-transport/joint-comparison/)和早期算法 | [合稿 J1.1](01-transport/journal/) · [S5 英文稿](01-transport/quantitative-improvement/paper/PFCTS-S5.pdf) · [S4.1 英文稿](01-transport/strict-improvement/paper/PFCTS-S4.1.pdf) · [S3 英文稿](01-transport/joint-comparison/paper/PFCTS.pdf) · [旧联合证明](01-transport/05_Matching/independent/proof.md) · [候选定理](01-transport/05_Matching/局部取整/三分之四.md) |
 | [02　振荡相干比与熵产](02-coherence/) | 有限双向马尔可夫网络的归一化熵产极值、取等分类、主导模态反例及[十一态方向判据](02-coherence/ordered-determinant/) | [全相干比推导](02-coherence/07_Coherence/全相干比精确解.md) · [十八态局部极小](02-coherence/local-minimum/) · [门槛 1 的必要条件](02-coherence/spectral-conditions/) · [主导性](02-coherence/08_Dominance/README.md) · [十一态排除与 22 态见证](02-coherence/leading-oscillations/) |
 | [03　二维对流](03-convection/) | 自由滑移、有限正 Prandtl 数下的双壁估计与有限 Rayleigh 数修正 | [标量优化与归约](03-convection/核验/Convection/README.md) |
 | [04　热记忆反超](04-memory/) | 不限历史、有限时间限速、两浴单调冷却三种制备条件的极值 | [基础定理](04-memory/base/Optimum.lean) · [单调冷却](04-memory/cooling/README.md) |
 | [05　热脉冲测量](05-pulses/) | 两次读数的峰温估计，以及有偏置和漂移时恢复周期峰谷温差的极小极大界 | [峰温](05-pulses/peak/Article.tex) · [峰谷温差](05-pulses/cycle/paper/Swing.tex) |
 | [06　换热分流](06-heat-split/) | 公开温度递推判据的四台反例、修正边际、损失上界和等出口问题 | [论文](06-heat-split/output/pdf/Allocation.pdf) · [等出口论文](06-heat-split/output/pdf/EqualOutlets.pdf) |
 | [07　蒸发喷雾](07-sprays/) | 粒径矩与剩余液量的交叉、移动前沿误差阶、带噪观测的可辨识性 | [交叉证明](07-sprays/theory.md) · [噪声界](07-sprays/noise/定理与证明.md) |
-| [08　被动热整流](08-rectification/) | [最少材料数](08-rectification/two-materials/)、[锐值及固定表间隙](08-rectification/odd-bands/)、杆数下界与扰动下的比较 | [统一英文稿](08-rectification/unified-paper/paper/article.pdf) · [有限跨度与误差界](08-rectification/finite-contrast/) · [复算](08-rectification/unified-paper/) · [三温区定理](08-rectification/three-bands/) · [中文导读](08-rectification/core/output/pdf/reading-guide-zh.pdf) · [锐值与间隙](08-rectification/odd-bands/paper/odd.pdf) · [早期英文稿](08-rectification/core/output/pdf/thermal-rectification.pdf) · [扰动](08-rectification/perturbations/) |
+| [08　被动热整流](08-rectification/) | [最少材料数](08-rectification/two-materials/)、[锐值及固定表间隙](08-rectification/odd-bands/)、杆数下界与扰动下的比较 | [合稿 J1.1](08-rectification/journal/) · [统一英文稿](08-rectification/unified-paper/paper/article.pdf) · [有限跨度与误差界](08-rectification/finite-contrast/) · [复算](08-rectification/unified-paper/) · [三温区定理](08-rectification/three-bands/) · [中文导读](08-rectification/core/output/pdf/reading-guide-zh.pdf) · [锐值与间隙](08-rectification/odd-bands/paper/odd.pdf) · [早期英文稿](08-rectification/core/output/pdf/thermal-rectification.pdf) · [扰动](08-rectification/perturbations/) |
 | [09　光伏热暴露](09-exposure/) | Arrhenius 连续能量查询的误差保证、编码和反例 | [理论推导](09-exposure/theory.md) · [记录格式](09-exposure/packet.md) |
 | [10　多孔芯压力约束](10-wick/) | 不确定热载荷下的供液、排汽和相对损失界 | [连续模型](10-wick/output/pdf/Bounds.pdf) · [离散模型](10-wick/discrete.md) |
 
