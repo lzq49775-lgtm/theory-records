@@ -4,7 +4,7 @@
 
 © 2026 各相应权利人。维护者账号标识记录的整理与发布责任。论文作者、贡献分工、合作方及单位权益按实际贡献和适用约定确定。推导、实现、核验、检索和写作使用了 AI 辅助。新增研究稿未经外部同行评议。
 
-## 本批开放许可的逐文件范围
+## v1.10.0 开放许可的逐文件范围
 
 © 2026 各相应权利人。下表落实第 08 章 J1.1 来源说明中的许可范围，列明第 01 章 J1.1 的原件、改编与新增内容。只对有权许可的原创部分授权。所有既有材料保留原署名及原条款。数学事实、算法思想和数值不主张排他权。第三方作品、工具、依赖与嵌入字体仍适用其原条件。
 
@@ -65,7 +65,11 @@ The following grants apply to the listed contributions to the extent the contrib
 
 **随附记录。** 下列数值记录与校验信息不另主张排他权。热整流的[包内散列](08-rectification/journal/SHA256SUMS.txt)、[历史模块](08-rectification/journal/evidence/modules.tsv)、[声明与依赖](08-rectification/journal/evidence/axioms.tsv)、[复算入口索引](08-rectification/journal/evidence/programs.tsv)和[算例输出](08-rectification/journal/evidence/checks.txt)用于定位证据。运输的[包内散列](01-transport/journal/sha256.json)列出其他 19 件文件，随附的 [BSD 文本](01-transport/journal/LICENSES/BSD-3-Clause.txt)与 [CC 文本](01-transport/journal/LICENSES/CC-BY-4.0.txt)按原文保留。根 [SHA256SUMS](SHA256SUMS) 覆盖两个目录。
 
-## 本批学术贡献与引用
+## v1.10.0 学术贡献与引用
+
+> lzq49775-lgtm (maintainer). *Theory records in thermal transport, stochastic thermodynamics and optimization*. [v1.10.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.10.0), 2026. First public source of this increment, [`07e23270498bdd3410425a7cbdbca2c89ca5f90c`](https://github.com/lzq49775-lgtm/theory-records/commit/07e23270498bdd3410425a7cbdbca2c89ca5f90c).
+
+引用版本包时可从[标签记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/git/ref/tags/v1.10.0)读取版本提交。
 
 - **第 08 章。** 引用 [*Thermal rectification beyond series and parallel*](08-rectification/journal/paper/article.pdf)，请写明 J1.1、定理 3 或引理 3 与推论、具体设计和误差条件、版本及提交。阶梯表锐值和早期设计应同时标明 [U1.1](08-rectification/unified-paper/NOTICE.md)、[FC1](08-rectification/finite-contrast/NOTICE.md) 和实际采用的证明来源。保留[文献与先例](08-rectification/journal/evidence/sources.md)中列明的归属，包括 Lv 附录 C 的既有联合检验。
 - **第 01 章。** 引用 [*A deterministic approximation below four thirds for pure fixed-charge transportation with source fees*](01-transport/journal/paper/PFCT-S.pdf)，请写明 J1.1、定理 1、所用引理、程序或例子、版本及提交。保证沿用 [S5](01-transport/quantitative-improvement/)。注明 [Liang 等的模型](https://doi.org/10.1016/j.jcss.2026.103830)及实际引用的早期成果。第 7 节计费规则与最小需求有别，见第 11.3 节。

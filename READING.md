@@ -68,6 +68,7 @@ Run these commands in the indicated directories of the release archive with Pyth
 
 | 版本 · Release | 本版收录 · Included work | 该批首次公开提交 · First public commit of this increment |
 |---|---|---|
+| [v1.10.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.10.0) | 08 · J1.1 / 01 · J1.1 | [`07e23270`](https://github.com/lzq49775-lgtm/theory-records/commit/07e23270498bdd3410425a7cbdbca2c89ca5f90c) |
 | [v1.9.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.9.0) | 02 · L1 | [`3d78ba67`](https://github.com/lzq49775-lgtm/theory-records/commit/3d78ba67895a794f3f6c6c117bdd54c36dc47e90) |
 | [v1.8.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.8.0) | 01 · S5 | [`84d48ff7`](https://github.com/lzq49775-lgtm/theory-records/commit/84d48ff735611ec003c898693103ce3038d4a7ca) |
 | [v1.7.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.7.0) | 08 · FC1 | [`e2caddee`](https://github.com/lzq49775-lgtm/theory-records/commit/e2caddeef7f3e65f378dc73ece9f30e3cc0d3a26) |

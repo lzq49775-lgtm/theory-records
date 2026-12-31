@@ -1,17 +1,19 @@
 cff-version: 1.2.0
-message: "Please cite the specific theorem or example, chapter, version, exact commit and original sources. See RIGHTS.md for file-level licensing. The account identifies the collection maintainer. Paper authorship is separate."
+message: "Please cite the specific theorem or example, chapter, version, exact commit and original sources. See RIGHTS.md for file-level licensing. The account identifies the collection maintainer. Paper authorship is separate. Cite the heat and PFCT-S manuscripts as chapters 08 and 01, respectively, revision J1.1. Credit S5 for the approximation guarantee."
 type: software
 title: "Theory records in thermal transport, stochastic thermodynamics and optimization"
 authors:
   - name: "lzq49775-lgtm"
     website: "https://github.com/lzq49775-lgtm"
-version: "1.9.0"
+version: "1.10.0"
 date-released: "2026-12-31"
 repository-code: "https://github.com/lzq49775-lgtm/theory-records"
-url: "https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.9.0"
-license-url: "https://github.com/lzq49775-lgtm/theory-records/blob/v1.9.0/RIGHTS.md"
+url: "https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.10.0"
+license-url: "https://github.com/lzq49775-lgtm/theory-records/blob/v1.10.0/RIGHTS.md"
 keywords:
   - "thermal transport"
   - "approximation algorithms"
   - "stochastic thermodynamics"
   - "Lean"
+  - "thermal rectification"
+  - "fixed-charge transportation"
