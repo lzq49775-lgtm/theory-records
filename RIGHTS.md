@@ -4,7 +4,7 @@
 
 © 2026 各相应权利人。维护者账号标识记录的整理与发布责任。论文作者、贡献分工、合作方及单位权益按实际贡献和适用约定确定。推导、实现、核验、检索和写作使用了 AI 辅助。新增研究稿未经外部同行评议。
 
-## 本批开放许可的逐文件范围
+## v1.4.0 开放许可的逐文件范围
 
 本表列明 TM1 及本次更新的原创部分。Python 和 Lean 证明源码适用 BSD-3-Clause，原创研究文字、排版源稿、自制图表及说明适用 CC BY 4.0。版本记录和导航仅本次新增的原创说明按此授权。计算事实、哈希值及数学结论本身不据此主张排他权。
 
@@ -44,7 +44,11 @@
 
 PDF 内嵌的 TeX Gyre Termes X、Latin Modern、Computer Modern 与 AMS 字体保留各自许可。不单独分发字体、外部工具、依赖或第三方论文。前述许可正文及版权声明继续适用于沿用的部分。
 
-## 本批学术贡献与引用
+## v1.4.0 学术贡献与引用
+
+> lzq49775-lgtm (maintainer). *Theory records in thermal transport, stochastic thermodynamics and optimization*. [v1.4.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.4.0), 2026. First public source of this increment, [`e481991118d9a7004c6a5c332fb637033c42583b`](https://github.com/lzq49775-lgtm/theory-records/commit/e481991118d9a7004c6a5c332fb637033c42583b).
+
+引用版本包时可从[标签记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/git/ref/tags/v1.4.0)读取版本提交。
 
 请引用 *Two conductivity laws suffice for sharp topology gains*，TM1，第 08 章，明确所用的定理 1、命题 2、表 2 或具体 Lean 声明，注明版本和完整提交。请区分既有两行偶数锐性、三行奇数构造和本次受限上确界。所用先例见[来源说明](08-rectification/two-materials/README.md)，包括 [C. Lv，Research Square v1](https://doi.org/10.21203/rs.3.rs-11058050/v1)。维护者账号标识发布责任，不代替实际作者。引用建议不增加标准许可条件。公开时间只表明本仓库披露，不保证首创、权属或录用。
 
