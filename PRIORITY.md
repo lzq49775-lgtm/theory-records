@@ -4,7 +4,13 @@
 
 本表记录本合集公开了哪些可检验的研究主张。[GitHub 首版发布记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/releases/tags/v1.0.0) 的 `published_at` 仅适用于 v1.0.0。后续补充另列，引用时请注明具体提交。各项研究的贡献以原文给定的假设、目标和证明为准。部分稿件提出的是待复核命题。记录维护者不据此代替论文作者署名。
 
-## 本批新增公开记录
+## v1.8.0 新增公开记录
+
+本次增量的[首次公开提交 `84d48ff735611ec003c898693103ce3038d4a7ca`](https://github.com/lzq49775-lgtm/theory-records/commit/84d48ff735611ec003c898693103ce3038d4a7ca)对应的 GitHub 仓库 `pushed_at` 为 **2026-12-31 07:58:38 UTC**。时间由公开推送后读取的仓库和分支头确定，仅适用于下列增量。第 01 章早期版本、S3、S4.1 的公开记录及既有声明沿用原版本。
+
+[版本树](https://github.com/lzq49775-lgtm/theory-records/tree/v1.8.0) · [标签提交](https://api.github.com/repos/lzq49775-lgtm/theory-records/git/ref/tags/v1.8.0) · [相对 v1.7.0 的变化](https://github.com/lzq49775-lgtm/theory-records/compare/v1.7.0...v1.8.0) · [发布页](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.8.0)
+
+版本提交补入首次推送记录、正式引用和校验清单。发布包的 UTC 上线时间见 [GitHub Release 记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/releases/tags/v1.8.0)中的 `published_at`。
 
 ### 第 01 章 · PFCT-S S5
 

@@ -4,7 +4,7 @@
 
 © 2026 各相应权利人。维护者账号标识记录的整理与发布责任。论文作者、贡献分工、合作方及单位权益按实际贡献和适用约定确定。推导、实现、核验、检索和写作使用了 AI 辅助。新增研究稿未经外部同行评议。
 
-## 本批开放许可的逐文件范围
+## v1.8.0 开放许可的逐文件范围
 
 仅限所列文件中有权授权的新增原创部分。既有材料仍按各版本原许可使用。数学事实、散列和机器输出不据此主张排他权。第三方文献、库、工具和嵌入字体保留原权利。
 
@@ -30,7 +30,11 @@
 
 [目录清单](01-transport/quantitative-improvement/sha256.json)登记 11 项公开内容。[根清单](SHA256SUMS)另覆盖目录清单本身。保留 S5 的论文、排版源稿、参数证书、程序与 Lean 原件。导读按公开目录调整，运行输出可本地复现。三份修订程序保留 [S4.1 的权利和许可说明](https://github.com/lzq49775-lgtm/theory-records/blob/db5c8309ba81d7a581297ec6bc2cb964857d3a8e/RIGHTS.md)。
 
-## 本批学术贡献与引用
+## v1.8.0 学术贡献与引用
+
+> lzq49775-lgtm (maintainer). *Theory records in thermal transport, stochastic thermodynamics and optimization*. [v1.8.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.8.0), 2026. First public source of this increment, [`84d48ff735611ec003c898693103ce3038d4a7ca`](https://github.com/lzq49775-lgtm/theory-records/commit/84d48ff735611ec003c898693103ce3038d4a7ca).
+
+引用版本包时可从[标签记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/git/ref/tags/v1.8.0)读取版本提交。
 
 引用 [*Priced cancellations in fixed-charge transportation with source fees*](01-transport/quantitative-improvement/paper/PFCTS-S5.pdf) 请注明第 01 章 S5、定理 1、版本及提交，列明实际使用的引理、测试及源码声明。第 7–9 节给出删除价与撤销律，第 10 节给出取整构造，第 11–12 节恢复和合并费用。请同时注明 [Liang 等的原模型](https://doi.org/10.1016/j.jcss.2026.103830)、[早期算法](01-transport/05_Matching/)、[S3](01-transport/joint-comparison/paper/main.typ) 和 [S4.1](01-transport/strict-improvement/paper/main.typ) 中沿用的思想与方法。
 
