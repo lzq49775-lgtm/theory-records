@@ -4,6 +4,39 @@
 
 © 2026 各相应权利人。维护者账号标识记录的整理与发布责任。论文作者、贡献分工、合作方及单位权益按实际贡献和适用约定确定。推导、实现、核验、检索和写作使用了 AI 辅助。新增研究稿未经外部同行评议。
 
+## 本批开放许可的逐文件范围
+
+下表只涵盖本次新增或修订且有权授权的原创部分。Python、Lean 源文件用 BSD-3-Clause。原创论文、排版源稿及新增说明用 CC BY 4.0。旧版材料保留原许可与署名。文献、第三方工具、数学库和 PDF 嵌入字体各自保留原权利。数学事实和校验摘要不据此主张排他权。
+
+| 文件 | 新增或修订部分 | 许可 |
+|---|---|---|
+| [01-transport/README.md](01-transport/README.md) | 原创文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [01-transport/strict-improvement/Algorithm.md](01-transport/strict-improvement/Algorithm.md) | 原创文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [01-transport/strict-improvement/README.md](01-transport/strict-improvement/README.md) | 原创文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [01-transport/strict-improvement/checks/credit.py](01-transport/strict-improvement/checks/credit.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [01-transport/strict-improvement/checks/deletions.py](01-transport/strict-improvement/checks/deletions.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [01-transport/strict-improvement/checks/reference.py](01-transport/strict-improvement/checks/reference.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [01-transport/strict-improvement/checks/stress.py](01-transport/strict-improvement/checks/stress.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [01-transport/strict-improvement/paper/PFCTS-S4.1.pdf](01-transport/strict-improvement/paper/PFCTS-S4.1.pdf) | 英文论文原创内容 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [01-transport/strict-improvement/paper/build.py](01-transport/strict-improvement/paper/build.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [01-transport/strict-improvement/paper/main.typ](01-transport/strict-improvement/paper/main.typ) | 论文排版源稿 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [01-transport/strict-improvement/proof/Deletion.lean](01-transport/strict-improvement/proof/Deletion.lean) | 辅助证明源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [01-transport/strict-improvement/proof/Gain.lean](01-transport/strict-improvement/proof/Gain.lean) | 辅助证明源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [01-transport/strict-improvement/replay.py](01-transport/strict-improvement/replay.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [CITATION.cff](CITATION.cff) | 引用元数据中的原创说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [LICENSE.md](LICENSE.md) | 原创文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [PRIORITY.md](PRIORITY.md) | 原创文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [README.md](README.md) | 原创文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [RIGHTS.md](RIGHTS.md) | 原创文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+
+[公开目录清单](01-transport/strict-improvement/sha256.json)和[根清单](SHA256SUMS)记录相应文件的校验值。研究稿和检查源文件按 S4.1 原件收录，导读按公开路径整理，运行输出通过程序复现。
+
+## 本批学术贡献与引用
+
+引用 [*Below four thirds for transportation with source-dependent fixed charges*](01-transport/strict-improvement/paper/PFCTS-S4.1.pdf) 请注明第 01 章、S4.1、定理 1、版本及提交，并列明实际使用的引理、算例或源码声明。删除与恢复见第 9.2 至 10 节，三项加权见第 12 节。请同时注明 [Liang 等的原模型](https://doi.org/10.1016/j.jcss.2026.103830)、[早期分层研究](01-transport/05_Matching/)和 [S3 原稿](01-transport/joint-comparison/paper/main.typ)中沿用的方法。S4.1 重述了所需的历史不变量、移位、配额网格、匹配与恢复方法，并改变了装填和取整步骤。
+
+账号仅标识维护责任。请保留实际贡献者及先例。引用建议不增加开放许可条件。AI 辅助研究，未经外部同行评议，公开时间不保证世界范围首创或录用。
+
 ## v1.5.0 开放许可的逐文件范围
 
 下表只涵盖本次新增且有权授权的原创部分。程序用 BSD-3-Clause。论文、排版源文件、自制图表和新增说明用 CC BY 4.0。数值、公式所述事实及摘要散列不据此主张排他权。以本表确认各项目来源说明中提出的许可范围。
