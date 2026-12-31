@@ -6,7 +6,15 @@
 
 This collection publishes research drafts, mathematical arguments, Lean sources and computational certificates. Each chapter states its assumptions, relation to earlier work and verification limits. The collection is maintained by [lzq49775-lgtm](https://github.com/lzq49775-lgtm). The drafts used AI assistance and have not undergone external peer review.
 
-## v1.6.0 新增结果
+## 本次新增结果
+
+**有限导热率跨度下，改变接法能提高多少整流比？**　[第 08 章 FC1 英文稿](08-rectification/finite-contrast/paper/article.pdf)比较固定杆网与同表任意有限串并联装置的最优整流比。标称跨度 64 的三材料九杆例增益为 $216084809/162018745>4/3$。跨度 2000 的四材料十二杆例增益超过 2.027。
+
+[误差界与复算](08-rectification/finite-contrast/)允许各杆几何系数变化 5%、每项导热率和每个温区宽度变化 1%，两次换向共用变化后的参数，串并联基准随表重新优化。选标称跨度 62 和 2000 时，实际跨度分别低于 64 和 2048，增益仍分别大于 1.025 和 1.341。结论限于理想稳态模型，未证明给定跨度下全局最优，也没有实测性能或节能率结论。
+
+[总体理论 U1.1](08-rectification/unified-paper/paper/article.pdf) · [有限跨度设计与接线](08-rectification/finite-contrast/paper/networks.pdf) · [数据表](08-rectification/finite-contrast/data/summary.csv) · [可复算范围](08-rectification/finite-contrast/audit/validation.md)
+
+## [v1.6.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.6.0) 新增结果
 
 **按供给行收取固定费的运输问题。** [第 01 章英文预印稿 S4.1](01-transport/strict-improvement/paper/PFCTS-S4.1.pdf)给出确定性近似保证 $C\le(4/3-2^{-166})\mathrm{OPT}$。模型要求完整二分图、正有理供需精确平衡、可分流，每个正单元只付所属行一次非负有理固定费，无按量费用。
 
@@ -64,7 +72,7 @@ This collection publishes research drafts, mathematical arguments, Lean sources 
 | [05　热脉冲测量](05-pulses/) | 两次读数的峰温估计，以及有偏置和漂移时恢复周期峰谷温差的极小极大界 | [峰温](05-pulses/peak/Article.tex) · [峰谷温差](05-pulses/cycle/paper/Swing.tex) |
 | [06　换热分流](06-heat-split/) | 公开温度递推判据的四台反例、修正边际、损失上界和等出口问题 | [论文](06-heat-split/output/pdf/Allocation.pdf) · [等出口论文](06-heat-split/output/pdf/EqualOutlets.pdf) |
 | [07　蒸发喷雾](07-sprays/) | 粒径矩与剩余液量的交叉、移动前沿误差阶、带噪观测的可辨识性 | [交叉证明](07-sprays/theory.md) · [噪声界](07-sprays/noise/定理与证明.md) |
-| [08　被动热整流](08-rectification/) | [最少材料数](08-rectification/two-materials/)、[锐值及固定表间隙](08-rectification/odd-bands/)、杆数下界与扰动下的比较 | [统一英文稿](08-rectification/unified-paper/paper/article.pdf) · [复算](08-rectification/unified-paper/) · [三温区定理](08-rectification/three-bands/) · [中文导读](08-rectification/core/output/pdf/reading-guide-zh.pdf) · [锐值与间隙](08-rectification/odd-bands/paper/odd.pdf) · [早期英文稿](08-rectification/core/output/pdf/thermal-rectification.pdf) · [扰动](08-rectification/perturbations/) |
+| [08　被动热整流](08-rectification/) | [最少材料数](08-rectification/two-materials/)、[锐值及固定表间隙](08-rectification/odd-bands/)、杆数下界与扰动下的比较 | [统一英文稿](08-rectification/unified-paper/paper/article.pdf) · [有限跨度与误差界](08-rectification/finite-contrast/) · [复算](08-rectification/unified-paper/) · [三温区定理](08-rectification/three-bands/) · [中文导读](08-rectification/core/output/pdf/reading-guide-zh.pdf) · [锐值与间隙](08-rectification/odd-bands/paper/odd.pdf) · [早期英文稿](08-rectification/core/output/pdf/thermal-rectification.pdf) · [扰动](08-rectification/perturbations/) |
 | [09　光伏热暴露](09-exposure/) | Arrhenius 连续能量查询的误差保证、编码和反例 | [理论推导](09-exposure/theory.md) · [记录格式](09-exposure/packet.md) |
 | [10　多孔芯压力约束](10-wick/) | 不确定热载荷下的供液、排汽和相对损失界 | [连续模型](10-wick/output/pdf/Bounds.pdf) · [离散模型](10-wick/discrete.md) |
 

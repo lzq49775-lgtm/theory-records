@@ -4,6 +4,45 @@
 
 © 2026 各相应权利人。维护者账号标识记录的整理与发布责任。论文作者、贡献分工、合作方及单位权益按实际贡献和适用约定确定。推导、实现、核验、检索和写作使用了 AI 辅助。新增研究稿未经外部同行评议。
 
+## 本批开放许可的逐文件范围
+
+仅覆盖 FC1 与本批导读中有权授权的原创部分。保留历次署名和许可。数值、数学事实、机器输出及散列不据此主张排他权。第三方软件、文献及嵌入字体适用各自原条款。
+
+| 文件 | 新增或修订部分 | 许可 |
+|---|---|---|
+| [08-rectification/README.md](08-rectification/README.md) | 原创文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/finite-contrast/NOTICE.md](08-rectification/finite-contrast/NOTICE.md) | 原创文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/finite-contrast/README.md](08-rectification/finite-contrast/README.md) | 原创文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/finite-contrast/audit/sources.md](08-rectification/finite-contrast/audit/sources.md) | 原创文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/finite-contrast/audit/validation.md](08-rectification/finite-contrast/audit/validation.md) | 原创文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/finite-contrast/checks/design.py](08-rectification/finite-contrast/checks/design.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/finite-contrast/checks/draw.py](08-rectification/finite-contrast/checks/draw.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/finite-contrast/checks/eliminate.py](08-rectification/finite-contrast/checks/eliminate.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/finite-contrast/checks/paper_check.py](08-rectification/finite-contrast/checks/paper_check.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/finite-contrast/checks/polynomial.py](08-rectification/finite-contrast/checks/polynomial.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/finite-contrast/checks/replay.py](08-rectification/finite-contrast/checks/replay.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/finite-contrast/data/devices.json](08-rectification/finite-contrast/data/devices.json) | 合成设计的原创编排 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/finite-contrast/data/nodes.csv](08-rectification/finite-contrast/data/nodes.csv) | 合成数表的原创编排 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/finite-contrast/data/rods.csv](08-rectification/finite-contrast/data/rods.csv) | 合成数表的原创编排 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/finite-contrast/data/series.csv](08-rectification/finite-contrast/data/series.csv) | 合成数表的原创编排 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/finite-contrast/data/summary.csv](08-rectification/finite-contrast/data/summary.csv) | 合成数表的原创编排 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/finite-contrast/paper/article.pdf](08-rectification/finite-contrast/paper/article.pdf) | 英文论文原创内容 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/finite-contrast/paper/article.tex](08-rectification/finite-contrast/paper/article.tex) | 英文论文排版源稿 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/finite-contrast/paper/networks.pdf](08-rectification/finite-contrast/paper/networks.pdf) | 自制接线图 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [CITATION.cff](CITATION.cff) | 引用元数据中的原创说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [LICENSE.md](LICENSE.md) | 原创文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [PRIORITY.md](PRIORITY.md) | 原创文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [README.md](README.md) | 原创文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [RIGHTS.md](RIGHTS.md) | 原创文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+
+[目录清单](08-rectification/finite-contrast/SHA256SUMS.txt)核对 18 项公开内容。[根清单](SHA256SUMS)同时覆盖目录清单。论文、图、程序、数据和来源对照保留原件。导读、核验说明和许可页按公开目录调整，运行输出可本地生成。
+
+## 本批学术贡献与引用
+
+引用 [*Topology gains at finite conductivity contrast in thermal rectification*](08-rectification/finite-contrast/paper/article.pdf) 请注明第 08 章 FC1、版本和提交。同表分母见引理 1，固定杆数族见定理 1，联合误差界见定理 2 与第 5.1 节。引用数值时请注明设计键、标称跨度、误差范围和分母的定义，并列出实际使用的[早期模型、U1.1、TM1 与原始文献](08-rectification/finite-contrast/audit/sources.md)。
+
+账号标识合集维护责任。学术引用建议不增加许可条件。公开时间仅记录本项目披露，不能证明全球首创或保证录用。
+
 ## v1.6.0 开放许可的逐文件范围
 
 下表只涵盖本次新增或修订且有权授权的原创部分。Python、Lean 源文件用 BSD-3-Clause。原创论文、排版源稿及新增说明用 CC BY 4.0。旧版材料保留原许可与署名。文献、第三方工具、数学库和 PDF 嵌入字体各自保留原权利。数学事实和校验摘要不据此主张排他权。
