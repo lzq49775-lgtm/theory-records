@@ -2,7 +2,11 @@
 
 **How much can network topology improve thermal rectification?**
 
-[两材料补充 TM1](two-materials/) · [全部温区数的锐值与复算](odd-bands/) · [锐值与间隙英文稿](odd-bands/paper/odd.pdf) · [英文稿](core/output/pdf/thermal-rectification.pdf) · [中文导读](core/output/pdf/reading-guide-zh.pdf) · [原始证明](core/README.md) · [三温区定理](three-bands/proof.md) · [独立复核](three-bands/review/) · [误差与反转点](perturbations/README.md)
+**推荐从[统一英文稿](unified-paper/paper/article.pdf)读起。** [复算与数据](unified-paper/) · [证明范围](unified-paper/audit/validation.md) · [历史归属](unified-paper/NOTICE.md)
+
+统一稿把同表比较、固定表间隙和两材料构造连成一条证明。八杆漏热检验展示了有限例的裕度。在第一层即停的反例只排除给定端点间的直接并联。首次触壁计数复算了三、五温区有限图。下列独立成果保留原文及版本专属的 Lean 证明与算法。
+
+[两材料补充 TM1](two-materials/) · [全部温区数的锐值与复算](odd-bands/) · [锐值与间隙英文稿](odd-bands/paper/odd.pdf) · [早期英文稿](core/output/pdf/thermal-rectification.pdf) · [中文导读](core/output/pdf/reading-guide-zh.pdf) · [原始证明](core/README.md) · [三温区定理](three-bands/proof.md) · [独立复核](three-bands/review/) · [误差与反转点](perturbations/README.md)
 
 在两端稳态傅里叶网络中，每根理想导热杆只使用一种材料，换向前后保持相同的正几何系数。整流比为两次端流绝对值中较大者与较小者之比。固定材料表，记最优串并联整流比为 $S$，任意有限网络的整流比上确界为 $G$。允许材料在共同的 $m$ 个温区内分别为正常数。
 

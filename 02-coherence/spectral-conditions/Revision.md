@@ -1,0 +1,10 @@
+# S4.1 revision note
+
+This edition supersedes the S4 manuscript. It retains the eleven-state assumptions, the two inequalities in Theorem 2, the spectral sum in equation (19) and the bounds of 11 through 19 on the two state minima.
+
+- Section 1.1 specifies what the spectral argument leaves open. A real rival at $-r$ and a nonreal rival with the same decay and positive frequency at most $131\omega/139$ are not excluded by this comparison. We give no eleven-state example of either tie. The gap statement for an eligible leading pair is conditional on its existence.
+- Proposition 3 explicitly requires $\rho\ge1$ and $Y<1$ also in its weak-dominance clause. In the complete-support boundary case the least off-diagonal rate gives room for the perturbation. In the block argument only the selected real plane must be invariant. An arbitrary off-diagonal block leaves the characteristic polynomial equal to the product of the diagonal-block polynomials. The symmetric changes on previously missing pairs in equation (6) have zero entropy cost.
+- Section 1.3 separates the two orders of new rates in the shortcut perturbation from the subsequent rational approximation. A positive perturbation size is fixed before approximating inside the open set of complete-support generators. There is no assertion of entropy continuity at an absent edge along arbitrary paths.
+- Section 5.2 explains which checks are shared. Use the full driver, `python -B replay.py`. The alternate Bernstein and four-index calculation depends on the coverage, sign and pairing checks in the first pass. The six Python files and the coefficient table are byte-identical to S4. A fresh run reproduced the S4 log, including the original certificate identifier.
+
+The two minima are still unknown. The weak-to-strict argument does not settle sparse ties at $\rho=1$. This is a research supplement without peer review or an end-to-end formal proof.

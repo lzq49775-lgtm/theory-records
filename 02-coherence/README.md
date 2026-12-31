@@ -32,6 +32,14 @@ python -B 核验/SmallNetwork/verify_network.py 08_Dominance/witness19.csv
 
 研究稿，未经外部同行评议。引用请列出题名、版本、提交标识和相关先例。记录维护者为 lzq49775-lgtm。见[仓库声明](../RIGHTS.md)。
 
+## 门槛 1 下十一态链必须满足什么条件？
+
+[英文稿 S4.1](spectral-conditions/paper/main.pdf) · [假设、定理与复算](spectral-conditions/) · [方法与来源](spectral-conditions/sources.md)
+
+这里要求不可约、双向支持和均匀稳态。令 $\rho=\omega/r$、$Y=\sigma r/\omega^2$，其中 $-r+i\omega$ 位于上半平面。十一态的全谱中至多一对共轭根满足 $\rho\ge1$ 且 $Y\le1$，按代数重数计。合格时对称部分的谱隙小于 $0.9997r$。若这对根还满足弱主导，酉 Schur 形严格上三角部分的 Frobenius 范数必须大于 $r/20$。
+
+对任意有限态数，严格主导且 $\rho\ge1$、$Y<1$ 的原问题可化为全支撑整数跳率、$\rho>1$ 的严格主导问题。整数化没有给出跳率上限。原门槛下两种最少态数的界仍是 $11\le N_{\rm w}(1)\le N_{\rm s}(1)\le19$。书面证明使用区间证书，尚未端到端形式化。
+
 ## 门槛 5/4 下的主导振荡
 
 [英文稿定理 1](leading-oscillations/paper/main.pdf)讨论均匀稳态的有限不可约双向支持网络。在十一态、$\rho\ge5/4$ 且 $Y=\sigma r/\omega^2\le1$ 时，存在其衰减率严格小于 $0.999r$ 的非零谱点。新证明覆盖 $[1.25,1.35]$，较高段和十态及以下的排除沿用[本章旧证明](核验/ElevenState/README.md)及[十态下界](核验/TenState/README.md)。

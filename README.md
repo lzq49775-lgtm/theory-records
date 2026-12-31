@@ -6,7 +6,13 @@
 
 This collection publishes research drafts, mathematical arguments, Lean sources and computational certificates. Each chapter states its assumptions, relation to earlier work and verification limits. The collection is maintained by [lzq49775-lgtm](https://github.com/lzq49775-lgtm). The drafts used AI assistance and have not undergone external peer review.
 
-## v1.4.0 新增结果
+## 本次新增结果
+
+**十一态中能有几对合格的振荡根？**　[第 02 章补充 S4.1](02-coherence/spectral-conditions/)证明，在均匀稳态、双向支持的不可约链中，满足 $\rho\ge1$ 和 $Y\le1$ 的共轭对至多一对，重根也按重数计。四次矩不等式给出对称部分的谱隙上限和弱主导所需的非正规性下限。另给出严格主导问题的整数跳率归约。门槛 1 的原整数界仍为 11 至 19。证据包括书面推导和可重放的区间证书。
+
+**热整流的同表增益能有多大？**　[第 08 章统一英文稿 U1.1](08-rectification/unified-paper/paper/article.pdf)汇集奇偶两类证明。新增八杆并联漏热阈值、单步停树的直接旁路障碍、首次触壁计数和三幅图。$m\ge3$ 时，跨表上确界是至多为 $m$ 的最大奇数，每张固定正表都与它有严格间隙。[复算与历史版本](08-rectification/unified-paper/)区分已有 Lean 证明、书面推导和有限实例。
+
+## [v1.4.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.4.0) 新增结果
 
 **热整流最少需要几种材料？**　[两材料补充 TM1](08-rectification/two-materials/)给出答案。对 $m\ge3$ 个温区，两种材料足以逼近跨表锐值 $2\lfloor(m-1)/2\rfloor+1$，单材料始终互易。可同时要求等宽、逐列乘积恒定以及任意给定的 $1<S<1+\delta$。精度改变时可以更换材料表。
 
@@ -46,13 +52,13 @@ This collection publishes research drafts, mathematical arguments, Lean sources 
 | 研究问题 | 本版收录的主要结果 | 证据入口 |
 |---|---|---|
 | [01　固定费用运输](01-transport/) | [统一多项式指数的全局估计](01-transport/joint-comparison/)及旧版分层和联合算法 | [新研究稿](01-transport/joint-comparison/paper/PFCTS.pdf) · [旧联合证明](01-transport/05_Matching/independent/proof.md) · [候选定理](01-transport/05_Matching/局部取整/三分之四.md) |
-| [02　振荡相干比与熵产](02-coherence/) | 有限双向马尔可夫网络的归一化熵产极值、取等分类、主导模态反例及[十一态方向判据](02-coherence/ordered-determinant/) | [全相干比推导](02-coherence/07_Coherence/全相干比精确解.md) · [主导性](02-coherence/08_Dominance/README.md) · [十一态排除与 22 态见证](02-coherence/leading-oscillations/) |
+| [02　振荡相干比与熵产](02-coherence/) | 有限双向马尔可夫网络的归一化熵产极值、取等分类、主导模态反例及[十一态方向判据](02-coherence/ordered-determinant/) | [全相干比推导](02-coherence/07_Coherence/全相干比精确解.md) · [门槛 1 的必要条件](02-coherence/spectral-conditions/) · [主导性](02-coherence/08_Dominance/README.md) · [十一态排除与 22 态见证](02-coherence/leading-oscillations/) |
 | [03　二维对流](03-convection/) | 自由滑移、有限正 Prandtl 数下的双壁估计与有限 Rayleigh 数修正 | [标量优化与归约](03-convection/核验/Convection/README.md) |
 | [04　热记忆反超](04-memory/) | 不限历史、有限时间限速、两浴单调冷却三种制备条件的极值 | [基础定理](04-memory/base/Optimum.lean) · [单调冷却](04-memory/cooling/README.md) |
 | [05　热脉冲测量](05-pulses/) | 两次读数的峰温估计，以及有偏置和漂移时恢复周期峰谷温差的极小极大界 | [峰温](05-pulses/peak/Article.tex) · [峰谷温差](05-pulses/cycle/paper/Swing.tex) |
 | [06　换热分流](06-heat-split/) | 公开温度递推判据的四台反例、修正边际、损失上界和等出口问题 | [论文](06-heat-split/output/pdf/Allocation.pdf) · [等出口论文](06-heat-split/output/pdf/EqualOutlets.pdf) |
 | [07　蒸发喷雾](07-sprays/) | 粒径矩与剩余液量的交叉、移动前沿误差阶、带噪观测的可辨识性 | [交叉证明](07-sprays/theory.md) · [噪声界](07-sprays/noise/定理与证明.md) |
-| [08　被动热整流](08-rectification/) | [最少材料数](08-rectification/two-materials/)、[锐值及固定表间隙](08-rectification/odd-bands/)、杆数下界与扰动下的比较 | [三温区定理](08-rectification/three-bands/) · [中文导读](08-rectification/core/output/pdf/reading-guide-zh.pdf) · [锐值与间隙](08-rectification/odd-bands/paper/odd.pdf) · [早期英文稿](08-rectification/core/output/pdf/thermal-rectification.pdf) · [扰动](08-rectification/perturbations/) |
+| [08　被动热整流](08-rectification/) | [最少材料数](08-rectification/two-materials/)、[锐值及固定表间隙](08-rectification/odd-bands/)、杆数下界与扰动下的比较 | [统一英文稿](08-rectification/unified-paper/paper/article.pdf) · [复算](08-rectification/unified-paper/) · [三温区定理](08-rectification/three-bands/) · [中文导读](08-rectification/core/output/pdf/reading-guide-zh.pdf) · [锐值与间隙](08-rectification/odd-bands/paper/odd.pdf) · [早期英文稿](08-rectification/core/output/pdf/thermal-rectification.pdf) · [扰动](08-rectification/perturbations/) |
 | [09　光伏热暴露](09-exposure/) | Arrhenius 连续能量查询的误差保证、编码和反例 | [理论推导](09-exposure/theory.md) · [记录格式](09-exposure/packet.md) |
 | [10　多孔芯压力约束](10-wick/) | 不确定热载荷下的供液、排汽和相对损失界 | [连续模型](10-wick/output/pdf/Bounds.pdf) · [离散模型](10-wick/discrete.md) |
 

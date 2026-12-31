@@ -4,6 +4,52 @@
 
 © 2026 各相应权利人。维护者账号标识记录的整理与发布责任。论文作者、贡献分工、合作方及单位权益按实际贡献和适用约定确定。推导、实现、核验、检索和写作使用了 AI 辅助。新增研究稿未经外部同行评议。
 
+## 本批开放许可的逐文件范围
+
+下表只涵盖本次新增且有权授权的原创部分。程序用 BSD-3-Clause。论文、排版源文件、自制图表和新增说明用 CC BY 4.0。数值、公式所述事实及摘要散列不据此主张排他权。以本表确认各项目来源说明中提出的许可范围。
+
+| 文件 | 新增或修订部分 | 许可 |
+|---|---|---|
+| [02-coherence/README.md](02-coherence/README.md) | 研究文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [02-coherence/spectral-conditions/README.md](02-coherence/spectral-conditions/README.md) | 研究文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [02-coherence/spectral-conditions/Revision.md](02-coherence/spectral-conditions/Revision.md) | 研究文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [02-coherence/spectral-conditions/audit.py](02-coherence/spectral-conditions/audit.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [02-coherence/spectral-conditions/cert.json](02-coherence/spectral-conditions/cert.json) | 合成证书中可保护的选择及编排 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [02-coherence/spectral-conditions/controls.py](02-coherence/spectral-conditions/controls.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [02-coherence/spectral-conditions/paper/main.pdf](02-coherence/spectral-conditions/paper/main.pdf) | 论文及自制图表 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [02-coherence/spectral-conditions/paper/main.typ](02-coherence/spectral-conditions/paper/main.typ) | 英文稿及排版源文件 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [02-coherence/spectral-conditions/rational.py](02-coherence/spectral-conditions/rational.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [02-coherence/spectral-conditions/replay.py](02-coherence/spectral-conditions/replay.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [02-coherence/spectral-conditions/sector.py](02-coherence/spectral-conditions/sector.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [02-coherence/spectral-conditions/sources.md](02-coherence/spectral-conditions/sources.md) | 研究文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [02-coherence/spectral-conditions/verify.py](02-coherence/spectral-conditions/verify.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/README.md](08-rectification/README.md) | 研究文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/unified-paper/NOTICE.md](08-rectification/unified-paper/NOTICE.md) | 研究文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/unified-paper/README.md](08-rectification/unified-paper/README.md) | 研究文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/unified-paper/audit/sources.md](08-rectification/unified-paper/audit/sources.md) | 研究文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/unified-paper/audit/validation.md](08-rectification/unified-paper/audit/validation.md) | 研究文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/unified-paper/checks/draw.py](08-rectification/unified-paper/checks/draw.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/unified-paper/checks/exact.py](08-rectification/unified-paper/checks/exact.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/unified-paper/checks/paper_check.py](08-rectification/unified-paper/checks/paper_check.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/unified-paper/paper/article.pdf](08-rectification/unified-paper/paper/article.pdf) | 论文及自制图表 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/unified-paper/paper/article.tex](08-rectification/unified-paper/paper/article.tex) | 英文稿及排版源文件 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/unified-paper/paper/bridge.pdf](08-rectification/unified-paper/paper/bridge.pdf) | 自绘矢量图 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/unified-paper/paper/sequence.pdf](08-rectification/unified-paper/paper/sequence.pdf) | 自绘矢量图 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/unified-paper/paper/stage.pdf](08-rectification/unified-paper/paper/stage.pdf) | 自绘矢量图 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [CITATION.cff](CITATION.cff) | 引用元数据中的原创说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [LICENSE.md](LICENSE.md) | 研究文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [PRIORITY.md](PRIORITY.md) | 研究文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [README.md](README.md) | 研究文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [RIGHTS.md](RIGHTS.md) | 研究文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+
+[第 02 章先例](02-coherence/spectral-conditions/sources.md)中的流分解、标量几何与早期整数界保留原有来源。[第 08 章来源](08-rectification/unified-paper/NOTICE.md)分别列明早期数据、r4 和 TM1 贡献。统一稿改写了证明并重绘图表，未变更早期文件的许可。依赖、嵌入字体和外部论文各保留原权利。两份导读和热整流复算说明经发布整理，改用命令复现输出，补充同版本路径。
+
+## 本批学术贡献与引用
+
+- 第 02 章请标注 *Spectral uniqueness and amplitude relaxation in eleven-state Markov oscillators*，S4.1，定理 1、定理 2 或命题 3 及相应证书。注明 [Newton 的原问题](https://doi.org/10.5281/zenodo.25101246)和[早期界](02-coherence/08_Dominance/)。命题 3 的整数化要求 $Y<1$，不能把必要条件中允许的 $Y=1$ 带入。
+- 第 08 章请标注 *Sharp topology gains for thermal rectification with two conductivity laws*，U1.1，所用定理、节次或图号。注明[更早的原始贡献](08-rectification/unified-paper/NOTICE.md)和 [Lv 的预印本](https://doi.org/10.21203/rs.3.rs-11058050/v1)。引用八杆漏热阈值时同时标明旧表的来源及本次第 3 节。
+- 请保留真实贡献者和原始出处。账号用于标识维护责任，学术引用建议不为开放许可增加限制。公开记录不保证世界范围首创或录用。
+
 ## v1.4.0 开放许可的逐文件范围
 
 本表列明 TM1 及本次更新的原创部分。Python 和 Lean 证明源码适用 BSD-3-Clause，原创研究文字、排版源稿、自制图表及说明适用 CC BY 4.0。版本记录和导航仅本次新增的原创说明按此授权。计算事实、哈希值及数学结论本身不据此主张排他权。
