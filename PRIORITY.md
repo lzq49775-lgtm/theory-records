@@ -4,7 +4,13 @@
 
 本表记录本合集公开了哪些可检验的研究主张。[GitHub 首版发布记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/releases/tags/v1.0.0) 的 `published_at` 仅适用于 v1.0.0。后续补充另列，引用时请注明具体提交。各项研究的贡献以原文给定的假设、目标和证明为准。部分稿件提出的是待复核命题。记录维护者不据此代替论文作者署名。
 
-## 本批新增公开记录
+## v1.3.0 新增公开记录
+
+本次增量的[首次公开提交 `db8201dc87aac2c518545f5e831ede5e8875c263`](https://github.com/lzq49775-lgtm/theory-records/commit/db8201dc87aac2c518545f5e831ede5e8875c263)对应的 GitHub 仓库 `pushed_at` 为 **2026-12-31 06:22:08 UTC**。时间由公开推送后读取的仓库和分支头确定，仅适用于下列增量。一般奇数的书面下界和 PFCT-S 联合比较引理已于 v1.2.0 公开。
+
+[版本树](https://github.com/lzq49775-lgtm/theory-records/tree/v1.3.0) · [标签提交](https://api.github.com/repos/lzq49775-lgtm/theory-records/git/ref/tags/v1.3.0) · [相对 v1.2.0 的变化](https://github.com/lzq49775-lgtm/theory-records/compare/v1.2.0...v1.3.0) · [发布页](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.3.0)
+
+版本提交补入首次推送记录、正式引用和校验清单。发布包的 UTC 上线时间见 [GitHub Release 记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/releases/tags/v1.3.0)中的 `published_at`。
 
 | 章节 | 学术增量 | 核验与限制 |
 |---|---|---|

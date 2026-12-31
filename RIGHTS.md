@@ -4,7 +4,7 @@
 
 © 2026 各相应权利人。维护者账号标识记录的整理与发布责任。论文作者、贡献分工、合作方及单位权益按实际贡献和适用约定确定。推导、实现、核验、检索和写作使用了 AI 辅助。新增研究稿未经外部同行评议。
 
-## 本批开放许可的逐文件范围
+## v1.3.0 开放许可的逐文件范围
 
 本表列明相应权利人有权授权的新增或本次修订内容。旧版的开放许可、保留权利及第三方许可继续有效。表中的程序和 Lean 证明源码使用 BSD-3-Clause。原创稿件、排版源码、说明与自制表格使用 CC BY 4.0，数值证书仅就可保护的原创选择、编排及说明适用。纯数值与事实不主张排他权。
 
@@ -70,7 +70,11 @@
 
 论文引用、外部库及 PDF 内嵌字体保留各自权利。三份 PDF 中的 TeX Gyre Termes X、Latin Modern、Computer Modern、AMS、Libertinus、New Computer Modern、DejaVu Sans Mono 和 Arial 字体不在上述开放许可内。此增量不单独分发字体文件。Lean、Mathlib、Python、python-flint、NumPy、Typst、Tectonic 与 PyMuPDF 等工具或库均不随本批新增材料分发。
 
-## 本批学术贡献与引用
+## v1.3.0 学术贡献与引用
+
+> lzq49775-lgtm (maintainer). *Theory records in thermal transport, stochastic thermodynamics and optimization*. [v1.3.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.3.0), 2026. First public source of this increment, [`db8201dc87aac2c518545f5e831ede5e8875c263`](https://github.com/lzq49775-lgtm/theory-records/commit/db8201dc87aac2c518545f5e831ede5e8875c263).
+
+引用版本包时可从[标签记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/git/ref/tags/v1.3.0)读取版本提交。
 
 - [第 08 章](08-rectification/odd-bands/)请区分英文稿 *Sharp topology gains in passive thermal rectification* 式（2）的完整锐值形式化、停树条件、定理 2 的书面固定表间隙、附录的三行偶数构造及表 2 的有限算例。一般奇数书面下界已在 v1.2.0 公开。请注明所用旧上界、偶数和三温区成果，以及 C. Lv 的先例。
 - [第 01 章](01-transport/joint-comparison/)请引用 *A uniform polynomial exponent for source-dependent fixed-charge transportation* 定理 1、所用算法步骤或具体 Lean 声明。联合比较引理和 11 条代数声明来自 v1.2.0，分层、混合星和容量恢复方法另见 v1.1.0 与论文所引文献。

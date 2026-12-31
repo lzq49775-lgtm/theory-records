@@ -5,11 +5,11 @@ title: "Theory records in thermal transport, stochastic thermodynamics and optim
 authors:
   - name: "lzq49775-lgtm"
     website: "https://github.com/lzq49775-lgtm"
-version: "1.2.0"
+version: "1.3.0"
 date-released: "2026-12-31"
 repository-code: "https://github.com/lzq49775-lgtm/theory-records"
-url: "https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.2.0"
-license-url: "https://github.com/lzq49775-lgtm/theory-records/blob/v1.2.0/RIGHTS.md"
+url: "https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.3.0"
+license-url: "https://github.com/lzq49775-lgtm/theory-records/blob/v1.3.0/RIGHTS.md"
 keywords:
   - "thermal transport"
   - "approximation algorithms"
