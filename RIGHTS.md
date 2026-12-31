@@ -4,7 +4,7 @@
 
 © 2026 各相应权利人。维护者账号标识记录的整理与发布责任。论文作者、贡献分工、合作方及单位权益按实际贡献和适用约定确定。推导、实现、核验、检索和写作使用了 AI 辅助。新增研究稿未经外部同行评议。
 
-## 本批开放许可的逐文件范围
+## v1.6.0 开放许可的逐文件范围
 
 下表只涵盖本次新增或修订且有权授权的原创部分。Python、Lean 源文件用 BSD-3-Clause。原创论文、排版源稿及新增说明用 CC BY 4.0。旧版材料保留原许可与署名。文献、第三方工具、数学库和 PDF 嵌入字体各自保留原权利。数学事实和校验摘要不据此主张排他权。
 
@@ -31,7 +31,11 @@
 
 [公开目录清单](01-transport/strict-improvement/sha256.json)和[根清单](SHA256SUMS)记录相应文件的校验值。研究稿和检查源文件按 S4.1 原件收录，导读按公开路径整理，运行输出通过程序复现。
 
-## 本批学术贡献与引用
+## v1.6.0 学术贡献与引用
+
+> lzq49775-lgtm (maintainer). *Theory records in thermal transport, stochastic thermodynamics and optimization*. [v1.6.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.6.0), 2026. First public source of this increment, [`a85d30da4eaadad5e8563e4520866fee91cf5d06`](https://github.com/lzq49775-lgtm/theory-records/commit/a85d30da4eaadad5e8563e4520866fee91cf5d06).
+
+引用版本包时可从[标签记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/git/ref/tags/v1.6.0)读取版本提交。
 
 引用 [*Below four thirds for transportation with source-dependent fixed charges*](01-transport/strict-improvement/paper/PFCTS-S4.1.pdf) 请注明第 01 章、S4.1、定理 1、版本及提交，并列明实际使用的引理、算例或源码声明。删除与恢复见第 9.2 至 10 节，三项加权见第 12 节。请同时注明 [Liang 等的原模型](https://doi.org/10.1016/j.jcss.2026.103830)、[早期分层研究](01-transport/05_Matching/)和 [S3 原稿](01-transport/joint-comparison/paper/main.typ)中沿用的方法。S4.1 重述了所需的历史不变量、移位、配额网格、匹配与恢复方法，并改变了装填和取整步骤。
 
