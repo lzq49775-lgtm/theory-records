@@ -32,14 +32,20 @@ python -B 核验/SmallNetwork/verify_network.py 08_Dominance/witness19.csv
 
 研究稿，未经外部同行评议。引用请列出题名、版本、提交标识和相关先例。记录维护者为 lzq49775-lgtm。见[仓库声明](../RIGHTS.md)。
 
+## 门槛 5/4 下的主导振荡
+
+[英文稿定理 1](leading-oscillations/paper/main.pdf)讨论均匀稳态的有限不可约双向支持网络。在十一态、$\rho\ge5/4$ 且 $Y=\sigma r/\omega^2\le1$ 时，存在其衰减率严格小于 $0.999r$ 的非零谱点。新证明覆盖 $[1.25,1.35]$，较高段和十态及以下的排除沿用[本章旧证明](核验/ElevenState/README.md)及[十态下界](核验/TenState/README.md)。
+
+[22 态整数例](leading-oscillations/proof/witness.md)给出严格主导共轭对，$\rho>5/4$ 且 $Y<0.999106$。当 $Y<1$ 时，门槛 $5/4$ 的两个最小态数均在 12 至 22 之间。门槛 1 的区间仍为 11 至 19。两种门槛的最小值均未确定。[定义、证书和复算命令](leading-oscillations/)区分书面论证、区间计算和独立整数核验。[有序行列式判据](ordered-determinant/)保留于原路径。
+
 ## 有序行列式给出的方向必要条件
 
-[推导与有理数复算](ordered-determinant/)给出十一态弱主导在相干比 1 至 1.35 上必须满足的方向不等式。新判据能排除一项旧方法障碍例，与原方向条件互补。最少态数的整数界保持不变。
+[推导与有理数复算](ordered-determinant/)给出十一态弱主导在相干比 1 至 1.35 上必须满足的方向不等式。该判据能排除一项旧方法障碍例，与原方向条件互补。单独使用该判据时，门槛 1 的整数界保持不变。
 
-## 十一态的相干比门槛
+## 早期的十一态相干比门槛
 
-在不可约、双向支持、均匀稳态的十一态连续时间链上，取振荡特征值 $-r+\mathrm i\omega$，其中 $r,\omega>0$。若 $\omega/r\ge 1.29$ 且 $\sigma r/\omega^2\le 1$，则存在衰减更慢的非零模态。由此可排除指定振荡在非零谱中并列或严格主导。十一态的一般情形在 $1\le\omega/r<1.29$ 仍未解决。
+在不可约、双向支持、均匀稳态的十一态连续时间链上，取振荡特征值 $-r+\mathrm i\omega$，其中 $r,\omega>0$。若 $\omega/r\ge 1.29$ 且 $\sigma r/\omega^2\le 1$，则存在衰减更慢的非零模态。由此可排除指定振荡在非零谱中并列或严格主导。本版在上面的新证明中将排除起点降至 1.25。
 
-[新证区间与推导](核验/ElevenGap/) · [交叉核对](核验/Gap129Review/) · [更高相干比区间](核验/ElevenState/High.md)
+[早期区间与推导](核验/ElevenGap/) · [交叉核对](核验/Gap129Review/) · [更高相干比区间](核验/ElevenState/High.md)
 
-在本章目录执行 `python -B 核验/ElevenGap/replay.py` 可重放新增区间的证书。环境需提供支持 C++17 的 g++。
+在本章目录执行 `python -B 核验/ElevenGap/replay.py` 可重放原区间的证书。环境需提供支持 C++17 的 g++。

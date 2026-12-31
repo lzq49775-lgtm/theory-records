@@ -2,7 +2,7 @@
 from fractions import Fraction as Q
 from collections import defaultdict
 from functools import lru_cache
-from device import design
+from device import design, injection_margin
 import sys
 if not __debug__: raise SystemExit("run without -O")
 
@@ -75,6 +75,10 @@ def check(n,d,c,bound=None,t=Q(7,5),h=Q(4,3),a=Q(1,256)):
     rows,pts,edges=data
     f,r=verify(data)
     F,E=tails(d,c,h)
+    z=1-rows[1][0]
+    assert injection_margin(n,t,a,z,F,E)[1]>=0
+    assert Q(2)/(1+h**c)<=F+E<1
+    if c>=d: assert (F+E)**2<=(4*h/(1+h)**2)**d
     assert (f,r)==(1-2*a+2*n*(1-F),1+2*n*E)
     S,path=shoot(rows)
     assert 1<S<t
@@ -118,5 +122,3 @@ if __name__=="__main__":
     if "--quick" not in sys.argv:
         check(2,171,19,(Q(3101,1000),Q(3102,1000)))
     print("PASS all assertions. Only printed decimals are rounded.")
-
-

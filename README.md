@@ -6,11 +6,19 @@
 
 This collection publishes research drafts, mathematical arguments, Lean sources and computational certificates. Each chapter states its assumptions, relation to earlier work and verification limits. The collection is maintained by [lzq49775-lgtm](https://github.com/lzq49775-lgtm). The drafts used AI assistance and have not undergone external peer review.
 
-## v1.2.0 新增结果
+## 本次新增结果
+
+- **热整流**　[12 页英文稿](08-rectification/odd-bands/paper/odd.pdf)与[复算入口](08-rectification/odd-bands/)给出全部正温区数的锐值 $C_m=2\lfloor(m-1)/2\rfloor+1$ 的完整 Lean 证明。[固定表严格间隙](08-rectification/odd-bands/contrast.md)由书面论证给出，三个局部式有 Lean 证明。提前停树需按实际叶集核验。五温区固定表的具体图增益约为 3.423497。
+- **PFCT-S**　[16 页英文稿](01-transport/joint-comparison/paper/PFCTS.pdf)给出 $4/3+\varepsilon$ 的全局费用估计，算术次数上界为 $g(H)(1+n+m)^{13}$。[求解器、测试与 23 条 Lean 声明](01-transport/joint-comparison/)分别覆盖实现、有限算例和部分代数步骤。参数因子很大。
+- **主导振荡**　均匀稳态、双向支持的有限不可约跳跃链中，[十一态谱间隙与 22 态整数例](02-coherence/leading-oscillations/)把相干比门槛 $5/4$、$Y<1$ 时的最少态数限定在 **12 至 22**。下界结合了[英文稿](02-coherence/leading-oscillations/paper/main.pdf)的书面论证、矩阵证书与早期排除结果。原门槛 1 的范围仍为 11 至 19。
+
+[贡献与证据范围](PRIORITY.md) · [逐文件许可](RIGHTS.md) · [校验清单](SHA256SUMS)
+
+## [v1.2.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.2.0) 新增结果
 
 - **奇数温区的同表拓扑增益**　[书面证明](08-rectification/odd-bands/proof.md)给出一般奇数下界。结合既有上界，对奇数 $m\ge3$ 有 $C_m=m$，其中新覆盖的情形为 $m\ge5$。这是先在同表比较、再跨表取的上确界。[五温区有限算例](08-rectification/odd-bands/)的增益约为 3.101135688852。
-- **PFCT-S 联合比较引理**　[联合费用不等式](01-transport/joint-comparison/Transfer.md)适用于允许含环的比较支撑。[枚举与 11 条 Lean 声明](01-transport/joint-comparison/)核对有限实例和部分代数步骤。费用推论有明确前提，完整算法的全局保证仍需另证。
-- **十一态链的弱主导条件**　[有序 Schur 行列式判据](02-coherence/ordered-determinant/)给出分段方向下界，能排除旧方法的一项障碍例。最少态数的整数界保持不变。
+- **PFCT-S 联合比较引理**　[联合费用不等式](01-transport/joint-comparison/Transfer.md)适用于允许含环的比较支撑。[枚举与 11 条 Lean 声明](01-transport/joint-comparison/)核对有限实例和部分代数步骤。费用推论有明确前提，该版只给出了条件推论，全局估计见本版新增稿件。
+- **十一态链的弱主导条件**　[有序 Schur 行列式判据](02-coherence/ordered-determinant/)给出分段方向下界，能排除旧方法的一项障碍例。该版未改变原门槛下的整数界。
 
 [新增文件与许可](RIGHTS.md) · [贡献记录](PRIORITY.md) · [清单](SHA256SUMS)
 
@@ -29,14 +37,14 @@ This collection publishes research drafts, mathematical arguments, Lean sources 
 
 | 研究问题 | 本版收录的主要结果 | 证据入口 |
 |---|---|---|
-| [01　固定费用运输](01-transport/) | 新增[联合比较引理与条件推论](01-transport/joint-comparison/)。旧版平衡 PFCT-S 的联合算法给出小于 1.933769 的保证。另列分层算法及 $4/3+\varepsilon$ 候选界 | [联合证明](01-transport/05_Matching/independent/proof.md) · [候选定理](01-transport/05_Matching/局部取整/三分之四.md) |
-| [02　振荡相干比与熵产](02-coherence/) | 有限双向马尔可夫网络的归一化熵产极值、取等分类、主导模态反例及[十一态方向判据](02-coherence/ordered-determinant/) | [全相干比推导](02-coherence/07_Coherence/全相干比精确解.md) · [主导性](02-coherence/08_Dominance/README.md) |
+| [01　固定费用运输](01-transport/) | [统一多项式指数的全局估计](01-transport/joint-comparison/)及旧版分层和联合算法 | [新研究稿](01-transport/joint-comparison/paper/PFCTS.pdf) · [旧联合证明](01-transport/05_Matching/independent/proof.md) · [候选定理](01-transport/05_Matching/局部取整/三分之四.md) |
+| [02　振荡相干比与熵产](02-coherence/) | 有限双向马尔可夫网络的归一化熵产极值、取等分类、主导模态反例及[十一态方向判据](02-coherence/ordered-determinant/) | [全相干比推导](02-coherence/07_Coherence/全相干比精确解.md) · [主导性](02-coherence/08_Dominance/README.md) · [十一态排除与 22 态见证](02-coherence/leading-oscillations/) |
 | [03　二维对流](03-convection/) | 自由滑移、有限正 Prandtl 数下的双壁估计与有限 Rayleigh 数修正 | [标量优化与归约](03-convection/核验/Convection/README.md) |
 | [04　热记忆反超](04-memory/) | 不限历史、有限时间限速、两浴单调冷却三种制备条件的极值 | [基础定理](04-memory/base/Optimum.lean) · [单调冷却](04-memory/cooling/README.md) |
 | [05　热脉冲测量](05-pulses/) | 两次读数的峰温估计，以及有偏置和漂移时恢复周期峰谷温差的极小极大界 | [峰温](05-pulses/peak/Article.tex) · [峰谷温差](05-pulses/cycle/paper/Swing.tex) |
 | [06　换热分流](06-heat-split/) | 公开温度递推判据的四台反例、修正边际、损失上界和等出口问题 | [论文](06-heat-split/output/pdf/Allocation.pdf) · [等出口论文](06-heat-split/output/pdf/EqualOutlets.pdf) |
 | [07　蒸发喷雾](07-sprays/) | 粒径矩与剩余液量的交叉、移动前沿误差阶、带噪观测的可辨识性 | [交叉证明](07-sprays/theory.md) · [噪声界](07-sprays/noise/定理与证明.md) |
-| [08　被动热整流](08-rectification/) | [一般奇数温区](08-rectification/odd-bands/)与偶数温区的最佳拓扑倍数、杆数下界与扰动下的比较 | [三温区定理](08-rectification/three-bands/) · [中文导读](08-rectification/core/output/pdf/reading-guide-zh.pdf) · [英文稿](08-rectification/core/output/pdf/thermal-rectification.pdf) · [扰动](08-rectification/perturbations/) |
+| [08　被动热整流](08-rectification/) | [全部温区数的锐值及固定表间隙](08-rectification/odd-bands/)、杆数下界与扰动下的比较 | [三温区定理](08-rectification/three-bands/) · [中文导读](08-rectification/core/output/pdf/reading-guide-zh.pdf) · [锐值与间隙](08-rectification/odd-bands/paper/odd.pdf) · [早期英文稿](08-rectification/core/output/pdf/thermal-rectification.pdf) · [扰动](08-rectification/perturbations/) |
 | [09　光伏热暴露](09-exposure/) | Arrhenius 连续能量查询的误差保证、编码和反例 | [理论推导](09-exposure/theory.md) · [记录格式](09-exposure/packet.md) |
 | [10　多孔芯压力约束](10-wick/) | 不确定热载荷下的供液、排汽和相对损失界 | [连续模型](10-wick/output/pdf/Bounds.pdf) · [离散模型](10-wick/discrete.md) |
 
@@ -52,6 +60,6 @@ This collection publishes research drafts, mathematical arguments, Lean sources 
 1. 先阅读对应章节的模型与证据边界。论文中的文献、字母、公式和编号以各篇为单位。部分内容只抽取了理论章节，沿用原稿编号。
 2. 在各章指定目录运行示例，保留 Python 断言。Lean 源码以各章配置为准，使用独立模块搜索路径。书面推导、有限算例、区间证书和 Lean 的覆盖范围各不相同。没有对全库作一次统一的从零形式验证。
 3. [SHA256SUMS](SHA256SUMS) 记录本版本内除清单自身外的文件。解压发布包后可在根目录运行 `python -B verify_manifest.py`。v1.2.0 清单列出 1,125 个文件。该命令只核对文件内容。
-4. 引用时请列出具体章节、版本、提交和相关原始文献。本次三项补充的[首次公开提交](https://github.com/lzq49775-lgtm/theory-records/commit/f5a341fdc660dce70e474655ed535d8ec97fbd1c)与[版本提交](https://github.com/lzq49775-lgtm/theory-records/tree/v1.2.0)分列于版本记录。以下示例仅用于第 08 章首版内容 “lzq49775-lgtm (maintainer), Theory records in thermal transport, stochastic thermodynamics and optimization, §08, v1.0.0, 2026, [versioned source](https://github.com/lzq49775-lgtm/theory-records/tree/v1.0.0/08-rectification)”。
+4. 引用时请列出具体章节、版本、提交和相关原始文献。v1.2.0 三项补充的[首次公开提交](https://github.com/lzq49775-lgtm/theory-records/commit/f5a341fdc660dce70e474655ed535d8ec97fbd1c)与[版本提交](https://github.com/lzq49775-lgtm/theory-records/tree/v1.2.0)分列于版本记录。以下示例仅用于第 08 章首版内容 “lzq49775-lgtm (maintainer), Theory records in thermal transport, stochastic thermodynamics and optimization, §08, v1.0.0, 2026, [versioned source](https://github.com/lzq49775-lgtm/theory-records/tree/v1.0.0/08-rectification)”。
 
 公开版包含数学构造及可检验的理论算例。实测原始数据、制造文件和内部审阅材料不在本次发布范围。**新增源码、研究文字按清单分别采用 BSD-3-Clause 和 CC BY 4.0。** 旧版与第三方材料保留原有权利边界。详见[权利声明](RIGHTS.md)。

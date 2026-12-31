@@ -1,0 +1,11 @@
+simultaneous      m=1 strips=1 bound=1.000000000 secants=2436
+simultaneous      m=2 strips=1 bound=1.000000000 secants=3366
+simultaneous      m=3 strips=3 bound=2.250000000 secants=5418
+simultaneous      m=4 strips=3 bound=2.340909091 secants=7956
+simultaneous      m=5 strips=5 bound=3.250000000 secants=12480
+simultaneous      m=6 strips=5 bound=3.622727273 secants=18018
+simultaneous      m=9 strips=9 bound=6.200000000 secants=52668
+unequal crossings m=3 strips=3 bound=2.999998643 secants=5418
+unequal crossings m=5 strips=5 bound=4.999997643 secants=12480
+unequal crossings m=7 strips=7 bound=6.999996643 secants=26790
+PASS 147030 rational secants; rejected excessive shift at seam

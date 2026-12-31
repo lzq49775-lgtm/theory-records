@@ -1,0 +1,5 @@
+m=4 depth=1 rods=25 all interfaces distinct S=7/5 preserved currents
+m=6 depth=4 rods=145 all interfaces distinct S=7/5 preserved currents
+m=8 depth=7 rods=469 all interfaces distinct S=7/5 preserved currents
+m=12 depth=13 rods=2161 all interfaces distinct S=7/5 preserved currents
+PASS four even refinements, positive multipliers, exact balance

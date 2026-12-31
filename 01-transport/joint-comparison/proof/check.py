@@ -1,14 +1,21 @@
-"""Verify only Transfer.lean. Set LEAN_PATH to compiled Mathlib 4.19.0 and dependencies."""
+"""Verify Transfer and Global together. Set LEAN_PATH for Mathlib 4.19.0."""
 from pathlib import Path
 import sys, os, subprocess, tempfile, re, hashlib
 here=Path(__file__).resolve().parent
-src=(here/'Transfer.lean').read_text(encoding='utf-8')
-names=['Transfer.'+n for n in re.findall(r'^theorem (\w+)',src,re.M)]
+imports={}
+names=[]
+body=''
+for file,ns in [('Transfer.lean','Transfer'),('Global.lean','GlobalCost')]:
+    data=(here/file).read_text(encoding='utf-8')
+    for entry in re.findall(r'^import .+$',data,re.M): imports[entry]=None
+    names.extend(ns+'.'+n for n in re.findall(r'^theorem (\w+)',data,re.M))
+    body+='\nsection\n'+re.sub(r'^import .+$','',data,flags=re.M)+'\nend\n'
+src='\n'.join(imports)+body
 if not names or re.search(r'\b(admit|axiom|unsafe|sorry|sorryAx|native_decide|implemented_by)\b',src):
     raise ValueError('source audit')
 lean=os.environ.get('LEAN','lean')
 print(subprocess.check_output([lean,'--version'],text=True).strip())
-print('LF source SHA256',hashlib.sha256(src.encode()).hexdigest())
+print('Merged LF source SHA256',hashlib.sha256(src.encode()).hexdigest())
 with tempfile.TemporaryDirectory() as d:
     p=Path(d)/'Transfer.lean'
     p.write_text(src+''.join('\n#print axioms '+n for n in names)+'\n',encoding='utf-8')

@@ -3,7 +3,23 @@ from fractions import Fraction as Q
 from collections import defaultdict
 from itertools import accumulate
 
+def injection_margin(n,t,a,z,F,E):
+    """Last O -> M link. Exact B rate and signed surplus over that rate.
+
+    F,E are computed on the actual leaves. For z at or below the prescribed
+    scale, surplus >= 0 is necessary and sufficient for this direct link.
+    A zero surplus uses one B rod. Positive surplus still needs a C check
+    on custom tables exceeding the prescribed scale.
+    """
+    t,a,z,F,E=map(Q,(t,a,z,F,E))
+    low=(1-z**n+a*(t+1)*z**n)/(t*(1-z**n))
+    return low,1-2*a-F-low*E
+
 def design(n=2,depth=171,t=Q(7,5),h=Q(4,3),a=Q(1,256),cut=19,z=None):
+    if not all(type(i) is int for i in (n,depth,cut)):
+        raise ValueError("integer dimension, depth and absorbing boundary required")
+    t,h,a=map(Q,(t,h,a))
+    if z is not None: z=Q(z)
     if not (n>=1 and depth>=1 and 1<h<t<=2 and 0<a<=(t-1)/8 and cut>=1):
         raise ValueError("design parameters")
     alpha=(t-h)/(t-1)
@@ -71,10 +87,16 @@ def design(n=2,depth=171,t=Q(7,5),h=Q(4,3),a=Q(1,256),cut=19,z=None):
                     nxt[U]+=count
             counts=nxt
         link(J,H,1-F,1-R,0,2)
-        link(O,M,(1-2*a if j==n else 1)-F,1-R,1,2)
+        last_pair=2
+        if j==n:
+            low,slack=injection_margin(n,t,a,z,F,1-R)
+            dx,dy=drops(O,M,1)
+            if low*dy!=dx: raise ArithmeticError("last B drop")
+            if slack<0: raise ValueError("last injection below B on actual leaves")
+            if slack==0: last_pair=None
+        link(O,M,(1-2*a if j==n else 1)-F,1-R,1,last_pair)
         root=M
     mirror=[H,O]+[node(L-x,L-y) for x,y in pts[2:]]
     edges+= [(mirror[v],mirror[u],(1,0,2)[b],g) for u,v,b,g in edges]
     link(root,mirror[root],1-2*a,Q(1),2)
     return rows,pts,edges
-

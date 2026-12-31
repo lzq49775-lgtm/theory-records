@@ -2,13 +2,13 @@
 
 **How much can network topology improve thermal rectification?**
 
-[奇数温区定理与复算](odd-bands/) · [英文稿](core/output/pdf/thermal-rectification.pdf) · [中文导读](core/output/pdf/reading-guide-zh.pdf) · [原始证明](core/README.md) · [三温区定理](three-bands/proof.md) · [独立复核](three-bands/review/) · [误差与反转点](perturbations/README.md)
+[全部温区数的锐值与复算](odd-bands/) · [锐值与间隙英文稿](odd-bands/paper/odd.pdf) · [英文稿](core/output/pdf/thermal-rectification.pdf) · [中文导读](core/output/pdf/reading-guide-zh.pdf) · [原始证明](core/README.md) · [三温区定理](three-bands/proof.md) · [独立复核](three-bands/review/) · [误差与反转点](perturbations/README.md)
 
 在两端稳态傅里叶网络中，每根理想导热杆只使用一种材料，换向前后保持相同的正几何系数。整流比为两次端流绝对值中较大者与较小者之比。固定材料表，记最优串并联整流比为 $S$，任意有限网络的整流比上确界为 $G$。允许材料在共同的 $m$ 个温区内分别为正常数。
 
 ## 结果和证据
 
-1. 当 $m$ 是正偶数时，保持同一张表比较两类网络，再跨表取上确界，[最佳倍数](core/Sharp.lean)为 $\sup G/S=m-1$。仅两种材料、等宽温区即可逼近。三温区的[最佳倍数](three-bands/ThreeSup.lean)为 $3$。新增[一般奇数书面证明](odd-bands/proof.md)给出奇数 $m\ge 5$ 的 $C_m=m$。该结论是跨材料表的上确界。五温区的[有限算例](odd-bands/)给出约 3.101135688852 的增益。
+1. 当 $m$ 是正偶数时，保持同一张表比较两类网络，再跨表取上确界，[最佳倍数](core/Sharp.lean)为 $\sup G/S=m-1$。仅两种材料、等宽温区即可逼近。三温区的[最佳倍数](three-bands/ThreeSup.lean)为 $3$。[完整 Lean 证明](odd-bands/lean/OddSharp.lean)给出全部正温区数的锐值，奇数 $m$ 时 $C_m=m$。该结论是跨材料表的上确界。对 $m\ge3$，[固定正表的严格间隙](odd-bands/contrast.md)由书面论证给出，[三个局部式](odd-bands/lean/OddOverlap.lean)有 Lean 证明。固定五温区表的[深度扫描](odd-bands/audit/series.txt)在深度 301 得到约 3.423497 的单图增益，材料跨度超过 $10^{553}$。
 2. 当 $m\ge 2$ 时，[至多 $2m-2$ 根串联杆](core/RodSharp.lean)可以达到 $S$。即使材料对比度任意接近 1，也有表需要这么多根。
 3. 在温区宽度为 16、1、4 的三材料基准上，$S=4$，[六杆桥](core/data/bridge.json)的整流比为 $2888623/643129$，而 [任意有限网络](core/Results.lean)满足 $4.5061974<G\le 4.512316$。因此从该桥出发，整流比再提高的相对空间小于 0.464%。这组无量纲比值不说明绝对热流或制造可行性。
 4. 在另一张等宽表上，[扰动补充](perturbations/README.md)分析一个六杆桥的六个独立几何误差及一个材料参数误差，给出整个参数盒上相对于重新优化的串并联网络的最小优势约 0.04035%。[固定 852 杆网络](perturbations/反转点.md)有两个不同的比较阈值，取决于对手是否重选几何。

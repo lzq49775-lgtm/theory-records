@@ -1,0 +1,31 @@
+import OddOverlap
+import OddSharp
+#print axioms Diode.Bands.Table.limit
+#print axioms Diode.Bands.sharp_even
+#print axioms Diode.Three.FiniteCore.network_iff
+#print axioms Diode.Three.FiniteCore.rates_eq
+#print axioms Diode.Odd.revDrop
+#print axioms Diode.Odd.pref
+#print axioms Diode.Odd.gap
+#print axioms Diode.Odd.sp
+#print axioms Diode.Odd.mix
+#print axioms Diode.Odd.Realizes.mirror
+#print axioms Diode.Odd.finish
+#print axioms Diode.Odd.pair
+#print axioms Diode.Odd.entry
+#print axioms Diode.Odd.exitLink
+#print axioms Diode.Odd.farLinks
+#print axioms Diode.Odd.centerLink
+#print axioms Diode.Odd.tree
+#print axioms Diode.Odd.route
+#print axioms Diode.Odd.grow
+#print axioms Diode.Odd.close
+#print axioms Diode.Odd.witness
+#print axioms Diode.Odd.cap
+#print axioms Diode.Odd.sharp
+#print axioms Diode.Odd.formula
+#print axioms Diode.Odd.odd
+#print axioms Diode.Odd.five
+#print axioms Diode.Odd.Overlap.seam
+#print axioms Diode.Odd.Overlap.savings
+#print axioms Diode.Odd.Overlap.update
