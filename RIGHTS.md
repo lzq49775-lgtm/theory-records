@@ -4,7 +4,7 @@
 
 © 2026 各相应权利人。维护者账号标识记录的整理与发布责任。论文作者、贡献分工、合作方及单位权益按实际贡献和适用约定确定。推导、实现、核验、检索和写作使用了 AI 辅助。新增研究稿未经外部同行评议。
 
-## 本批开放许可的逐文件范围
+## v1.9.0 开放许可的逐文件范围
 
 下表仅涉及 L1 和配套导航中有权授权的新增部分。既有文稿和源码沿用各自原许可。引文、第三方程序、库和嵌入字体保留原有权利。数学事实、数值和散列本身不主张排他权。
 
@@ -28,7 +28,11 @@
 
 [proof/boundary_center.json](02-coherence/local-minimum/proof/boundary_center.json) 和 [proof/enclosures.json](02-coherence/local-minimum/proof/enclosures.json) 分别给出计算中心和区间数据。两者为复验所用的数值记录。论文、源文、程序及数值记录保留原件。导读和来源说明调整链接与引用，并在导读补充式（32）的解释。[根清单](SHA256SUMS)覆盖上述文件。
 
-## 本批学术贡献与引用
+## v1.9.0 学术贡献与引用
+
+> lzq49775-lgtm (maintainer). *Theory records in thermal transport, stochastic thermodynamics and optimization*. [v1.9.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.9.0), 2026. First public source of this increment, [`3d78ba67895a794f3f6c6c117bdd54c36dc47e90`](https://github.com/lzq49775-lgtm/theory-records/commit/3d78ba67895a794f3f6c6c117bdd54c36dc47e90).
+
+引用版本包时可从[标签记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/git/ref/tags/v1.9.0)读取版本提交。
 
 引用 [*An 18-state Markov oscillator at a strict local minimum of dissipation cost*](02-coherence/local-minimum/paper/main.pdf) 时请写明第 02 章 L1、定理 1、归一化 $r=1$、所用版本与提交。若引用计算证据，请列出具体程序或证书。原问题参见 [Newton，命题 4](https://doi.org/10.5281/zenodo.25101246)。早期[十态排除](02-coherence/核验/TenState/README.md)及[十九态例](02-coherence/08_Dominance/)和[其它先例](02-coherence/local-minimum/NOTICE.md)保留原署名。L1 只证明局部结果。
 
