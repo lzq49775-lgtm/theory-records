@@ -6,7 +6,15 @@
 
 This collection publishes research drafts, mathematical arguments, Lean sources and computational certificates. Each chapter states its assumptions, relation to earlier work and verification limits. The collection is maintained by [lzq49775-lgtm](https://github.com/lzq49775-lgtm). The drafts used AI assistance and have not undergone external peer review.
 
-## v1.7.0 新增结果
+## 本次新增结果
+
+**纯源端固定费运输的确定性近似保证。** [第 01 章 S5 英文预印稿](01-transport/quantitative-improvement/paper/PFCTS-S5.pdf)的定理 1 给出 $C\le(4/3-10^{-7})\mathrm{OPT}$。模型要求完整二分图、正有理供需精确平衡、允许分流。每个正单元只收一次所属行的非负有理固定费，无按量费用。
+
+[方法与复算](01-transport/quantitative-improvement/)说明如何对中选后撤销的方案计费，并利用五顶点小树的三行两列结构。比较的是理论近似上界与 $4/3$ 的差值。[S4.1](01-transport/strict-improvement/) 的保证差值为 $2^{-166}$。S5 在固定参数下有强多项式算术操作数和多项式位成本，常数极大。未运行定理参数下的完整求解器，不能据此推断实际成本降幅或速度提升。
+
+[参数证书及证明范围](01-transport/quantitative-improvement/Certificate.md) · [14 条辅助 Lean 声明](01-transport/quantitative-improvement/proof/Priced.lean) · [S3 原求解器及其单独保证](01-transport/joint-comparison/)
+
+## [v1.7.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.7.0) 新增结果
 
 **有限导热率跨度下，改变接法能提高多少整流比？**　[第 08 章 FC1 英文稿](08-rectification/finite-contrast/paper/article.pdf)比较固定杆网与同表任意有限串并联装置的最优整流比。标称跨度 64 的三材料九杆例增益为 $216084809/162018745>4/3$。跨度 2000 的四材料十二杆例增益超过 2.027。
 
@@ -65,7 +73,7 @@ This collection publishes research drafts, mathematical arguments, Lean sources 
 
 | 研究问题 | 本版收录的主要结果 | 证据入口 |
 |---|---|---|
-| [01　固定费用运输](01-transport/) | [严格低于 4/3 的理论保证](01-transport/strict-improvement/)、[S3 全局估计](01-transport/joint-comparison/)和早期算法 | [S4.1 英文稿](01-transport/strict-improvement/paper/PFCTS-S4.1.pdf) · [S3 英文稿](01-transport/joint-comparison/paper/PFCTS.pdf) · [旧联合证明](01-transport/05_Matching/independent/proof.md) · [候选定理](01-transport/05_Matching/局部取整/三分之四.md) |
+| [01　固定费用运输](01-transport/) | [S5 定量改进](01-transport/quantitative-improvement/)、[S4.1 严格界](01-transport/strict-improvement/)、[S3 全局估计](01-transport/joint-comparison/)和早期算法 | [S5 英文稿](01-transport/quantitative-improvement/paper/PFCTS-S5.pdf) · [S4.1 英文稿](01-transport/strict-improvement/paper/PFCTS-S4.1.pdf) · [S3 英文稿](01-transport/joint-comparison/paper/PFCTS.pdf) · [旧联合证明](01-transport/05_Matching/independent/proof.md) · [候选定理](01-transport/05_Matching/局部取整/三分之四.md) |
 | [02　振荡相干比与熵产](02-coherence/) | 有限双向马尔可夫网络的归一化熵产极值、取等分类、主导模态反例及[十一态方向判据](02-coherence/ordered-determinant/) | [全相干比推导](02-coherence/07_Coherence/全相干比精确解.md) · [门槛 1 的必要条件](02-coherence/spectral-conditions/) · [主导性](02-coherence/08_Dominance/README.md) · [十一态排除与 22 态见证](02-coherence/leading-oscillations/) |
 | [03　二维对流](03-convection/) | 自由滑移、有限正 Prandtl 数下的双壁估计与有限 Rayleigh 数修正 | [标量优化与归约](03-convection/核验/Convection/README.md) |
 | [04　热记忆反超](04-memory/) | 不限历史、有限时间限速、两浴单调冷却三种制备条件的极值 | [基础定理](04-memory/base/Optimum.lean) · [单调冷却](04-memory/cooling/README.md) |

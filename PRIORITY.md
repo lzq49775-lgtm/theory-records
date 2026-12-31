@@ -4,6 +4,17 @@
 
 本表记录本合集公开了哪些可检验的研究主张。[GitHub 首版发布记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/releases/tags/v1.0.0) 的 `published_at` 仅适用于 v1.0.0。后续补充另列，引用时请注明具体提交。各项研究的贡献以原文给定的假设、目标和证明为准。部分稿件提出的是待复核命题。记录维护者不据此代替论文作者署名。
 
+## 本批新增公开记录
+
+### 第 01 章 · PFCT-S S5
+
+[Priced cancellations in fixed-charge transportation with source fees](01-transport/quantitative-improvement/paper/PFCTS-S5.pdf) · [定理、程序与复算](01-transport/quantitative-improvement/) · [证明依赖表](01-transport/quantitative-improvement/Certificate.md)
+
+- 定理 1 对完整二分图上的平衡、可分流运输给出确定性费用上界 $(4/3-10^{-7})\mathrm{OPT}$。供需为正有理数。各正单元只付所属行一次非负有理固定费，无按量费。未涵盖一般弧费、禁配边、单边容量或最小运量约束。
+- 第 3–4 节以负利润修正四单元树的根价比较。第 7–9 节给出同时启用各列的配对和混合方案的删除价，用压缩支撑上的指派与列价格分位数控制小副本。插入结束后才撤销被命中的中选主项。一个主项被两列命中只计一次。
+- 第 10 节利用五顶点树的三行两列结构排除 21 团，为早期删除后保留的树标签取得 $x/4$ 的边际。该比例不推广至任意五元系统。第 11–12 节用同一候选内的公共删除向量恢复费用，合并同一入口的三个费用界，分块改进量为 $2^{-23}$。移位并计入误差后，与 $4/3$ 的保证差值仍大于 $10^{-7}$。
+- 第 13 节在固定参数下论证强多项式算术次数及多项式位成本。局部检查与 14 条 Lean 辅助声明只覆盖指定的条件和代数步骤。未提供定理常数下完整求解器的实测结果。[S4.1](01-transport/strict-improvement/) 的 $2^{-166}$ 差值和 [S3](01-transport/joint-comparison/) 的求解器保留其原适用范围。
+
 ## v1.7.0 新增公开记录
 
 本次增量的[首次公开提交 `e2caddeef7f3e65f378dc73ece9f30e3cc0d3a26`](https://github.com/lzq49775-lgtm/theory-records/commit/e2caddeef7f3e65f378dc73ece9f30e3cc0d3a26)对应的 GitHub 仓库 `pushed_at` 为 **2026-12-31 07:44:51 UTC**。时间由公开推送后读取的仓库和分支头确定，仅适用于下列增量。第 08 章早期版本、TM1、U1.1 的公开记录及既有声明沿用原版本。

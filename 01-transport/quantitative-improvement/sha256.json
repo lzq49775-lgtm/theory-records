@@ -1,0 +1,13 @@
+{
+  "Certificate.md": "7515a580d38409d428f4071ba320ca7816ecd36225e29927575357bc63e3334f",
+  "README.md": "8ca7b28f4e062d267bc6728b94501043d405da7a568394123df063771bd62b25",
+  "checks/cores.py": "60d142062dff320de547846dd6ea9105cff0ed283222644a0d182da157b231af",
+  "checks/law.py": "eb542be0eeb0309ebef934a5e544652e2aade3d9ce27521e7f742136bf3b5af5",
+  "checks/parameters.py": "4addb1562114bce4116df408dc417bc03c5bd80df6a7bcce47aa3915502324ed",
+  "checks/reference.py": "8e205c38a08c78b0f365c779283c38e31be8937a6e7cab269b1769aab495f0f1",
+  "paper/PFCTS-S5.pdf": "8cf8e161cf1199cd2ced7f57cb18b52f0a8eeb4b9a0e490681aee9e1b8c02916",
+  "paper/build.py": "c9329f306dd21d8fc12c05b0f821a051c2d966ce15d2c7a4a11c73b57b9d1f5e",
+  "paper/main.typ": "d1b6000e89975a01733e74b33201a3c1391559efbbfd34a95b8d60ee7b4b480c",
+  "proof/Priced.lean": "8ffd87c19ee664e6ba89199c3cc49692b6877448c96e1cf30f3dbdc8dd5046ad",
+  "replay.py": "ce5c61b73f6a56f2a8bfa7b6b00373d5cb20f4d0851e04a5b082bf403e6e947e"
+}

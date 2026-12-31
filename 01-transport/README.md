@@ -4,7 +4,21 @@
 
 在完全二分图上给定总量相等的正有理供需，允许分流。每条正流量边只收一次费用，取决于供给行，行费为非负有理数。记最优费用为 $O$，输出费用为 $C$。以下比例均假设 $O>0$。全零费用可直接得到零费用解。未包含禁配边、边容量、线性费用或多温区约束。
 
-## 严格低于 4/3 的理论保证
+## S5 的定量改进
+
+[Priced cancellations in fixed-charge transportation with source fees](quantitative-improvement/paper/PFCTS-S5.pdf) · [Typst 源稿](quantitative-improvement/paper/main.typ) · [复算入口](quantitative-improvement/) · [参数证书](quantitative-improvement/Certificate.md)
+
+**定理 1 给出 $C\le(4/3-10^{-7})O$ 的确定性理论保证。** 第 3–4 节保留临时预留的负利润修正。第 7–9 节用列价格分位数控制小副本造成的损失，只对实际中选且被命中的主方案支付撤销费用。第 10 节利用五顶点小树恰有三行两列这一限制，在早期删除后为保留的小树标签构造 $x/4$ 的取整边际。混合主项在撤销前仍取 $x/2$。第 11–12 节比较从同一入口余额分别构造的可行解，并按实际费用选择。
+
+| 版本 | 近似费用上界 | 复算范围 |
+|---|---|---|
+| [S5](quantitative-improvement/) | $4/3-10^{-7}$ | 14 条辅助 Lean 声明、局部概率与结构检验、全局常数复算 |
+| [S4.1](strict-improvement/) | $4/3-2^{-166}$ | 23 条辅助 Lean 声明及旧取整和删除步骤的检查 |
+| [S3](joint-comparison/) | 对任意固定正误差 $\varepsilon$ 为 $4/3+\varepsilon$ | 早期求解器与算例，保证限于原算法 |
+
+S5 使用固定的 $H=2^{29}$。有理算术操作数强多项式，位成本多项式，参数常数仍远超通常可枚举规模。组树、一般取整与确定化、装填、全局正确性和复杂度依赖书面论证。完整算法未经定理规模实测，整篇未由 Lean 形式化。预印稿未经外部同行评议。
+
+## S4.1 严格低于 4/3 的理论保证
 
 [19 页英文预印稿 S4.1](strict-improvement/paper/PFCTS-S4.1.pdf) · [算法与证据范围](strict-improvement/Algorithm.md) · [复算方法](strict-improvement/)
 
