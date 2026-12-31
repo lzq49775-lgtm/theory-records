@@ -1,0 +1,23 @@
+import DualMinimum
+#print axioms Diode.Dual.gap
+#print axioms Diode.Dual.revDrop
+#print axioms Diode.Dual.mix
+#print axioms Diode.Dual.Realizes.mirror
+#print axioms Diode.Dual.finish
+#print axioms Diode.Dual.pair
+#print axioms Diode.Dual.toJ
+#print axioms Diode.Dual.toM
+#print axioms Diode.Dual.farLinks
+#print axioms Diode.Dual.tree
+#print axioms Diode.Dual.grow
+#print axioms Diode.Dual.close
+#print axioms Diode.Dual.sp
+#print axioms Diode.Dual.strictSP
+#print axioms Diode.Dual.productLaw
+#print axioms Diode.Dual.witness
+#print axioms Diode.Dual.cap
+#print axioms Diode.Dual.sharp
+#print axioms Diode.Dual.three
+#print axioms Diode.Dual.five
+#print axioms Diode.Dual.singleReciprocal
+#print axioms Diode.Dual.singleOptimum

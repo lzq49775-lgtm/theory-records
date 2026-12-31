@@ -19,7 +19,7 @@ $$
 | 精确分母、显式参数和规模 | [本版修订的书面构造](proof.md)给出特定族的分母等式、提前停止和充分规模估计。上述 Lean 存在性证明只需 $1\le S\le t$，没有形式化这些更具体的结论 |
 | 固定表严格间隙 | [全称论证](contrast.md)采用条带重叠与整表反向次序。仅 [OddOverlap.lean](lean/OddOverlap.lean) 的 `seam`、`savings`、`update` 形式化了接缝、双向节省及单条带更新。图上求和与全局拼接依赖书面证明 |
 
-记 $p=C_m$，$A_{ij}=\max_b k_{bi}/k_{bj}$，$H=\max_{i,j}\sqrt{A_{ij}A_{ji}}$，$K=\max(2,H)$。固定表的书面上界为 $G/S\le p-(p-1)/(2K)$。故 $m\ge3$ 时每张固定表均有严格间隙。若 $0<\varepsilon<(p-1)/4$ 且 $G/S\ge p-\varepsilon$，则 $H\ge(p-1)/(2\varepsilon)$。固定对比度下的最优值、最少材料数和实际装置性能仍未确定。
+记 $p=C_m$，$A_{ij}=\max_b k_{bi}/k_{bj}$，$H=\max_{i,j}\sqrt{A_{ij}A_{ji}}$，$K=\max(2,H)$。固定表的书面上界为 $G/S\le p-(p-1)/(2K)$。故 $m\ge3$ 时每张固定表均有严格间隙。若 $0<\varepsilon<(p-1)/4$ 且 $G/S\ge p-\varepsilon$，则 $H\ge(p-1)/(2\varepsilon)$。固定对比度下的最优值和实际装置性能仍未确定。三行稿公开时留下的最少材料问题见后续[两行补充 TM1](../two-materials/)。
 
 英文稿定理 1 的锐值公式已有完整 Lean 证明。对奇数的形式化见证给出 $1\le S<1+\varepsilon$。严格下端点来自正文的分母论证和 $S=1$ 时 $G=1$ 的结论。附录将中央温区细分，给出 $m=2n+2$、$n\ge1$ 时三行单位带、相邻列不成比例且 $S\downarrow1$ 的逼近族。此偶数加强结论属于书面证明。它和旧版两材料偶数锐值的假设不同。
 

@@ -4,6 +4,15 @@
 
 本表记录本合集公开了哪些可检验的研究主张。[GitHub 首版发布记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/releases/tags/v1.0.0) 的 `published_at` 仅适用于 v1.0.0。后续补充另列，引用时请注明具体提交。各项研究的贡献以原文给定的假设、目标和证明为准。部分稿件提出的是待复核命题。记录维护者不据此代替论文作者署名。
 
+## 本批新增公开记录
+
+[TM1 · 两种材料足以逼近拓扑增益锐值](08-rectification/two-materials/)将 v1.3.0 中的奇数三材料构造降至两种，给出逐列乘积恒定的等宽正表及任意正窗口 $1<S<1+\delta$ 下的同表有限图。单材料互易排除单行逼近 $m\ge3$ 的锐值。这里的最少性允许随精度选择表，不涉及固定材料库中任意删行。
+
+- [奇数上确界与见证](08-rectification/two-materials/lean/DualSharp.lean)、[单行互易与上界](08-rectification/two-materials/lean/DualMinimum.lean)有 Lean 证明。34 个模块含 22 个旧模块和 12 个新增模块，[22 项新声明](08-rectification/two-materials/lean/DualAudit.lean)通过公理依赖核验。
+- [定理 1 的偶数加强、命题 2 的精确分母](08-rectification/two-materials/paper/two.pdf)和显式杆数估计由书面证明给出。两个深度 201 的有限例仅提供单图严格区间。既有上界、偶数锐性、三温区及三材料记录的作者、来源与时间按原版本保留。
+
+本研究使用 AI 辅助，未经外部同行评议或工程验证。学术引用和标准许可范围见[权利声明](RIGHTS.md)。
+
 ## v1.3.0 新增公开记录
 
 本次增量的[首次公开提交 `db8201dc87aac2c518545f5e831ede5e8875c263`](https://github.com/lzq49775-lgtm/theory-records/commit/db8201dc87aac2c518545f5e831ede5e8875c263)对应的 GitHub 仓库 `pushed_at` 为 **2026-12-31 06:22:08 UTC**。时间由公开推送后读取的仓库和分支头确定，仅适用于下列增量。一般奇数的书面下界和 PFCT-S 联合比较引理已于 v1.2.0 公开。

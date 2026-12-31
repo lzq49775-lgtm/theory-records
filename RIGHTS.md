@@ -4,6 +4,50 @@
 
 © 2026 各相应权利人。维护者账号标识记录的整理与发布责任。论文作者、贡献分工、合作方及单位权益按实际贡献和适用约定确定。推导、实现、核验、检索和写作使用了 AI 辅助。新增研究稿未经外部同行评议。
 
+## 本批开放许可的逐文件范围
+
+本表列明 TM1 及本次更新的原创部分。Python 和 Lean 证明源码适用 BSD-3-Clause，原创研究文字、排版源稿、自制图表及说明适用 CC BY 4.0。版本记录和导航仅本次新增的原创说明按此授权。计算事实、哈希值及数学结论本身不据此主张排他权。
+
+| 文件 | 新增或修订部分 | 许可 |
+|---|---|---|
+| [08-rectification/README.md](08-rectification/README.md) | 研究文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/odd-bands/README.md](08-rectification/odd-bands/README.md) | 研究文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/two-materials/README.md](08-rectification/two-materials/README.md) | 研究文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/two-materials/checks/controls.py](08-rectification/two-materials/checks/controls.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/two-materials/checks/pair.py](08-rectification/two-materials/checks/pair.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/two-materials/checks/pdfcheck.py](08-rectification/two-materials/checks/pdfcheck.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/two-materials/checks/replay.py](08-rectification/two-materials/checks/replay.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/two-materials/checks/verify.py](08-rectification/two-materials/checks/verify.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/two-materials/lean/DualAudit.lean](08-rectification/two-materials/lean/DualAudit.lean) | Lean 证明或公理检查 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/two-materials/lean/DualChain.lean](08-rectification/two-materials/lean/DualChain.lean) | Lean 证明或公理检查 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/two-materials/lean/DualExit.lean](08-rectification/two-materials/lean/DualExit.lean) | Lean 证明或公理检查 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/two-materials/lean/DualFar.lean](08-rectification/two-materials/lean/DualFar.lean) | Lean 证明或公理检查 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/two-materials/lean/DualLaw.lean](08-rectification/two-materials/lean/DualLaw.lean) | Lean 证明或公理检查 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/two-materials/lean/DualLocal.lean](08-rectification/two-materials/lean/DualLocal.lean) | Lean 证明或公理检查 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/two-materials/lean/DualMinimum.lean](08-rectification/two-materials/lean/DualMinimum.lean) | Lean 证明或公理检查 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/two-materials/lean/DualPort.lean](08-rectification/two-materials/lean/DualPort.lean) | Lean 证明或公理检查 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/two-materials/lean/DualSP.lean](08-rectification/two-materials/lean/DualSP.lean) | Lean 证明或公理检查 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/two-materials/lean/DualSharp.lean](08-rectification/two-materials/lean/DualSharp.lean) | Lean 证明或公理检查 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/two-materials/lean/DualStrict.lean](08-rectification/two-materials/lean/DualStrict.lean) | Lean 证明或公理检查 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/two-materials/lean/DualTree.lean](08-rectification/two-materials/lean/DualTree.lean) | Lean 证明或公理检查 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/two-materials/lean/replay.py](08-rectification/two-materials/lean/replay.py) | Python 源码 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [08-rectification/two-materials/paper/two.pdf](08-rectification/two-materials/paper/two.pdf) | 原创文字和图表 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/two-materials/paper/two.tex](08-rectification/two-materials/paper/two.tex) | 论文排版源稿 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [08-rectification/two-materials/proof.md](08-rectification/two-materials/proof.md) | 研究文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [CITATION.cff](CITATION.cff) | 引用元数据中的原创说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [LICENSE.md](LICENSE.md) | 研究文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [PRIORITY.md](PRIORITY.md) | 研究文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [README.md](README.md) | 研究文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [RIGHTS.md](RIGHTS.md) | 研究文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+
+沿用的 [v1.3.0](https://github.com/lzq49775-lgtm/theory-records/blob/347499b15b14dd1dad15261b35f61180f64f5195/RIGHTS.md) 三材料方案中部分通用代码、证明结构、说明和版式保留原许可与署名。TM1 将构造改为两行常乘积表、分别求解两个取向并增设叶出口中继。旧 [v1.1.0 第 08 章](https://github.com/lzq49775-lgtm/theory-records/tree/583dacc6e8848dacb10fdeb5f1a47c3d7dd364b9/08-rectification)的上界、分流与有限化仍为依赖。检查程序的旧三温区算例只按原数据重算。旧版及外部作者的作品不在本次新增授权范围内。
+
+PDF 内嵌的 TeX Gyre Termes X、Latin Modern、Computer Modern 与 AMS 字体保留各自许可。不单独分发字体、外部工具、依赖或第三方论文。前述许可正文及版权声明继续适用于沿用的部分。
+
+## 本批学术贡献与引用
+
+请引用 *Two conductivity laws suffice for sharp topology gains*，TM1，第 08 章，明确所用的定理 1、命题 2、表 2 或具体 Lean 声明，注明版本和完整提交。请区分既有两行偶数锐性、三行奇数构造和本次受限上确界。所用先例见[来源说明](08-rectification/two-materials/README.md)，包括 [C. Lv，Research Square v1](https://doi.org/10.21203/rs.3.rs-11058050/v1)。维护者账号标识发布责任，不代替实际作者。引用建议不增加标准许可条件。公开时间只表明本仓库披露，不保证首创、权属或录用。
+
 ## v1.3.0 开放许可的逐文件范围
 
 本表列明相应权利人有权授权的新增或本次修订内容。旧版的开放许可、保留权利及第三方许可继续有效。表中的程序和 Lean 证明源码使用 BSD-3-Clause。原创稿件、排版源码、说明与自制表格使用 CC BY 4.0，数值证书仅就可保护的原创选择、编排及说明适用。纯数值与事实不主张排他权。

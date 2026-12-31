@@ -2,9 +2,15 @@
 
 **How much can network topology improve thermal rectification?**
 
-[全部温区数的锐值与复算](odd-bands/) · [锐值与间隙英文稿](odd-bands/paper/odd.pdf) · [英文稿](core/output/pdf/thermal-rectification.pdf) · [中文导读](core/output/pdf/reading-guide-zh.pdf) · [原始证明](core/README.md) · [三温区定理](three-bands/proof.md) · [独立复核](three-bands/review/) · [误差与反转点](perturbations/README.md)
+[两材料补充 TM1](two-materials/) · [全部温区数的锐值与复算](odd-bands/) · [锐值与间隙英文稿](odd-bands/paper/odd.pdf) · [英文稿](core/output/pdf/thermal-rectification.pdf) · [中文导读](core/output/pdf/reading-guide-zh.pdf) · [原始证明](core/README.md) · [三温区定理](three-bands/proof.md) · [独立复核](three-bands/review/) · [误差与反转点](perturbations/README.md)
 
 在两端稳态傅里叶网络中，每根理想导热杆只使用一种材料，换向前后保持相同的正几何系数。整流比为两次端流绝对值中较大者与较小者之比。固定材料表，记最优串并联整流比为 $S$，任意有限网络的整流比上确界为 $G$。允许材料在共同的 $m$ 个温区内分别为正常数。
+
+## 两种材料达到怎样的增益
+
+对任意 $m\ge3$ 和 $\delta,\varepsilon>0$，可选一张两行有限正表及一张有限图，使温区等宽、两行乘积逐列恒定、同表串并联最优值 $1<S<1+\delta$，且单图增益 $\mathcal R/S>2\lfloor(m-1)/2\rfloor+1-\varepsilon$。单材料正反端流相等，因此逼近跨表锐值至少需要两种材料。这个结论允许随精度选择新表。温区数为 1 或 2 时，单材料可实现无窗口限制的最佳增益一。
+
+[TM1 英文稿](two-materials/paper/two.pdf)与[中文推导](two-materials/proof.md)使用边界中继和两个半图独立求得的几何乘子。[奇数定理](two-materials/lean/DualSharp.lean)和[单行互易性](two-materials/lean/DualMinimum.lean)已形式化。[证据与复算](two-materials/)列出偶数加强、精确分母和合成算例的核验范围。
 
 ## 结果和证据
 

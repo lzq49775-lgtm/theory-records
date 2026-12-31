@@ -6,7 +6,15 @@
 
 This collection publishes research drafts, mathematical arguments, Lean sources and computational certificates. Each chapter states its assumptions, relation to earlier work and verification limits. The collection is maintained by [lzq49775-lgtm](https://github.com/lzq49775-lgtm). The drafts used AI assistance and have not undergone external peer review.
 
-## v1.3.0 新增结果
+## 本次新增结果
+
+**热整流最少需要几种材料？**　[两材料补充 TM1](08-rectification/two-materials/)给出答案。对 $m\ge3$ 个温区，两种材料足以逼近跨表锐值 $2\lfloor(m-1)/2\rfloor+1$，单材料始终互易。可同时要求等宽、逐列乘积恒定以及任意给定的 $1<S<1+\delta$。精度改变时可以更换材料表。
+
+[九页英文稿](08-rectification/two-materials/paper/two.pdf) · [中文推导](08-rectification/two-materials/proof.md) · [奇数受限上确界的 Lean 证明](08-rectification/two-materials/lean/DualSharp.lean) · [复算与证据范围](08-rectification/two-materials/) · [逐文件许可](RIGHTS.md)
+
+偶数的同条件加强和精确分母采用书面证明与有理数检查。五温区、30,905 根杆的单图增益在 3.359 与 3.360 之间，所用材料跨度超过 $10^{549}$。固定装置没有取到跨表上确界。
+
+## [v1.3.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.3.0) 新增结果
 
 - **热整流**　[12 页英文稿](08-rectification/odd-bands/paper/odd.pdf)与[复算入口](08-rectification/odd-bands/)给出全部正温区数的锐值 $C_m=2\lfloor(m-1)/2\rfloor+1$ 的完整 Lean 证明。[固定表严格间隙](08-rectification/odd-bands/contrast.md)由书面论证给出，三个局部式有 Lean 证明。提前停树需按实际叶集核验。五温区固定表的具体图增益约为 3.423497。
 - **PFCT-S**　[16 页英文稿](01-transport/joint-comparison/paper/PFCTS.pdf)给出 $4/3+\varepsilon$ 的全局费用估计，算术次数上界为 $g(H)(1+n+m)^{13}$。[求解器、测试与 23 条 Lean 声明](01-transport/joint-comparison/)分别覆盖实现、有限算例和部分代数步骤。参数因子很大。
@@ -44,7 +52,7 @@ This collection publishes research drafts, mathematical arguments, Lean sources 
 | [05　热脉冲测量](05-pulses/) | 两次读数的峰温估计，以及有偏置和漂移时恢复周期峰谷温差的极小极大界 | [峰温](05-pulses/peak/Article.tex) · [峰谷温差](05-pulses/cycle/paper/Swing.tex) |
 | [06　换热分流](06-heat-split/) | 公开温度递推判据的四台反例、修正边际、损失上界和等出口问题 | [论文](06-heat-split/output/pdf/Allocation.pdf) · [等出口论文](06-heat-split/output/pdf/EqualOutlets.pdf) |
 | [07　蒸发喷雾](07-sprays/) | 粒径矩与剩余液量的交叉、移动前沿误差阶、带噪观测的可辨识性 | [交叉证明](07-sprays/theory.md) · [噪声界](07-sprays/noise/定理与证明.md) |
-| [08　被动热整流](08-rectification/) | [全部温区数的锐值及固定表间隙](08-rectification/odd-bands/)、杆数下界与扰动下的比较 | [三温区定理](08-rectification/three-bands/) · [中文导读](08-rectification/core/output/pdf/reading-guide-zh.pdf) · [锐值与间隙](08-rectification/odd-bands/paper/odd.pdf) · [早期英文稿](08-rectification/core/output/pdf/thermal-rectification.pdf) · [扰动](08-rectification/perturbations/) |
+| [08　被动热整流](08-rectification/) | [最少材料数](08-rectification/two-materials/)、[锐值及固定表间隙](08-rectification/odd-bands/)、杆数下界与扰动下的比较 | [三温区定理](08-rectification/three-bands/) · [中文导读](08-rectification/core/output/pdf/reading-guide-zh.pdf) · [锐值与间隙](08-rectification/odd-bands/paper/odd.pdf) · [早期英文稿](08-rectification/core/output/pdf/thermal-rectification.pdf) · [扰动](08-rectification/perturbations/) |
 | [09　光伏热暴露](09-exposure/) | Arrhenius 连续能量查询的误差保证、编码和反例 | [理论推导](09-exposure/theory.md) · [记录格式](09-exposure/packet.md) |
 | [10　多孔芯压力约束](10-wick/) | 不确定热载荷下的供液、排汽和相对损失界 | [连续模型](10-wick/output/pdf/Bounds.pdf) · [离散模型](10-wick/discrete.md) |
 
