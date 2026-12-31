@@ -2,11 +2,11 @@
 
 **Theory records in thermal transport, stochastic thermodynamics and optimization**
 
-[贡献与公开记录](PRIORITY.md) · [v1.4.0 引用格式](CITATION.cff) · [权利与署名](RIGHTS.md) · [v1.4.0 发布页](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.4.0)
+[贡献与公开记录](PRIORITY.md) · [v1.5.0 引用格式](CITATION.cff) · [权利与署名](RIGHTS.md) · [v1.5.0 发布页](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.5.0)
 
 This collection publishes research drafts, mathematical arguments, Lean sources and computational certificates. Each chapter states its assumptions, relation to earlier work and verification limits. The collection is maintained by [lzq49775-lgtm](https://github.com/lzq49775-lgtm). The drafts used AI assistance and have not undergone external peer review.
 
-## 本次新增结果
+## v1.5.0 新增结果
 
 **十一态中能有几对合格的振荡根？**　[第 02 章补充 S4.1](02-coherence/spectral-conditions/)证明，在均匀稳态、双向支持的不可约链中，满足 $\rho\ge1$ 和 $Y\le1$ 的共轭对至多一对，重根也按重数计。四次矩不等式给出对称部分的谱隙上限和弱主导所需的非正规性下限。另给出严格主导问题的整数跳率归约。门槛 1 的原整数界仍为 11 至 19。证据包括书面推导和可重放的区间证书。
 
@@ -73,7 +73,7 @@ This collection publishes research drafts, mathematical arguments, Lean sources 
 
 1. 先阅读对应章节的模型与证据边界。论文中的文献、字母、公式和编号以各篇为单位。部分内容只抽取了理论章节，沿用原稿编号。
 2. 在各章指定目录运行示例，保留 Python 断言。Lean 源码以各章配置为准，使用独立模块搜索路径。书面推导、有限算例、区间证书和 Lean 的覆盖范围各不相同。没有对全库作一次统一的从零形式验证。
-3. [SHA256SUMS](SHA256SUMS) 记录本版本内除清单自身外的文件。解压发布包后可在根目录运行 `python -B verify_manifest.py`。v1.4.0 清单列出 1,196 个文件。该命令只核对文件内容。
-4. 引用时请列出具体章节、版本、提交和相关原始文献。v1.4.0 两材料补充的[首次公开提交](https://github.com/lzq49775-lgtm/theory-records/commit/e481991118d9a7004c6a5c332fb637033c42583b)与[版本树](https://github.com/lzq49775-lgtm/theory-records/tree/v1.4.0)分列于版本记录。以下示例仅用于第 08 章首版内容 “lzq49775-lgtm (maintainer), Theory records in thermal transport, stochastic thermodynamics and optimization, §08, v1.0.0, 2026, [versioned source](https://github.com/lzq49775-lgtm/theory-records/tree/v1.0.0/08-rectification)”。
+3. [SHA256SUMS](SHA256SUMS) 记录本版本内除清单自身外的文件。解压发布包后可在根目录运行 `python -B verify_manifest.py`。v1.5.0 清单列出 1,220 个文件。该命令只核对文件内容。
+4. 引用时请列出具体章节、版本、提交和相关原始文献。v1.5.0 两章增量的[首次公开提交](https://github.com/lzq49775-lgtm/theory-records/commit/a90bc05d372676e82689c51d174e4beb34b4427b)与[版本树](https://github.com/lzq49775-lgtm/theory-records/tree/v1.5.0)分列于版本记录。以下示例仅用于第 08 章首版内容 “lzq49775-lgtm (maintainer), Theory records in thermal transport, stochastic thermodynamics and optimization, §08, v1.0.0, 2026, [versioned source](https://github.com/lzq49775-lgtm/theory-records/tree/v1.0.0/08-rectification)”。
 
 公开版包含数学构造及可检验的理论算例。实测原始数据、制造文件和内部审阅材料不在本次发布范围。**新增源码、研究文字按清单分别采用 BSD-3-Clause 和 CC BY 4.0。** 旧版与第三方材料保留原有权利边界。详见[权利声明](RIGHTS.md)。

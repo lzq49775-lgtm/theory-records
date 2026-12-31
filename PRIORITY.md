@@ -4,7 +4,13 @@
 
 本表记录本合集公开了哪些可检验的研究主张。[GitHub 首版发布记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/releases/tags/v1.0.0) 的 `published_at` 仅适用于 v1.0.0。后续补充另列，引用时请注明具体提交。各项研究的贡献以原文给定的假设、目标和证明为准。部分稿件提出的是待复核命题。记录维护者不据此代替论文作者署名。
 
-## 本批新增公开记录
+## v1.5.0 新增公开记录
+
+本次增量的[首次公开提交 `a90bc05d372676e82689c51d174e4beb34b4427b`](https://github.com/lzq49775-lgtm/theory-records/commit/a90bc05d372676e82689c51d174e4beb34b4427b)对应的 GitHub 仓库 `pushed_at` 为 **2026-12-31 07:10:11 UTC**。时间由公开推送后读取的仓库和分支头确定，仅适用于下列增量。第 08 章既有定理的原始时间保留在各自版本。
+
+[版本树](https://github.com/lzq49775-lgtm/theory-records/tree/v1.5.0) · [标签提交](https://api.github.com/repos/lzq49775-lgtm/theory-records/git/ref/tags/v1.5.0) · [相对 v1.4.0 的变化](https://github.com/lzq49775-lgtm/theory-records/compare/v1.4.0...v1.5.0) · [发布页](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.5.0)
+
+版本提交补入首次推送记录、正式引用和校验清单。发布包的 UTC 上线时间见 [GitHub Release 记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/releases/tags/v1.5.0)中的 `published_at`。
 
 - [第 02 章 S4.1](02-coherence/spectral-conditions/)在原门槛 1 上给出十一态全谱中合格共轭对的唯一性、四次矩必要条件及弱主导的非正规性下限。命题 3 在任意有限态数上处理严格主导例的整数化。没有消除所有并列，也没有缩小原整数区间。两条复核路径共享系数表和 FLINT，第二遍依赖第一遍的覆盖、符号和配对检查，数学归约见正文。早期 [S3.1](02-coherence/leading-oscillations/) 的门槛 $5/4$ 结果独立保留。
 - [第 08 章 U1.1](08-rectification/unified-paper/)整合同表比较与两材料逼近，新增八杆并联漏热阈值、第一层停树时指定直连旁路的不可行性、首次触壁复算和图 1 至 3。上界、偶数锐性、三带例、一般奇数、固定表间隙和两材料结果分别沿用[原版本时间与贡献记录](08-rectification/unified-paper/NOTICE.md)。没有新增 Lean 声明。五带有限例只为该表的最优增益提供下界。

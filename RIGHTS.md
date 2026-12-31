@@ -4,7 +4,7 @@
 
 © 2026 各相应权利人。维护者账号标识记录的整理与发布责任。论文作者、贡献分工、合作方及单位权益按实际贡献和适用约定确定。推导、实现、核验、检索和写作使用了 AI 辅助。新增研究稿未经外部同行评议。
 
-## 本批开放许可的逐文件范围
+## v1.5.0 开放许可的逐文件范围
 
 下表只涵盖本次新增且有权授权的原创部分。程序用 BSD-3-Clause。论文、排版源文件、自制图表和新增说明用 CC BY 4.0。数值、公式所述事实及摘要散列不据此主张排他权。以本表确认各项目来源说明中提出的许可范围。
 
@@ -44,7 +44,11 @@
 
 [第 02 章先例](02-coherence/spectral-conditions/sources.md)中的流分解、标量几何与早期整数界保留原有来源。[第 08 章来源](08-rectification/unified-paper/NOTICE.md)分别列明早期数据、r4 和 TM1 贡献。统一稿改写了证明并重绘图表，未变更早期文件的许可。依赖、嵌入字体和外部论文各保留原权利。两份导读和热整流复算说明经发布整理，改用命令复现输出，补充同版本路径。
 
-## 本批学术贡献与引用
+## v1.5.0 学术贡献与引用
+
+> lzq49775-lgtm (maintainer). *Theory records in thermal transport, stochastic thermodynamics and optimization*. [v1.5.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.5.0), 2026. First public source of this increment, [`a90bc05d372676e82689c51d174e4beb34b4427b`](https://github.com/lzq49775-lgtm/theory-records/commit/a90bc05d372676e82689c51d174e4beb34b4427b).
+
+引用版本包时可从[标签记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/git/ref/tags/v1.5.0)读取版本提交。
 
 - 第 02 章请标注 *Spectral uniqueness and amplitude relaxation in eleven-state Markov oscillators*，S4.1，定理 1、定理 2 或命题 3 及相应证书。注明 [Newton 的原问题](https://doi.org/10.5281/zenodo.25101246)和[早期界](02-coherence/08_Dominance/)。命题 3 的整数化要求 $Y<1$，不能把必要条件中允许的 $Y=1$ 带入。
 - 第 08 章请标注 *Sharp topology gains for thermal rectification with two conductivity laws*，U1.1，所用定理、节次或图号。注明[更早的原始贡献](08-rectification/unified-paper/NOTICE.md)和 [Lv 的预印本](https://doi.org/10.21203/rs.3.rs-11058050/v1)。引用八杆漏热阈值时同时标明旧表的来源及本次第 3 节。
