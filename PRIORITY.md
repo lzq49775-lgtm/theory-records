@@ -4,6 +4,19 @@
 
 本表记录本合集公开了哪些可检验的研究主张。[GitHub 首版发布记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/releases/tags/v1.0.0) 的 `published_at` 仅适用于 v1.0.0。后续补充另列，引用时请注明具体提交。各项研究的贡献以原文给定的假设、目标和证明为准。部分稿件提出的是待复核命题。记录维护者不据此代替论文作者署名。
 
+## 本批新增公开记录
+
+### 第 02 章 · 十八态局部证书 L1
+
+[An 18-state Markov oscillator at a strict local minimum of dissipation cost](02-coherence/local-minimum/paper/main.pdf) · [定理 1 与复算](02-coherence/local-minimum/) · [数值证书](02-coherence/local-minimum/proof/enclosures.json) · [阅读入口](READING.md)
+
+- 研究对象为固定标号、均匀稳态、双向支持的十八态不可约生成元。取 $r=1$、$\rho\ge1$，允许并列主导。第 2–3 节用 82 维方程定位精确点。十进制文件给出盒中心，压缩映射证书给出盒内真零点的存在唯一性。
+- 定理 1 在 $D_k\le10^{-40}$ 时给出 $Y-Y_*\ge (D_k^2+(\rho-1)^2)/20000+0.0008 Z$，其中 $D_k$ 计入所有 306 个归一化有向速率，$Z\ge0$ 见式（28）。第 4–6 节允许三重根的可行分裂和缺边同时开启。第 7 节构造严格主导的全支撑逼近族。
+- 两条区间复算共用中心与 Arb。第二条改用另一种平稳根移位、行列式插值与 Hurwitz 子式复验。扰动解析、有限余项和逼近族仍依赖书面证明，未作端到端形式化。
+- $1.01713290820<Y_*<1.01713290821$。该结果没有断言全局最优或排除其他十八态例。[原问题](02-coherence/08_Dominance/)要求 $Y<1$，上下界仍为 11 和 19。[十一态必要条件](02-coherence/spectral-conditions/)和[更高相干比门槛的结论](02-coherence/leading-oscillations/)保留各自的公开记录。
+
+本记录只标明本项目的公开范围。研究和整理使用 AI 辅助，未经外部同行评议。参见[来源与贡献](02-coherence/local-minimum/NOTICE.md)及[引用和权利说明](RIGHTS.md)。
+
 ## v1.8.0 新增公开记录
 
 本次增量的[首次公开提交 `84d48ff735611ec003c898693103ce3038d4a7ca`](https://github.com/lzq49775-lgtm/theory-records/commit/84d48ff735611ec003c898693103ce3038d4a7ca)对应的 GitHub 仓库 `pushed_at` 为 **2026-12-31 07:58:38 UTC**。时间由公开推送后读取的仓库和分支头确定，仅适用于下列增量。第 01 章早期版本、S3、S4.1 的公开记录及既有声明沿用原版本。

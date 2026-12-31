@@ -4,6 +4,36 @@
 
 © 2026 各相应权利人。维护者账号标识记录的整理与发布责任。论文作者、贡献分工、合作方及单位权益按实际贡献和适用约定确定。推导、实现、核验、检索和写作使用了 AI 辅助。新增研究稿未经外部同行评议。
 
+## 本批开放许可的逐文件范围
+
+下表仅涉及 L1 和配套导航中有权授权的新增部分。既有文稿和源码沿用各自原许可。引文、第三方程序、库和嵌入字体保留原有权利。数学事实、数值和散列本身不主张排他权。
+
+| 文件 | 新增或修订部分 | 许可 |
+|---|---|---|
+| [02-coherence/README.md](02-coherence/README.md) | 自有文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [02-coherence/local-minimum/NOTICE.md](02-coherence/local-minimum/NOTICE.md) | 自有文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [02-coherence/local-minimum/README.md](02-coherence/local-minimum/README.md) | 自有文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [02-coherence/local-minimum/paper/main.pdf](02-coherence/local-minimum/paper/main.pdf) | 原创论文与编排 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [02-coherence/local-minimum/paper/main.typ](02-coherence/local-minimum/paper/main.typ) | 原创论文与编排 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [02-coherence/local-minimum/proof/certify.py](02-coherence/local-minimum/proof/certify.py) | 原创程序 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [02-coherence/local-minimum/proof/polynomial.py](02-coherence/local-minimum/proof/polynomial.py) | 原创程序 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [02-coherence/local-minimum/proof/radius.py](02-coherence/local-minimum/proof/radius.py) | 原创程序 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [02-coherence/local-minimum/replay.py](02-coherence/local-minimum/replay.py) | 原创程序 | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) |
+| [CITATION.cff](CITATION.cff) | 自有文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [LICENSE.md](LICENSE.md) | 自有文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [PRIORITY.md](PRIORITY.md) | 自有文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [READING.md](READING.md) | 自有文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [README.md](README.md) | 自有文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [RIGHTS.md](RIGHTS.md) | 自有文字与说明 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+
+[proof/boundary_center.json](02-coherence/local-minimum/proof/boundary_center.json) 和 [proof/enclosures.json](02-coherence/local-minimum/proof/enclosures.json) 分别给出计算中心和区间数据。两者为复验所用的数值记录。论文、源文、程序及数值记录保留原件。导读和来源说明调整链接与引用，并在导读补充式（32）的解释。[根清单](SHA256SUMS)覆盖上述文件。
+
+## 本批学术贡献与引用
+
+引用 [*An 18-state Markov oscillator at a strict local minimum of dissipation cost*](02-coherence/local-minimum/paper/main.pdf) 时请写明第 02 章 L1、定理 1、归一化 $r=1$、所用版本与提交。若引用计算证据，请列出具体程序或证书。原问题参见 [Newton，命题 4](https://doi.org/10.5281/zenodo.25101246)。早期[十态排除](02-coherence/核验/TenState/README.md)及[十九态例](02-coherence/08_Dominance/)和[其它先例](02-coherence/local-minimum/NOTICE.md)保留原署名。L1 只证明局部结果。
+
+维护者账号仅标识合集维护责任。规范引用的建议不增加许可条件。研究和整理使用 AI 辅助，未经外部同行评议。公开时间不保证全球首创或录用。
+
 ## v1.8.0 开放许可的逐文件范围
 
 仅限所列文件中有权授权的新增原创部分。既有材料仍按各版本原许可使用。数学事实、散列和机器输出不据此主张排他权。第三方文献、库、工具和嵌入字体保留原权利。

@@ -2,11 +2,19 @@
 
 **Theory records in thermal transport, stochastic thermodynamics and optimization**
 
-[贡献与公开记录](PRIORITY.md) · [v1.8.0 引用格式](CITATION.cff) · [权利与署名](RIGHTS.md) · [v1.8.0 发布页](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.8.0)
+[中英文阅读与复算 · Reading guide](READING.md) · [贡献与公开记录](PRIORITY.md) · [v1.8.0 引用格式](CITATION.cff) · [权利与署名](RIGHTS.md) · [v1.8.0 发布页](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.8.0)
 
 This collection publishes research drafts, mathematical arguments, Lean sources and computational certificates. Each chapter states its assumptions, relation to earlier work and verification limits. The collection is maintained by [lzq49775-lgtm](https://github.com/lzq49775-lgtm). The drafts used AI assistance and have not undergone external peer review.
 
-## v1.8.0 新增结果
+## 本次新增结果
+
+**十八态马尔可夫振荡的严格局部极小。** [第 02 章 L1 · 英文稿定理 1](02-coherence/local-minimum/paper/main.pdf)在均匀稳态、双向支持的不可约链中，固定所选振荡模态的衰减率 $r=1$。相干比 $\rho\ge1$ 且允许并列主导时，存在耗散代价 $1.01713290820<Y_*<1.01713290821$ 的严格局部极小点。证明给出的充分半径为 $10^{-40}$，按全部 306 个有向速率的欧氏距离计算。允许全部 123 对缺边一起开启。
+
+**这个值高于 1。** 原问题要求 $Y<1$，最少态数的范围仍为 11 至 19。L1 既未给出满足该条件的十八态例，也未排除其他十八态网络。[复算说明](02-coherence/local-minimum/)区分书面证明、区间证书和有理数检查。
+
+[English paper](02-coherence/local-minimum/paper/main.pdf) · [Interval data](02-coherence/local-minimum/proof/enclosures.json) · [Reproduce the checks](02-coherence/local-minimum/replay.py) · [Scope and sources](02-coherence/local-minimum/NOTICE.md)
+
+## [v1.8.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.8.0) 新增结果
 
 **纯源端固定费运输的确定性近似保证。** [第 01 章 S5 英文预印稿](01-transport/quantitative-improvement/paper/PFCTS-S5.pdf)的定理 1 给出 $C\le(4/3-10^{-7})\mathrm{OPT}$。模型要求完整二分图、正有理供需精确平衡、允许分流。每个正单元只收一次所属行的非负有理固定费，无按量费用。
 
@@ -74,7 +82,7 @@ This collection publishes research drafts, mathematical arguments, Lean sources 
 | 研究问题 | 本版收录的主要结果 | 证据入口 |
 |---|---|---|
 | [01　固定费用运输](01-transport/) | [S5 定量改进](01-transport/quantitative-improvement/)、[S4.1 严格界](01-transport/strict-improvement/)、[S3 全局估计](01-transport/joint-comparison/)和早期算法 | [S5 英文稿](01-transport/quantitative-improvement/paper/PFCTS-S5.pdf) · [S4.1 英文稿](01-transport/strict-improvement/paper/PFCTS-S4.1.pdf) · [S3 英文稿](01-transport/joint-comparison/paper/PFCTS.pdf) · [旧联合证明](01-transport/05_Matching/independent/proof.md) · [候选定理](01-transport/05_Matching/局部取整/三分之四.md) |
-| [02　振荡相干比与熵产](02-coherence/) | 有限双向马尔可夫网络的归一化熵产极值、取等分类、主导模态反例及[十一态方向判据](02-coherence/ordered-determinant/) | [全相干比推导](02-coherence/07_Coherence/全相干比精确解.md) · [门槛 1 的必要条件](02-coherence/spectral-conditions/) · [主导性](02-coherence/08_Dominance/README.md) · [十一态排除与 22 态见证](02-coherence/leading-oscillations/) |
+| [02　振荡相干比与熵产](02-coherence/) | 有限双向马尔可夫网络的归一化熵产极值、取等分类、主导模态反例及[十一态方向判据](02-coherence/ordered-determinant/) | [全相干比推导](02-coherence/07_Coherence/全相干比精确解.md) · [十八态局部极小](02-coherence/local-minimum/) · [门槛 1 的必要条件](02-coherence/spectral-conditions/) · [主导性](02-coherence/08_Dominance/README.md) · [十一态排除与 22 态见证](02-coherence/leading-oscillations/) |
 | [03　二维对流](03-convection/) | 自由滑移、有限正 Prandtl 数下的双壁估计与有限 Rayleigh 数修正 | [标量优化与归约](03-convection/核验/Convection/README.md) |
 | [04　热记忆反超](04-memory/) | 不限历史、有限时间限速、两浴单调冷却三种制备条件的极值 | [基础定理](04-memory/base/Optimum.lean) · [单调冷却](04-memory/cooling/README.md) |
 | [05　热脉冲测量](05-pulses/) | 两次读数的峰温估计，以及有偏置和漂移时恢复周期峰谷温差的极小极大界 | [峰温](05-pulses/peak/Article.tex) · [峰谷温差](05-pulses/cycle/paper/Swing.tex) |

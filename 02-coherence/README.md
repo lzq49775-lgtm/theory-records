@@ -32,6 +32,14 @@ python -B 核验/SmallNetwork/verify_network.py 08_Dominance/witness19.csv
 
 研究稿，未经外部同行评议。引用请列出题名、版本、提交标识和相关先例。记录维护者为 lzq49775-lgtm。见[仓库声明](../RIGHTS.md)。
 
+## 十八态网络中的局部极小
+
+[英文稿 L1 · 定理 1](local-minimum/paper/main.pdf) · [复算方法](local-minimum/) · [区间证书](local-minimum/proof/enclosures.json) · [来源与许可](local-minimum/NOTICE.md)
+
+这里要求稳态均匀、双向支持、不可约，指定主导共轭对并允许并列。取 $-r+\mathrm i\omega$ 中 $\omega>0$，令 $Y=\sigma r/\omega^2$，$\rho=\omega/r\ge1$。将生成元除以 $r$ 后，L1 在 $-1\pm\mathrm i$ 与三重根 $-1$ 并列处证明了 $Y$ 的严格局部极小。时间缩放不受限制时，同一条正比例射线上 $Y$ 相等。
+
+证明在全部 306 个有向速率上给出充分半径 $10^{-40}$。第 7 节另给出全支撑且严格主导的上方逼近族。中心对应的精确值高于 1。要求 $Y<1$ 的原问题仍有 $11\le N_{\rm w}\le N_{\rm s}\le19$，其中下标分别表示弱主导和严格主导。
+
 ## 门槛 1 下十一态链必须满足什么条件？
 
 [英文稿 S4.1](spectral-conditions/paper/main.pdf) · [假设、定理与复算](spectral-conditions/) · [方法与来源](spectral-conditions/sources.md)
