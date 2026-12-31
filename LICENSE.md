@@ -1,5 +1,7 @@
-# Rights reserved for original contributions
+# License scope
 
-© 2026 the respective rights holders. This publication provides public access for scholarly inspection and citation. No new blanket license to modify or redistribute the original materials is granted. Existing licenses, applicable law and platform terms remain in effect.
+Copyright © 2026 the respective rights holders.
 
-See [the full rights and attribution notice](RIGHTS.md) and the [BSD-3-Clause notice for reused files](04-memory/base/LICENSE.SantosWork).
+See the [file-by-file rights and attribution notice](RIGHTS.md). The new source files listed there use [BSD-3-Clause](LICENSES/BSD-3-Clause.txt). The listed original research texts and new explanatory material use [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
+
+The repository has no blanket license. The [previous notice](https://github.com/lzq49775-lgtm/theory-records/blob/583dacc6e8848dacb10fdeb5f1a47c3d7dd364b9/RIGHTS.md) continues to govern previously published material. Existing third-party licenses, including the [SantosWork notice](04-memory/base/LICENSE.SantosWork), remain in effect.
