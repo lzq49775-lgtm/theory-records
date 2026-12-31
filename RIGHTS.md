@@ -4,7 +4,7 @@
 
 © 2026 各相应权利人。维护者账号标识记录的整理与发布责任。论文作者、贡献分工、合作方及单位权益按实际贡献和适用约定确定。推导、实现、核验、检索和写作使用了 AI 辅助。新增研究稿未经外部同行评议。
 
-## 本批开放许可的逐文件范围
+## v1.7.0 开放许可的逐文件范围
 
 仅覆盖 FC1 与本批导读中有权授权的原创部分。保留历次署名和许可。数值、数学事实、机器输出及散列不据此主张排他权。第三方软件、文献及嵌入字体适用各自原条款。
 
@@ -37,7 +37,11 @@
 
 [目录清单](08-rectification/finite-contrast/SHA256SUMS.txt)核对 18 项公开内容。[根清单](SHA256SUMS)同时覆盖目录清单。论文、图、程序、数据和来源对照保留原件。导读、核验说明和许可页按公开目录调整，运行输出可本地生成。
 
-## 本批学术贡献与引用
+## v1.7.0 学术贡献与引用
+
+> lzq49775-lgtm (maintainer). *Theory records in thermal transport, stochastic thermodynamics and optimization*. [v1.7.0](https://github.com/lzq49775-lgtm/theory-records/releases/tag/v1.7.0), 2026. First public source of this increment, [`e2caddeef7f3e65f378dc73ece9f30e3cc0d3a26`](https://github.com/lzq49775-lgtm/theory-records/commit/e2caddeef7f3e65f378dc73ece9f30e3cc0d3a26).
+
+引用版本包时可从[标签记录](https://api.github.com/repos/lzq49775-lgtm/theory-records/git/ref/tags/v1.7.0)读取版本提交。
 
 引用 [*Topology gains at finite conductivity contrast in thermal rectification*](08-rectification/finite-contrast/paper/article.pdf) 请注明第 08 章 FC1、版本和提交。同表分母见引理 1，固定杆数族见定理 1，联合误差界见定理 2 与第 5.1 节。引用数值时请注明设计键、标称跨度、误差范围和分母的定义，并列出实际使用的[早期模型、U1.1、TM1 与原始文献](08-rectification/finite-contrast/audit/sources.md)。
 
